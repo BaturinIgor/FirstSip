@@ -23,9 +23,11 @@ def call(method, path, body=None, params=None):
     return r.json() if r.text else {}
 
 def attach(kind, relation, target_type, target, name, data):
-    old = call("GET", f"/v1/{target_type}/{target}/appStoreReviewScreenshot")
-    if old and old.get("data"):
-        call("DELETE", f"/v1/{kind}/{old['data']['id']}")
+    version = "v2" if target_type == "inAppPurchases" else "v1"
+    r = requests.get(f"{API}/{version}/{target_type}/{target}/appStoreReviewScreenshot", headers=headers(), timeout=60)
+    if r.status_code == 200 and r.json().get("data"):
+        print(target, "already has a screenshot:", r.json()["data"]["attributes"].get("assetDeliveryState", {}).get("state"))
+        return
     made = call("POST", f"/v1/{kind}", {"data": {"type": kind, "attributes": {"fileName": name, "fileSize": len(data)},
                 "relationships": {relation: {"data": {"type": target_type, "id": target}}}}})
     if not made: return
@@ -51,6 +53,20 @@ def main():
         print(p["attributes"]["productId"], p["attributes"]["state"])
         attach("inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2", "inAppPurchases", p["id"], name, data)
     time.sleep(20)
+    # What each product still lacks, as far as the API shows it.
+    def count(path):
+        r = requests.get(API + path, headers=headers(), params={"limit": 200}, timeout=60)
+        return len(r.json().get("data") or []) if r.status_code == 200 and isinstance(r.json().get("data"), list) else f"{r.status_code} {'set' if r.status_code == 200 else r.text[:120]}"
+    for g in groups["data"]:
+        print("group", g["attributes"]["referenceName"], "localizations", count(f"/v1/subscriptionGroups/{g['id']}/subscriptionGroupLocalizations"))
+    for s in [i for i in groups.get("included", []) if i["type"] == "subscriptions"]:
+        i = s["id"]
+        print(s["attributes"]["productId"], "localizations", count(f"/v1/subscriptions/{i}/subscriptionLocalizations"), "prices", count(f"/v1/subscriptions/{i}/prices"),
+              "availability", count(f"/v1/subscriptions/{i}/subscriptionAvailability"), "offers", count(f"/v1/subscriptions/{i}/introductoryOffers"))
+    for p in call("GET", f"/v1/apps/{app}/inAppPurchasesV2", params={"limit": 10})["data"]:
+        i = p["id"]
+        print(p["attributes"]["productId"], "localizations", count(f"/v2/inAppPurchases/{i}/inAppPurchaseLocalizations"), "price schedule", count(f"/v2/inAppPurchases/{i}/iapPriceSchedule"),
+              "availability", count(f"/v2/inAppPurchases/{i}/inAppPurchaseAvailability"))
     for s in [i for i in call("GET", f"/v1/apps/{app}/subscriptionGroups", params={"include": "subscriptions", "limit": 10}).get("included", []) if i["type"] == "subscriptions"]:
         print("now", s["attributes"]["productId"], s["attributes"]["state"])
     for p in call("GET", f"/v1/apps/{app}/inAppPurchasesV2", params={"limit": 10})["data"]:
