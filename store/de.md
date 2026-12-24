@@ -50,4 +50,4 @@ Datenschutz: https://baturinigor.github.io/FirstSip/privacy.html
 5. Alles für den nächsten Termin
 6. Ihre Daten bleiben auf dem iPhone
 
-**Kategorie:** Gesundheit und Fitness (zweite: Medizin). **Alter:** nach Fragebogen in App Store Connect (medizinische Informationen: selten). **Reguliertes Medizinprodukt:** nein.
+**Kategorie:** Gesundheit und Fitness. **Alter:** nach Fragebogen in App Store Connect (medizinische Informationen: selten). **Reguliertes Medizinprodukt:** nein.

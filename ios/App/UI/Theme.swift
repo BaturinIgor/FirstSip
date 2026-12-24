@@ -98,7 +98,8 @@ enum Fmt {
     }
 
     static func minutes(_ m: Int) -> String {
-        Duration.seconds(m * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+        // "1 Std., 48 Min." reads oddly: no comma between the parts.
+        Duration.seconds(m * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)).replacingOccurrences(of: ",", with: "")
     }
 
     /// Monday first, matching `DoseSchedule.weekdays`.

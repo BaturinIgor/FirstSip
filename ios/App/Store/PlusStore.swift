@@ -55,7 +55,9 @@ final class PlusStore {
 
     func refresh() async {
         // Screenshots and tests can show the Plus screens without a purchase.
+        #if DEBUG
         if UserDefaults.standard.bool(forKey: "plus"), Demo.state != nil { isPlus = true; return }
+        #endif
         var active = false
         for await result in Transaction.currentEntitlements {
             if case .verified(let t) = result, Plus.productIDs.contains(t.productID), t.revocationDate == nil { active = true }
@@ -63,13 +65,20 @@ final class PlusStore {
         isPlus = active
     }
 
-    /// True when the purchase went through.
-    func buy(_ product: Product) async -> Bool {
-        guard let result = try? await product.purchase() else { return false }
-        guard case .success(let verification) = result, case .verified(let t) = verification else { return false }
-        await t.finish()
-        await refresh()
-        return isPlus
+    enum Outcome { case bought, cancelled, pending, failed }
+
+    func buy(_ product: Product) async -> Outcome {
+        guard let result = try? await product.purchase() else { return .failed }
+        switch result {
+        case .success(.verified(let t)):
+            await t.finish()
+            await refresh()
+            return isPlus ? .bought : .failed
+        case .success: return .failed
+        case .pending: return .pending
+        case .userCancelled: return .cancelled
+        @unknown default: return .failed
+        }
     }
 
     func restore() async {

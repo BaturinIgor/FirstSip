@@ -22,6 +22,7 @@ struct PaywallView: View {
 
     private var trial: Int? { plan == .yearly ? trialDays(selected) : nil }
     @State private var nothingToRestore = false
+    @State private var outcome: PlusStore.Outcome?
 
     var body: some View {
         NavigationStack {
@@ -65,7 +66,9 @@ struct PaywallView: View {
                         guard let p = selected else { return }
                         busy = true
                         Task {
-                            if await store.buy(p) { dismiss() }
+                            let result = await store.buy(p)
+                            if result == .bought { dismiss() }
+                            outcome = result
                             busy = false
                         }
                     } label: {
@@ -74,6 +77,12 @@ struct PaywallView: View {
                     .buttonStyle(PrimaryButton())
                     .disabled(selected == nil || busy)
                     .accessibilityIdentifier("buy")
+
+                    if outcome == .pending {
+                        Text("The purchase is waiting for approval. Plus opens by itself once it is approved.").font(.footnote).foregroundStyle(Palette.text)
+                    } else if outcome == .failed {
+                        Text("The purchase did not go through. Nothing was charged by this app. Try again later.").font(.footnote).foregroundStyle(Palette.text)
+                    }
 
                     Group {
                         if plan == .lifetime {

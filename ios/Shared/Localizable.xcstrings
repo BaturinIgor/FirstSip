@@ -542,6 +542,16 @@
         }
       }
     },
+    "By your own times.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Ihren eigenen Zeiten."
+          }
+        }
+      }
+    },
     "Calcium and iron": {
       "localizations": {
         "de": {
@@ -2572,6 +2582,26 @@
         }
       }
     },
+    "The purchase did not go through. Nothing was charged by this app. Try again later.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kauf ist nicht zustande gekommen. Die App hat nichts berechnet. Versuchen Sie es später noch einmal."
+          }
+        }
+      }
+    },
+    "The purchase is waiting for approval. Plus opens by itself once it is approved.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kauf wartet auf Freigabe. Plus öffnet sich von selbst, sobald er freigegeben ist."
+          }
+        }
+      }
+    },
     "The subscription renews automatically until you cancel it. Cancel at least 24 hours before the period ends, in the App Store settings.": {
       "localizations": {
         "de": {
@@ -2592,12 +2622,32 @@
         }
       }
     },
+    "The wait for breakfast is over": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartezeit fürs Frühstück vorbei"
+          }
+        }
+      }
+    },
     "The wait for calcium and iron is over": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Die Wartezeit für Calcium und Eisen ist vorbei"
+          }
+        }
+      }
+    },
+    "The wait for coffee is over": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartezeit für Kaffee vorbei"
           }
         }
       }
@@ -2618,6 +2668,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Wartezeiten unterscheiden sich von Land zu Land."
+          }
+        }
+      }
+    },
+    "The waits for breakfast and coffee are over": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartezeit für Frühstück und Kaffee vorbei"
           }
         }
       }
@@ -2668,36 +2728,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uhrzeit"
-          }
-        }
-      }
-    },
-    "Time for breakfast": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeit fürs Frühstück"
-          }
-        }
-      }
-    },
-    "Time for breakfast and coffee": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeit für Frühstück und Kaffee"
-          }
-        }
-      }
-    },
-    "Time for coffee": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeit für Kaffee"
           }
         }
       }

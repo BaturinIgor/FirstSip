@@ -116,7 +116,7 @@ struct TodayView: View {
             case (.opens(let f), .opens): return Text("Breakfast from \(Fmt.time(f))")
             case (.open, .opens(let c)): return Text("Breakfast wait over, coffee from \(Fmt.time(c))")
             case (.opens(let f), .open): return Text("Coffee wait over, breakfast from \(Fmt.time(f))")
-            default: return Text("Time for breakfast and coffee")
+            default: return Text("The waits for breakfast and coffee are over")
             }
         }
     }
@@ -308,7 +308,7 @@ struct Lane: View {
             if case .opens(let at) = gate, at > now {
                 // In words: "17:56" beside "From 19:10" reads as a second clock time.
                 Text(verbatim: Fmt.minutes(max(1, Int((at.timeIntervalSince(now) / 60).rounded(.up)))))
-                    .font(compact ? .body.weight(.semibold) : .title3.weight(.semibold)).monospacedDigit()
+                    .font(compact ? .body.weight(.semibold) : .title2.weight(.bold)).monospacedDigit()
                     .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
                     .frame(minWidth: 64, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
             } else if case .open = gate {

@@ -19,6 +19,9 @@ struct OnboardingView: View {
         }
     }
 
+    /// Fixed when the screen opens, so the example lane stands still.
+    @State private var opened = Date()
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -30,6 +33,11 @@ struct OnboardingView: View {
                     .accessibilityHidden(true)
                     Text("Tablet first. Then you see when breakfast and coffee come.").headline().accessibilityAddTraits(.isHeader)
                     Text("For people who take a thyroid tablet every morning.").font(.body).foregroundStyle(Palette.soft)
+                    // The idea in one picture, before any question: a lane filling with light.
+                    Lane(title: Text("Breakfast and coffee"), symbol: "cup.and.saucer", gate: .opens(at: opened.addingTimeInterval(18 * 60)),
+                         tablet: .taken(at: opened.addingTimeInterval(-12 * 60)), wait: 30, now: opened)
+                        .accessibilityHidden(true)
+                        .padding(.top, 8)
                 }
                 section(Text("In which country do you get your tablets?")) {
                     Picker(selection: $country) {

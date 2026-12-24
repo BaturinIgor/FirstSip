@@ -86,11 +86,11 @@ enum ReminderScheduler {
         case .stockLow(let days):
             guard details else { return (app, String(localized: "A note about your stock is in the app.")) }
             return (String(localized: "Tablets for about \(days) more days"), String(localized: "By your own count. Time to think of a new prescription."))
-        case .breakfast: return (String(localized: "Time for breakfast"), String(localized: "Your wait is over."))
-        case .coffee: return (String(localized: "Time for coffee"), String(localized: "Your wait is over."))
+        case .breakfast: return (String(localized: "The wait for breakfast is over"), String(localized: "By your own times."))
+        case .coffee: return (String(localized: "The wait for coffee is over"), String(localized: "By your own times."))
         case .minerals:
             guard details else { return (app, String(localized: "Your wait is over.")) }
-            return (String(localized: "The wait for calcium and iron is over"), String(localized: "Your wait is over."))
+            return (String(localized: "The wait for calcium and iron is over"), String(localized: "By your own times."))
         case .bloodTestTomorrow(let biotin):
             guard details else { return (app, String(localized: "You have an appointment tomorrow.")) }
             return (String(localized: "Blood test tomorrow"),
