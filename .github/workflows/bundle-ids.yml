@@ -1,0 +1,42 @@
+name: Bundle IDs
+
+# Registers the app's two bundle IDs in the Apple developer account, once. Safe to run again: existing ones are left alone.
+# Uses the same three ASC_* secrets as the TestFlight workflow.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/bundle-ids.yml"]
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Register
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          for v in KEY_ID ISSUER KEY; do [ -n "${!v}" ] || { echo "::error::Missing secret for $v (ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY)"; exit 1; }; done
+          pip install -q pyjwt cryptography requests
+          python3 - <<'PY'
+          import os, sys, time, jwt, requests
+          token = jwt.encode({"iss": os.environ["ISSUER"], "iat": int(time.time()), "exp": int(time.time()) + 600, "aud": "appstoreconnect-v1"},
+                             os.environ["KEY"], algorithm="ES256", headers={"kid": os.environ["KEY_ID"]})
+          h = {"Authorization": "Bearer " + token}
+          api = "https://api.appstoreconnect.apple.com/v1/bundleIds"
+          failed = False
+          for ident, name in [("com.morgentakt.app", "Morgentakt"), ("com.morgentakt.app.widgets", "Morgentakt Widgets")]:
+              r = requests.get(api, headers=h, params={"filter[identifier]": ident}, timeout=30)
+              if r.status_code != 200:
+                  print(f"::error::Lookup of {ident} failed: {r.status_code} {r.text[:300]}"); failed = True; continue
+              if any(b["attributes"]["identifier"] == ident for b in r.json()["data"]):
+                  print(f"{ident}: already registered"); continue
+              r = requests.post(api, headers=h, timeout=30, json={"data": {"type": "bundleIds", "attributes": {"identifier": ident, "name": name, "platform": "IOS"}}})
+              if r.status_code == 201: print(f"{ident}: registered")
+              else: print(f"::error::{ident}: {r.status_code} {r.text[:300]}"); failed = True
+          sys.exit(1 if failed else 0)
+          PY
