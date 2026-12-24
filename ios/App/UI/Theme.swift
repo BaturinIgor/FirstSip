@@ -147,6 +147,16 @@ enum Fmt {
         }
     }
 
+    /// What 1 and 5 mean, per scale: "much mood" means nothing.
+    static func scaleEnds(_ s: CheckIn.Scale) -> String {
+        switch s {
+        case .energy: return String(localized: "1 = worn out, 5 = full of energy")
+        case .mood: return String(localized: "1 = low, 5 = very good")
+        case .sleep: return String(localized: "1 = poor, 5 = very good")
+        case .warmth: return String(localized: "1 = very cold, 5 = very warm")
+        }
+    }
+
     static func country(_ c: LeafletCountry) -> String {
         switch c {
         case .de: return String(localized: "Germany")

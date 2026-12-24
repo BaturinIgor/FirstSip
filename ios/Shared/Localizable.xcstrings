@@ -117,7 +117,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: nach Ihrer Zählung noch Tage: %lld"
+            "value": "%@: nach Ihrer Zählung noch %lld Tage"
           }
         }
       }
@@ -132,12 +132,42 @@
         }
       }
     },
-    "1 is low, 5 is high. Leave out what you like.": {
+    "1 = low, 5 = very good": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 ist wenig, 5 ist viel. Lassen Sie weg, was Sie möchten."
+            "value": "1 = gedrückt, 5 = sehr gut"
+          }
+        }
+      }
+    },
+    "1 = poor, 5 = very good": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = schlecht, 5 = sehr gut"
+          }
+        }
+      }
+    },
+    "1 = very cold, 5 = very warm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = friere stark, 5 = sehr warm"
+          }
+        }
+      }
+    },
+    "1 = worn out, 5 = full of energy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = erschöpft, 5 = voller Energie"
           }
         }
       }
@@ -168,6 +198,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein paar Worte, wenn Sie möchten"
+          }
+        }
+      }
+    },
+    "A note about your appointment is in the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der App wartet ein Hinweis zu Ihrem Termin."
+          }
+        }
+      }
+    },
+    "A note about your stock is in the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der App wartet ein Hinweis zu Ihrem Vorrat."
           }
         }
       }
@@ -262,6 +312,16 @@
         }
       }
     },
+    "Ask your practice when the next blood test is planned.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragen Sie in der Praxis, wann die nächste Blutabnahme geplant ist."
+          }
+        }
+      }
+    },
     "Ask your practice whether to take the tablet before or after the blood draw.": {
       "localizations": {
         "de": {
@@ -328,16 +388,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biotin kann das Ergebnis verfälschen. Sagen Sie dem Labor oder der Praxis, dass Sie es nehmen."
-          }
-        }
-      }
-    },
-    "Biotin can distort the result. The US label says to stop it at least 2 days before.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Biotin kann das Ergebnis verfälschen. Laut US-Fachinformation mindestens 2 Tage vorher absetzen."
           }
         }
       }
@@ -442,12 +492,12 @@
         }
       }
     },
-    "Breakfast now, coffee from %@": {
+    "Breakfast wait over, coffee from %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frühstück jetzt, Kaffee ab %@"
+            "value": "Wartezeit fürs Frühstück vorbei, Kaffee ab %@"
           }
         }
       }
@@ -492,22 +542,22 @@
         }
       }
     },
-    "Calcium": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calcium"
-          }
-        }
-      }
-    },
     "Calcium and iron": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Calcium und Eisen"
+          }
+        }
+      }
+    },
+    "Calcium or iron at %@, %@ after the tablet. Your wait is %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calcium oder Eisen um %@, %@ nach der Tablette. Ihre Wartezeit ist %@."
           }
         }
       }
@@ -532,12 +582,12 @@
         }
       }
     },
-    "Calcium or iron at %@: %@ from the tablet, your wait is %@. It is noted for your doctor.": {
+    "Calcium, iron, antacids": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calcium oder Eisen um %@: %@ Abstand zur Tablette, Ihre Wartezeit ist %@. Das steht in der Übersicht für die Praxis."
+            "value": "Calcium, Eisen, Mittel gegen Magensäure"
           }
         }
       }
@@ -642,12 +692,12 @@
         }
       }
     },
-    "Coffee now, breakfast from %@": {
+    "Coffee wait over, breakfast from %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaffee jetzt, Frühstück ab %@"
+            "value": "Wartezeit für Kaffee vorbei, Frühstück ab %@"
           }
         }
       }
@@ -747,7 +797,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tage ausgelassen"
+            "value": "Ausgelassene Tage"
           }
         }
       }
@@ -757,7 +807,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tage ausgelassen: %lld"
+            "value": "Ausgelassene Tage: %lld"
           }
         }
       }
@@ -767,7 +817,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tage genommen"
+            "value": "Tage mit Einnahme"
           }
         }
       }
@@ -777,12 +827,12 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tage genommen: %lld"
+            "value": "Tage mit Einnahme: %lld"
           }
         }
       }
     },
-    "Days with calcium or iron closer than the wait: %lld": {
+    "Days with calcium or iron within the entered wait: %lld": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -977,7 +1027,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wärmegefühl"
+            "value": "Wärmeempfinden"
           }
         }
       }
@@ -992,12 +1042,12 @@
         }
       }
     },
-    "First 14 days free": {
+    "First %lld days free": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die ersten 14 Tage kostenlos"
+            "value": "Die ersten %lld Tage kostenlos"
           }
         }
       }
@@ -1042,22 +1092,12 @@
         }
       }
     },
-    "Forgot it? Ask your pharmacist what to do today. Never take 2 at once.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vergessen? Fragen Sie in der Apotheke, was heute zu tun ist. Nie 2 auf einmal."
-          }
-        }
-      }
-    },
     "Forgot it? The German patient information says to carry on with the next tablet at the usual time and never take a double amount.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vergessen? Laut Patienteninformation nehmen Sie die nächste Tablette zur gewohnten Zeit und nie die doppelte Menge."
+            "value": "Vergessen? Laut Gebrauchsinformation nehmen Sie die nächste Tablette zur gewohnten Zeit und nie die doppelte Menge."
           }
         }
       }
@@ -1072,12 +1112,22 @@
         }
       }
     },
+    "Forgot it? The US text we read says nothing about this. Ask your pharmacist or doctor.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergessen? Der ausgewertete US-Text sagt dazu nichts. Fragen Sie in der Apotheke oder Praxis."
+          }
+        }
+      }
+    },
     "Four taps, for you and your doctor. Optional.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vier Tipper, für Sie und Ihre Praxis. Freiwillig."
+            "value": "Vier kurze Angaben, für Sie und Ihre Praxis. Freiwillig."
           }
         }
       }
@@ -1122,12 +1172,12 @@
         }
       }
     },
-    "From day 15: %@ a year, unless you cancel before.": {
+    "From day %lld: %@ a year, unless you cancel before.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ab Tag 15: %@ pro Jahr, wenn Sie nicht vorher kündigen."
+            "value": "Ab Tag %lld: %@ pro Jahr, wenn Sie nicht vorher kündigen."
           }
         }
       }
@@ -1207,7 +1257,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wie ist der Tag?"
+            "value": "Wie geht es Ihnen heute?"
           }
         }
       }
@@ -1262,6 +1312,16 @@
         }
       }
     },
+    "In which country do you get your tablets?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In welchem Land bekommen Sie Ihre Tabletten?"
+          }
+        }
+      }
+    },
     "Iron": {
       "localizations": {
         "de": {
@@ -1307,7 +1367,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bereich des Labors %@ bis %@"
+            "value": "Referenzbereich %@–%@"
           }
         }
       }
@@ -1318,6 +1378,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zwischen Tablette und Kaffee eine halbe bis eine Stunde Abstand lassen."
+          }
+        }
+      }
+    },
+    "Leave out what you like.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lassen Sie weg, was Sie möchten."
           }
         }
       }
@@ -1422,12 +1492,12 @@
         }
       }
     },
-    "Morgentakt is a reminder and a diary for people who take a thyroid tablet every day. It shows what the official patient texts say about the time between the tablet and food, and what you entered yourself.": {
+    "Morgentakt is a reminder and a diary for people who take a thyroid tablet every day. It shows what the official product information says about the time between the tablet and food, and what you entered yourself.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morgentakt ist Erinnerung und Tagebuch für alle, die täglich eine Schilddrüsentablette nehmen. Die App zeigt, was die offiziellen Patiententexte zum Abstand zwischen Tablette und Essen sagen, und was Sie selbst eingetragen haben."
+            "value": "Morgentakt ist Erinnerung und Tagebuch für alle, die täglich eine Schilddrüsentablette nehmen. Die App zeigt, was die offiziellen Produktinformationen (Fach- und Gebrauchsinformation) zum Abstand zwischen Tablette und Essen sagen, und was Sie selbst eingetragen haben."
           }
         }
       }
@@ -1517,7 +1587,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nächste Zeit"
+            "value": "Nächste Uhrzeit"
           }
         }
       }
@@ -1538,6 +1608,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nicht mehr geplant"
+          }
+        }
+      }
+    },
+    "No purchase was found for this Apple Account.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diesen Apple Account wurde kein Kauf gefunden."
           }
         }
       }
@@ -1598,6 +1678,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notizen"
+          }
+        }
+      }
+    },
+    "Nothing is logged for today yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für heute ist noch nichts eingetragen."
           }
         }
       }
@@ -1682,22 +1772,22 @@
         }
       }
     },
-    "One of your waits is shorter than the official text says. Keep it only if your doctor or pharmacist told you so.": {
+    "One of your waits is shorter than the number in the source. What your doctor or pharmacist told you comes first.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine Ihrer Wartezeiten ist kürzer als in der Quelle. Behalten Sie sie nur, wenn Praxis oder Apotheke es so gesagt haben."
+            "value": "Eine Ihrer Wartezeiten ist kürzer als die Zahl in der Quelle. Was Praxis oder Apotheke gesagt haben, geht vor."
           }
         }
       }
     },
-    "One payment. Nothing renews.": {
+    "One payment. Nothing renews. A running subscription does not end with it: cancel that in the App Store settings.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine Zahlung. Nichts verlängert sich."
+            "value": "Eine Zahlung. Nichts verlängert sich. Ein laufendes Abo endet dadurch nicht: Kündigen Sie es in den App-Store-Einstellungen."
           }
         }
       }
@@ -1832,12 +1922,22 @@
         }
       }
     },
+    "Product: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Präparat: %@"
+          }
+        }
+      }
+    },
     "Range printed by your lab": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vom Labor gedruckter Bereich"
+            "value": "Referenzbereich laut Laborbericht"
           }
         }
       }
@@ -1862,12 +1962,12 @@
         }
       }
     },
-    "Reminders never show the name of the medicine. The reminder has a Taken button, so you can log without opening the app.": {
+    "Reminders never show the name of the medicine. Without details they also show no amount, no stock and no appointment, because a locked phone is not private. The reminder has a Taken button, so you can log without opening the app.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erinnerungen nennen nie den Namen des Medikaments. Die Erinnerung hat die Taste „Genommen“, so tragen Sie ein, ohne die App zu öffnen."
+            "value": "Erinnerungen nennen nie den Namen des Medikaments. Ohne Details zeigen sie auch keine Menge, keinen Vorrat und keinen Termin, denn ein gesperrtes iPhone ist nicht privat. Die Erinnerung hat die Taste „Genommen“, so tragen Sie ein, ohne die App zu öffnen."
           }
         }
       }
@@ -2012,6 +2112,16 @@
         }
       }
     },
+    "Show details in reminders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details in Erinnerungen zeigen"
+          }
+        }
+      }
+    },
     "Shows on the Lock Screen when your wait ends.": {
       "localizations": {
         "de": {
@@ -2027,7 +2137,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zeigt, wann Frühstück und Kaffee dran sind, und trägt die Tablette mit einem Tipp ein."
+            "value": "Zeigt, wann Frühstück und Kaffee dran sind, und trägt die Tablette mit einmal Tippen ein."
           }
         }
       }
@@ -2092,12 +2202,12 @@
         }
       }
     },
-    "Start 14 days free": {
+    "Start %lld days free": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "14 Tage kostenlos starten"
+            "value": "%lld Tage kostenlos starten"
           }
         }
       }
@@ -2312,16 +2422,6 @@
         }
       }
     },
-    "Tell the lab or practice that you take biotin.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sagen Sie dem Labor oder der Praxis, dass Sie Biotin nehmen."
-          }
-        }
-      }
-    },
     "Terms of Use": {
       "localizations": {
         "de": {
@@ -2338,26 +2438,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das hat nicht geklappt. Es wurde nichts geändert."
-          }
-        }
-      }
-    },
-    "The US label says TSH is checked %lld to %lld weeks after a change. Ask your practice about a date.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laut US-Fachinformation wird TSH %lld bis %lld Wochen nach einer Änderung kontrolliert. Fragen Sie in der Praxis nach einem Termin."
-          }
-        }
-      }
-    },
-    "The US label says to stop biotin at least %lld days before the test.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laut US-Fachinformation Biotin mindestens %lld Tage vorher absetzen."
           }
         }
       }
@@ -2387,7 +2467,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Band ist der Bereich, den Ihr Labor gedruckt hat. Gestrichelte Linien markieren eine neue Verordnung."
+            "value": "Das Band ist der Referenzbereich aus Ihrem Laborbericht. Gestrichelte Linien markieren eine neue Verordnung."
           }
         }
       }
@@ -2477,7 +2557,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaffee wird in den gelesenen Abschnitten nicht erwähnt, die App behandelt ihn wie das Frühstück."
+            "value": "In den ausgewerteten Abschnitten wird Kaffee nicht erwähnt; die App behandelt ihn wie das Frühstück."
           }
         }
       }
@@ -2507,7 +2587,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die gelesenen Texte nennen für Colestyramin keine Zahl. Fragen Sie in der Apotheke."
+            "value": "Die ausgewerteten Texte nennen für Colestyramin keine Zahl. Fragen Sie in der Apotheke."
           }
         }
       }
@@ -2702,12 +2782,12 @@
         }
       }
     },
-    "Today: 14 days free.": {
+    "Today: %lld days free.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Heute: 14 Tage kostenlos."
+            "value": "Heute: %lld Tage kostenlos."
           }
         }
       }
@@ -2912,16 +2992,6 @@
         }
       }
     },
-    "Which country's patient text applies to you?": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Patiententext welches Landes gilt für Sie?"
-          }
-        }
-      }
-    },
     "With the reminder at the usual time on, you get a note the day before.": {
       "localizations": {
         "de": {
@@ -2968,6 +3038,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sie können jederzeit in den App-Store-Einstellungen kündigen."
+          }
+        }
+      }
+    },
+    "You have an appointment tomorrow.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgen haben Sie einen Termin."
+          }
+        }
+      }
+    },
+    "You noted that you take biotin. Ask your practice or lab about it before the test.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie haben Biotin eingetragen. Fragen Sie vor der Blutabnahme in der Praxis oder im Labor danach."
           }
         }
       }
@@ -3047,7 +3137,17 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ihre Einträge liegen nur auf diesem iPhone, nicht in iCloud und nicht auf einem Server. Speichern Sie ab und zu eine Sicherungsdatei, zum Beispiel in „Dateien“, damit mit dem Telefon nichts verloren geht."
+            "value": "Die App sendet nichts und nutzt kein iCloud. Ihre Einträge liegen auf diesem iPhone und, falls Sie das iCloud-Backup des Geräts eingeschaltet haben, in diesem Backup. Speichern Sie ab und zu eine Sicherungsdatei, zum Beispiel in „Dateien“. Die Datei ist nicht verschlüsselt."
+          }
+        }
+      }
+    },
+    "Your morning reminder.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Erinnerung am Morgen."
           }
         }
       }
@@ -3117,7 +3217,17 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ihre Erinnerung bleibt zur selben Uhrzeit nach neuer Zeit."
+            "value": "Ihre Erinnerung kommt weiterhin zur gleichen Uhrzeit."
+          }
+        }
+      }
+    },
+    "Your reminder.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Erinnerung."
           }
         }
       }
@@ -3132,12 +3242,12 @@
         }
       }
     },
-    "Your wait after the tablet is over.": {
+    "Your wait is over.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Wartezeit nach der Tablette ist vorbei."
+            "value": "Ihre Wartezeit ist vorbei."
           }
         }
       }

@@ -124,9 +124,16 @@ final class StoreTests: XCTestCase {
         let kinds: [ReminderPlan.Kind] = [.tablet(dose: 75), .tablet(dose: nil), .notLogged, .stockLow(daysLeft: 7), .breakfast, .coffee, .minerals,
                                           .bloodTestTomorrow(biotin: true), .stopBiotin(days: 2)]
         for kind in kinds {
-            let w = ReminderScheduler.words(kind)
-            for word in ["thyrox", "Thyrox", "Schilddrüse", "thyroid", "µg", "mcg"] {
-                XCTAssertFalse((w.title + w.body).contains(word), "\(kind)")
+            for details in [false, true] {
+                let w = ReminderScheduler.words(kind, details: details)
+                for word in ["thyrox", "Thyrox", "Schilddrüse", "thyroid", "µg", "mcg"] {
+                    XCTAssertFalse((w.title + w.body).contains(word), "\(kind)")
+                }
+            }
+            // Without details: no amount, no stock, no appointment kind.
+            let quiet = ReminderScheduler.words(kind)
+            for word in ["75", "7", "Blood", "Blut", "biotin", "Biotin", "calcium", "Calcium"] {
+                XCTAssertFalse((quiet.title + quiet.body).contains(word), "\(kind)")
             }
         }
     }

@@ -28,7 +28,7 @@ enum VisitPDF {
         out.append((nil, String(localized: "Days taken: \(s.taken)")))
         out.append((nil, String(localized: "Days skipped: \(s.skipped)")))
         out.append((nil, String(localized: "Days not logged: \(s.notLogged)")))
-        out.append((nil, String(localized: "Days with calcium or iron closer than the wait: \(s.closeMinerals)")))
+        out.append((nil, String(localized: "Days with calcium or iron within the entered wait: \(s.closeMinerals)")))
         for (i, p) in s.doses.enumerated() {
             out.append((i == 0 ? String(localized: "Dose") : nil, "\(Fmt.day(p.from)): \(Fmt.schedule(p.schedule, country))"))
         }
@@ -134,7 +134,7 @@ private struct ReportFacts: View {
                 Text("Days taken: \(s.taken)")
                 Text("Days skipped: \(s.skipped)")
                 Text("Days not logged: \(s.notLogged)")
-                Text("Days with calcium or iron closer than the wait: \(s.closeMinerals)")
+                Text("Days with calcium or iron within the entered wait: \(s.closeMinerals)")
             }
             group(Text("Dose")) {
                 ForEach(Array(store.doses.compactMap { row in row.period.map { (row, $0) } }.suffix(8).enumerated()), id: \.offset) { _, pair in

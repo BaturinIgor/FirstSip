@@ -14,7 +14,7 @@ Tap "Taken" and two lanes fill with light: one for breakfast, one for coffee. Ea
 
 FREE
 • A reminder at your usual time, with a Taken button right in the notification
-• Waits from the official patient texts for Germany, the US or the UK. Change any of them if your doctor or pharmacist told you otherwise
+• Waits from the official product information for Germany, the US or the UK. Change any of them if your doctor or pharmacist told you otherwise
 • Widget and Lock Screen timer
 • Dose by weekday or alternating, with the history of every prescription
 • Lab values with your lab's own unit and range: TSH, fT4, fT3, TPO, ferritin, vitamin D, B12
@@ -30,7 +30,7 @@ MORGENTAKT PLUS
 • Week at a glance
 
 YOUR DATA STAYS WITH YOU
-No account, no analytics, no ads. Everything is stored only on your iPhone. Notifications and widgets never show the name of the medicine.
+No account, no analytics, no ads. The app sends nothing and uses no iCloud: your entries are on your iPhone. Notifications and widgets never show the name of the medicine.
 
 NO PRESSURE
 No streaks, no red numbers, no guilt.

@@ -2,7 +2,7 @@
 
 **Name (30):** Morgentakt: Tablette & Kaffee
 **Untertitel (30):** Timer bis Frühstück und Kaffee
-**Schlüsselwörter (100):** schilddrüse,l-thyroxin,levothyroxin,hashimoto,tsh,erinnerung,nüchtern,blutwerte,unterfunktion
+**Schlüsselwörter (100):** schilddrüse,hashimoto,tsh,levothyroxin,erinnerung,nüchtern,blutwerte,unterfunktion,kaffee,tablette
 
 **Werbetext (170):**
 Erst die Tablette, dann der Kaffee. Morgentakt zeigt, ab wann Frühstück und Kaffee dran sind, und erinnert ohne Vorwurf.
@@ -14,7 +14,7 @@ Ein Tipp auf „Genommen“, und zwei Streifen füllen sich mit Licht: einer fü
 
 DAS IST KOSTENLOS
 • Erinnerung zur gewohnten Zeit, mit der Taste „Genommen“ direkt in der Mitteilung
-• Wartezeiten nach den offiziellen Patiententexten für Deutschland, die USA oder Großbritannien. Jede Zeit lässt sich ändern, wenn Praxis oder Apotheke etwas anderes gesagt haben
+• Wartezeiten nach den offiziellen Produktinformationen (Fach- und Gebrauchsinformation) für Deutschland, die USA oder Großbritannien. Jede Zeit lässt sich ändern, wenn Praxis oder Apotheke etwas anderes gesagt haben
 • Widget und Sperrbildschirm-Timer
 • Dosis nach Wochentag oder im Wechsel, mit Verlauf aller Verordnungen
 • Blutwerte mit Einheit und Bereich Ihres Labors: TSH, fT4, fT3, TPO, Ferritin, Vitamin D, B12
@@ -30,7 +30,7 @@ MORGENTAKT PLUS
 • Wochenblick
 
 IHRE DATEN BLEIBEN BEI IHNEN
-Kein Konto, keine Analyse, keine Werbung. Alle Einträge liegen nur auf Ihrem iPhone. Mitteilungen und Widgets nennen nie den Namen des Medikaments.
+Kein Konto, keine Analyse, keine Werbung. Die App sendet nichts und nutzt kein iCloud: Ihre Einträge liegen auf Ihrem iPhone. Mitteilungen und Widgets nennen nie den Namen des Medikaments.
 
 OHNE DRUCK
 Keine Serien, keine roten Zahlen, kein schlechtes Gewissen. Ein ausgelassener Tag ist einfach ein ausgelassener Tag.
@@ -50,4 +50,4 @@ Datenschutz: https://baturinigor.github.io/FirstSip/privacy.html
 5. Alles für den nächsten Termin
 6. Ihre Daten bleiben auf dem iPhone
 
-**Kategorie:** Medizin (zweite: Gesundheit und Fitness). **Alter:** 12+ (medizinische Informationen, selten).
+**Kategorie:** Gesundheit und Fitness (zweite: Medizin). **Alter:** nach Fragebogen in App Store Connect (medizinische Informationen: selten). **Reguliertes Medizinprodukt:** nein.

@@ -26,6 +26,10 @@ struct PlanView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Text("Plan").headline().accessibilityAddTraits(.isHeader)
+                        .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                }
                 prescription
                 timing
                 waits
@@ -37,6 +41,7 @@ struct PlanView: View {
             }
             .page()
             .navigationTitle("Plan")
+            .toolbar(.hidden, for: .navigationBar)
             .sheet(item: $sheet) { which in
                 switch which {
                 case .dose: NewDoseSheet()
@@ -77,7 +82,7 @@ struct PlanView: View {
                     Text(verbatim: Fmt.schedule(current.schedule, p.country)).font(.body.weight(.semibold))
                     Text("Since \(Fmt.day(current.from))").font(.footnote).foregroundStyle(Palette.soft)
                     if let maker = store.doses.last(where: { $0.from == current.from })?.maker, !maker.isEmpty {
-                        Text(verbatim: maker).font(.footnote).foregroundStyle(Palette.soft)
+                        Text("Product: \(maker)").font(.footnote).foregroundStyle(Palette.soft)
                     }
                 }
             }
@@ -139,7 +144,7 @@ struct PlanView: View {
             Text("Waits after the tablet")
         } footer: {
             if p.waits.isShorter(than: p.rules) {
-                Text("One of your waits is shorter than the official text says. Keep it only if your doctor or pharmacist told you so.")
+                Text("One of your waits is shorter than the number in the source. What your doctor or pharmacist told you comes first.")
             } else {
                 Text("Change a wait if your doctor or pharmacist told you a different one.")
             }
@@ -182,10 +187,13 @@ struct PlanView: View {
                 reminder(Text("When a wait is over"), { $0.remindWaits }, { $0.remindWaits = $1 })
             }
             reminder(Text("A week before the tablets run out"), { $0.remindStock }, { $0.remindStock = $1 })
+            if p.remindTablet || p.remindWaits || p.remindStock {
+                Toggle(isOn: Binding(get: { p.remindDetails }, set: { on in store.update { $0.remindDetails = on } })) { Text("Show details in reminders") }
+            }
         } header: {
             Text("Reminders")
         } footer: {
-            Text("Reminders never show the name of the medicine. The reminder has a Taken button, so you can log without opening the app.")
+            Text("Reminders never show the name of the medicine. Without details they also show no amount, no stock and no appointment, because a locked phone is not private. The reminder has a Taken button, so you can log without opening the app.")
         }
     }
 
@@ -410,11 +418,28 @@ struct DoseHistoryScreen: View {
 struct SourcesScreen: View {
     @Environment(Store.self) private var store
 
+    /// What kind of document it is, in the words of the country it comes from.
+    static func kind(_ url: URL) -> String {
+        switch url.host() ?? "" {
+        case let h where h.hasSuffix("fachinfo.de"): return "Fachinformation (Text für Fachkreise)"
+        case let h where h.hasSuffix("apotheken-umschau.de"): return "Gebrauchsinformation (Packungsbeilage)"
+        case let h where h.hasSuffix("fda.gov"): return "FDA prescribing information"
+        case let h where h.hasSuffix("nhs.uk"): return "NHS medicines information"
+        case let h where h.hasSuffix("medicines.org.uk"): return "Summary of product characteristics (emc)"
+        default: return url.absoluteString
+        }
+    }
+
     var body: some View {
         List {
             Section {
                 ForEach(store.profile.rules.sources, id: \.self) { url in
-                    Link(destination: url) { Text(verbatim: url.host() ?? url.absoluteString) }
+                    Link(destination: url) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(verbatim: Self.kind(url)).foregroundStyle(Palette.text)
+                            Text(verbatim: url.host() ?? url.absoluteString).font(.footnote)
+                        }
+                    }
                 }
             } header: {
                 Text(verbatim: Fmt.country(store.profile.country))
@@ -431,7 +456,7 @@ struct AboutScreen: View {
     var body: some View {
         List {
             Section {
-                Text("Morgentakt is a reminder and a diary for people who take a thyroid tablet every day. It shows what the official patient texts say about the time between the tablet and food, and what you entered yourself.")
+                Text("Morgentakt is a reminder and a diary for people who take a thyroid tablet every day. It shows what the official product information says about the time between the tablet and food, and what you entered yourself.")
                 Text("It is not a medical device. It gives no diagnosis and no advice on treatment, never suggests or works out a dose, and does not say whether a lab value is good or bad.")
                 Text("Do not change how you take your medicine because of this app. Talk to your doctor or pharmacist. In an emergency call the emergency number.")
             } header: {

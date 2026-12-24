@@ -10,9 +10,18 @@ struct PaywallView: View {
 
     private var selected: Product? { store.product(for: plan) }
 
-    private var trial: Bool {
-        plan == .yearly && store.trialEligible && selected?.subscription?.introductoryOffer?.paymentMode == .freeTrial
+    /// Length of the free trial as the App Store has it, never a number of our own. Nil: no trial for this user or plan.
+    private func trialDays(_ product: Product?) -> Int? {
+        guard store.trialEligible, let offer = product?.subscription?.introductoryOffer, offer.paymentMode == .freeTrial else { return nil }
+        switch offer.period.unit {
+        case .day: return offer.period.value
+        case .week: return offer.period.value * 7
+        default: return nil
+        }
     }
+
+    private var trial: Int? { plan == .yearly ? trialDays(selected) : nil }
+    @State private var nothingToRestore = false
 
     var body: some View {
         NavigationStack {
@@ -44,10 +53,10 @@ struct PaywallView: View {
                         }
                     }
 
-                    if trial, let p = selected {
+                    if let days = trial, let p = selected {
                         Note(symbol: "calendar.badge.clock") {
-                            Text("Today: 14 days free.")
-                            Text("From day 15: \(p.displayPrice) a year, unless you cancel before.")
+                            Text("Today: \(days) days free.")
+                            Text("From day \(days + 1): \(p.displayPrice) a year, unless you cancel before.")
                             Text("You can cancel any time in the App Store settings.")
                         }
                     }
@@ -68,7 +77,7 @@ struct PaywallView: View {
 
                     Group {
                         if plan == .lifetime {
-                            Text("One payment. Nothing renews.")
+                            Text("One payment. Nothing renews. A running subscription does not end with it: cancel that in the App Store settings.")
                         } else {
                             Text("The subscription renews automatically until you cancel it. Cancel at least 24 hours before the period ends, in the App Store settings.")
                         }
@@ -79,8 +88,11 @@ struct PaywallView: View {
                         Button("Restore purchases") {
                             Task {
                                 await store.restore()
-                                if store.isPlus { dismiss() }
+                                if store.isPlus { dismiss() } else { nothingToRestore = true }
                             }
+                        }
+                        if nothingToRestore {
+                            Text("No purchase was found for this Apple Account.").font(.footnote).foregroundStyle(Palette.text)
                         }
                         Link("Terms of Use", destination: Links.terms).frame(minHeight: 44)
                         Link("Privacy Policy", destination: Links.privacy).frame(minHeight: 44)
@@ -101,8 +113,8 @@ struct PaywallView: View {
     @ViewBuilder private var buyLabel: some View {
         if busy {
             ProgressView()
-        } else if trial {
-            Text("Start 14 days free")
+        } else if let days = trial {
+            Text("Start \(days) days free")
         } else if plan == .lifetime {
             Text("Buy once")
         } else {
@@ -146,8 +158,8 @@ struct PaywallView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     planTitle(p).font(.headline).foregroundStyle(Palette.text)
                     planPrice(p, product.displayPrice).font(.subheadline).foregroundStyle(Palette.text)
-                    if p == .yearly, store.trialEligible, product.subscription?.introductoryOffer?.paymentMode == .freeTrial {
-                        Text("First 14 days free").font(.footnote.weight(.semibold)).foregroundStyle(Palette.onNote)
+                    if p == .yearly, let days = trialDays(product) {
+                        Text("First \(days) days free").font(.footnote.weight(.semibold)).foregroundStyle(Palette.onNote)
                     }
                 }
                 Spacer()

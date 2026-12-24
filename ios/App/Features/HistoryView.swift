@@ -76,7 +76,7 @@ struct HistoryView: View {
                             }
                             if let low = row.low, let high = row.high {
                                 Text("Lab range \(Fmt.number(low)) to \(Fmt.number(high))").font(.footnote).foregroundStyle(Palette.soft)
-                                    .frame(maxWidth: .infinity, alignment: .trailing)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                             }
                         }
                         Menu {
@@ -234,8 +234,8 @@ struct MonthGrid: View {
                 }
             }
             HStack(spacing: 16) {
-                legend(Circle().fill(Palette.light).overlay(Circle().strokeBorder(Palette.lightEdge)), Text("Taken"))
-                legend(Circle().strokeBorder(Palette.outline, lineWidth: 1.5), Text("Skipped"))
+                legend(Circle().fill(Palette.lightEdge).frame(width: 8, height: 8), Text("Taken"))
+                legend(Circle().strokeBorder(Palette.outline, lineWidth: 1.5).frame(width: 8, height: 8), Text("Skipped"))
                 legend(Circle().fill(Palette.action).frame(width: 6, height: 6), Text("Note"))
                 Spacer(minLength: 0)
             }
@@ -256,19 +256,17 @@ struct MonthGrid: View {
         let skipped = log?.skipped == true
         let number = Int(day.suffix(2)) ?? 0
         return Button { onTap(day) } label: {
-            ZStack {
-                if taken {
-                    Circle().fill(Palette.light).overlay(Circle().strokeBorder(Palette.lightEdge))
-                } else if skipped {
-                    Circle().strokeBorder(Palette.outline, lineWidth: 1.5)
-                }
+            // Plain numbers with small marks: a month of filled circles reads as a chain with holes.
+            VStack(spacing: 3) {
                 Text(verbatim: "\(number)").font(.subheadline.weight(day == today ? .bold : .regular)).monospacedDigit()
                     .foregroundStyle(Palette.text)
-                if store.checkIns[day] != nil {
-                    Circle().fill(Palette.action).frame(width: 5, height: 5).offset(y: 15)
+                HStack(spacing: 3) {
+                    if taken { Circle().fill(Palette.lightEdge).frame(width: 7, height: 7) }
+                    if skipped { Circle().strokeBorder(Palette.outline, lineWidth: 1.5).frame(width: 7, height: 7) }
+                    if store.checkIns[day] != nil { Circle().fill(Palette.action).frame(width: 5, height: 5) }
                 }
+                .frame(height: 7)
             }
-            .frame(width: 38, height: 38)
             .frame(maxWidth: .infinity, minHeight: 44)
             .contentShape(Rectangle())
         }
@@ -376,7 +374,8 @@ struct LabChart: View {
                 PointMark(x: .value("Day", p.date), y: .value("Value", p.value.value)).foregroundStyle(Palette.action)
             }
         }
-        .chartXAxis { AxisMarks(values: .automatic(desiredCount: 3)) }
+        .chartXAxis { AxisMarks(preset: .aligned, values: .automatic(desiredCount: 3)) }
+        .chartXScale(range: .plotDimension(padding: 16))
         .accessibilityLabel("Chart of your lab values")
     }
 }

@@ -31,7 +31,7 @@ struct OnboardingView: View {
                     Text("Tablet first. Then you see when breakfast and coffee come.").headline().accessibilityAddTraits(.isHeader)
                     Text("For people who take a thyroid tablet every morning.").font(.body).foregroundStyle(Palette.soft)
                 }
-                section(Text("Which country's patient text applies to you?")) {
+                section(Text("In which country do you get your tablets?")) {
                     Picker(selection: $country) {
                         ForEach(LeafletCountry.allCases, id: \.self) { Text(verbatim: Fmt.country($0)).tag($0) }
                     } label: { Text("Country") }

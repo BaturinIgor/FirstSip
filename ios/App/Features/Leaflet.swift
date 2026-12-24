@@ -11,11 +11,14 @@ enum Leaflet {
 
     static let checked = "2026-12-24"
 
+    /// Calcium, iron and antacids share one text, so the sheet shows them once.
+    static let rows: [Topic] = [.breakfast, .coffee, .calcium, .resin]
+
     static func title(_ t: Topic) -> String {
         switch t {
         case .breakfast: return String(localized: "Breakfast")
         case .coffee: return String(localized: "Coffee")
-        case .calcium: return String(localized: "Calcium")
+        case .calcium: return String(localized: "Calcium, iron, antacids")
         case .iron: return String(localized: "Iron")
         case .antacids: return String(localized: "Antacids")
         case .resin: return String(localized: "Colestyramine, colestipol")
@@ -61,12 +64,13 @@ enum Leaflet {
     }
 
     /// The user's wait for a topic in minutes. Nil: no number.
-    static func wait(_ t: Topic, waits: Waits, rules: LeafletRules) -> Int? {
+    static func wait(_ t: Topic, waits: Waits) -> Int? {
         switch t {
         case .breakfast: return waits.food
         case .coffee: return waits.coffee
         case .calcium, .iron, .antacids: return waits.minerals
-        case .resin: return rules.resinAfterMinutes
+        // No own setting for these, so no number of the app's: the quote stands alone.
+        case .resin: return nil
         }
     }
 
@@ -77,15 +81,13 @@ enum Leaflet {
         case .takeWhenRemembered:
             return String(localized: "Forgot it? The NHS says to take it when you remember, unless your next one is nearly due. Never take 2 at once.")
         case .notStated:
-            return String(localized: "Forgot it? Ask your pharmacist what to do today. Never take 2 at once.")
+            return String(localized: "Forgot it? The US text we read says nothing about this. Ask your pharmacist or doctor.")
         }
     }
 
     static func biotin(_ rules: LeafletRules) -> String {
-        switch rules.biotin {
-        case .stopBefore: return String(localized: "Biotin can distort the result. The US label says to stop it at least 2 days before.")
-        case .tellTheLab: return String(localized: "Biotin can distort the result. Tell the lab or practice that you take it.")
-        }
+        // The same words for every country: what to do about it is for the practice to say.
+        String(localized: "Biotin can distort the result. Tell the lab or practice that you take it.")
     }
 }
 
@@ -98,7 +100,7 @@ struct SpacingSheet: View {
         NavigationStack {
             List {
                 Section {
-                    ForEach(Leaflet.Topic.allCases) { topic in row(topic) }
+                    ForEach(Leaflet.rows) { topic in row(topic) }
                 } footer: {
                     Text("This is what the official text says, with your own times. It is not advice for your case. Other medicines and foods can matter too: ask your pharmacist.")
                 }
@@ -112,13 +114,15 @@ struct SpacingSheet: View {
     private func row(_ topic: Leaflet.Topic) -> some View {
         let p = store.profile
         let taken = store.days[DayKey.of(Date())]?.takenAt
-        let wait = Leaflet.wait(topic, waits: p.waits, rules: p.rules)
+        let wait = Leaflet.wait(topic, waits: p.waits)
+        // A clock time only for breakfast and coffee. For other medicines the app quotes and shows the user's own wait.
+        let clock = topic == .breakfast || topic == .coffee
         return VStack(alignment: .leading, spacing: 6) {
             Label { Text(verbatim: Leaflet.title(topic)).font(.headline) } icon: { Image(systemName: Leaflet.symbol(topic)) }
             Text(verbatim: Leaflet.text(topic, p.country)).font(.subheadline)
             if p.evening {
                 Text("You take the tablet in the evening as your doctor said. The texts give no times for that.").font(.footnote).foregroundStyle(Palette.soft)
-            } else if let wait, let taken {
+            } else if clock, let wait, let taken {
                 let until = Fmt.time(taken.addingTimeInterval(Double(wait) * 60))
                 Text("With today's tablet at \(Fmt.time(taken)): from \(until).")
                     .font(.subheadline.weight(.semibold)).monospacedDigit()

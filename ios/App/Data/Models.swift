@@ -28,6 +28,8 @@ enum SchemaV1: VersionedSchema {
         var secondReminder: Int? = nil
         var remindWaits: Bool = false
         var remindStock: Bool = false
+        /// Reminders say what they are about (amount, stock, appointment). Off: a locked phone shows none of it.
+        var remindDetails: Bool = false
         var bloodTestDay: String? = nil
         var takesBiotin: Bool = false
 

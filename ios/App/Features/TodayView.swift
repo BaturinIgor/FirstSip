@@ -92,9 +92,10 @@ struct TodayView: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("spacing")
 
-                Text("What your doctor or pharmacist told you comes first.").font(.footnote).foregroundStyle(Palette.soft)
+                Text("What your doctor or pharmacist told you comes first.").font(.footnote).foregroundStyle(Palette.text)
             }
             .padding(16)
+            .padding(.bottom, 24)
         }
         .onAppear { askForReview(m) }
     }
@@ -113,8 +114,8 @@ struct TodayView: View {
             switch (m.food, m.coffee) {
             case (.opens(let f), .opens(let c)) where f == c: return Text("Breakfast and coffee from \(Fmt.time(f))")
             case (.opens(let f), .opens): return Text("Breakfast from \(Fmt.time(f))")
-            case (.open, .opens(let c)): return Text("Breakfast now, coffee from \(Fmt.time(c))")
-            case (.opens(let f), .open): return Text("Coffee now, breakfast from \(Fmt.time(f))")
+            case (.open, .opens(let c)): return Text("Breakfast wait over, coffee from \(Fmt.time(c))")
+            case (.opens(let f), .open): return Text("Coffee wait over, breakfast from \(Fmt.time(f))")
             default: return Text("Time for breakfast and coffee")
             }
         }
@@ -182,7 +183,7 @@ struct TodayView: View {
     private func mineralsText(at: Date, spacing: MineralSpacing?) -> Text {
         switch spacing {
         case .tooClose(let minutes, let wait):
-            return Text("Calcium or iron at \(Fmt.time(at)): \(Fmt.minutes(minutes)) from the tablet, your wait is \(Fmt.minutes(wait)). It is noted for your doctor.")
+            return Text("Calcium or iron at \(Fmt.time(at)), \(Fmt.minutes(minutes)) after the tablet. Your wait is \(Fmt.minutes(wait)).")
         case .unknown:
             return Text("Calcium or iron at \(Fmt.time(at)). Your leaflet gives no exact number of hours for this, so ask your pharmacist.")
         default:
@@ -224,10 +225,10 @@ struct TodayView: View {
                 }
                 .buttonStyle(QuietButton())
             }
-        case .recheckWindow(let changed, let weeks):
+        case .recheckWindow(let changed, _):
             Note(symbol: "calendar.badge.clock") {
                 Text("Your dose changed on \(Fmt.shortDay(changed)).").fontWeight(.semibold)
-                Text("The US label says TSH is checked \(weeks.lowerBound) to \(weeks.upperBound) weeks after a change. Ask your practice about a date.")
+                Text("Ask your practice when the next blood test is planned.")
             }
         case .stockLow(let days, let strength):
             Note(symbol: "shippingbox") {
@@ -305,8 +306,9 @@ struct Lane: View {
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
             if case .opens(let at) = gate, at > now {
-                Text(timerInterval: now...at, countsDown: true)
-                    .font(compact ? .body.weight(.semibold) : .title2.weight(.semibold)).monospacedDigit()
+                // In words: "17:56" beside "From 19:10" reads as a second clock time.
+                Text(verbatim: Fmt.minutes(max(1, Int((at.timeIntervalSince(now) / 60).rounded(.up)))))
+                    .font(compact ? .body.weight(.semibold) : .title3.weight(.semibold)).monospacedDigit()
                     .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
                     .frame(minWidth: 64, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
             } else if case .open = gate {
@@ -382,10 +384,11 @@ struct CheckInSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("1 is low, 5 is high. Leave out what you like.").font(.footnote).foregroundStyle(Palette.soft)
+                    Text("Leave out what you like.").font(.footnote).foregroundStyle(Palette.soft)
                     ForEach(CheckIn.Scale.allCases, id: \.self) { scale in
                         VStack(alignment: .leading, spacing: 8) {
                             Text(verbatim: Fmt.scale(scale)).font(.headline)
+                            Text(verbatim: Fmt.scaleEnds(scale)).font(.footnote).foregroundStyle(Palette.soft)
                             HStack(spacing: 8) {
                                 ForEach(1...5, id: \.self) { n in
                                     let on = values[scale] == n
@@ -414,7 +417,7 @@ struct CheckInSheet: View {
                 .padding(16)
             }
             .background(Palette.page)
-            .navigationTitle(Text(verbatim: Fmt.day(day)))
+            .navigationTitle(Text(verbatim: day == DayKey.of(Date()) ? String(localized: "Today") : Fmt.shortDay(day)))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

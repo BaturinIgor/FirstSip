@@ -33,7 +33,7 @@ enum ReminderScheduler {
         defer { running = false }
         repeat {
             again = false
-            await replace(plan(store), evening: store.profile.evening)
+            await replace(plan(store), evening: store.profile.evening, details: store.profile.remindDetails)
         } while again
     }
 
@@ -49,13 +49,13 @@ enum ReminderScheduler {
             stockRunsOut: p.remindStock ? store.runOut(now: now)?.day : nil), now: now)
     }
 
-    private static func replace(_ plan: ReminderPlan, evening: Bool) async {
+    private static func replace(_ plan: ReminderPlan, evening: Bool, details: Bool) async {
         let center = UNUserNotificationCenter.current()
         guard await center.notificationSettings().authorizationStatus == .authorized else { return }
         let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
         center.removePendingNotificationRequests(withIdentifiers: old)
         for item in plan.items {
-            let (title, body) = words(item.kind, evening: evening)
+            let (title, body) = words(item.kind, evening: evening, details: details)
             let content = UNMutableNotificationContent()
             content.title = title
             content.body = body
@@ -70,27 +70,35 @@ enum ReminderScheduler {
         }
     }
 
-    /// No medicine name: a locked phone is not private.
-    static func words(_ kind: ReminderPlan.Kind, evening: Bool = false) -> (title: String, body: String) {
+    /// No medicine name, ever. Without `details` also no amount, stock or appointment: a locked phone is not private.
+    static func words(_ kind: ReminderPlan.Kind, evening: Bool = false, details: Bool = false) -> (title: String, body: String) {
+        let app = "Morgentakt"
         switch kind {
         case .tablet(let dose):
+            guard details else { return (app, evening ? String(localized: "Your reminder.") : String(localized: "Your morning reminder.")) }
             let title = evening ? String(localized: "Your tablet") : String(localized: "Your morning tablet")
             if let dose { return (title, String(localized: "Today: \(Fmt.number(dose)).")) }
             return (title, evening ? String(localized: "As your doctor told you.") : String(localized: "With water, before breakfast."))
         case .notLogged:
             // Says what the app knows, never what to do: the tablet may be taken and simply not logged.
+            guard details else { return (app, String(localized: "Nothing is logged for today yet.")) }
             return (String(localized: "Not logged yet"), String(localized: "Today's tablet has no entry yet."))
         case .stockLow(let days):
+            guard details else { return (app, String(localized: "A note about your stock is in the app.")) }
             return (String(localized: "Tablets for about \(days) more days"), String(localized: "By your own count. Time to think of a new prescription."))
-        case .breakfast: return (String(localized: "Time for breakfast"), String(localized: "Your wait after the tablet is over."))
-        case .coffee: return (String(localized: "Time for coffee"), String(localized: "Your wait after the tablet is over."))
-        case .minerals: return (String(localized: "The wait for calcium and iron is over"), String(localized: "Your wait after the tablet is over."))
+        case .breakfast: return (String(localized: "Time for breakfast"), String(localized: "Your wait is over."))
+        case .coffee: return (String(localized: "Time for coffee"), String(localized: "Your wait is over."))
+        case .minerals:
+            guard details else { return (app, String(localized: "Your wait is over.")) }
+            return (String(localized: "The wait for calcium and iron is over"), String(localized: "Your wait is over."))
         case .bloodTestTomorrow(let biotin):
+            guard details else { return (app, String(localized: "You have an appointment tomorrow.")) }
             return (String(localized: "Blood test tomorrow"),
-                    biotin ? String(localized: "Tell the lab or practice that you take biotin.")
+                    biotin ? String(localized: "You noted that you take biotin. Ask your practice or lab about it before the test.")
                            : String(localized: "Ask your practice whether to take the tablet before or after the blood draw."))
-        case .stopBiotin(let days):
-            return (String(localized: "Blood test soon"), String(localized: "The US label says to stop biotin at least \(days) days before the test."))
+        case .stopBiotin:
+            guard details else { return (app, String(localized: "A note about your appointment is in the app.")) }
+            return (String(localized: "Blood test soon"), String(localized: "You noted that you take biotin. Ask your practice or lab about it before the test."))
         }
     }
 }
