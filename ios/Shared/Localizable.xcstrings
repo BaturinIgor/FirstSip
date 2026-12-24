@@ -352,6 +352,16 @@
         }
       }
     },
+    "Back": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
+          }
+        }
+      }
+    },
     "Back to the official text": {
       "localizations": {
         "de": {
@@ -732,6 +742,16 @@
         }
       }
     },
+    "Continue": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        }
+      }
+    },
     "Copy the unit from your report. The app never converts units.": {
       "localizations": {
         "de": {
@@ -942,6 +962,16 @@
         }
       }
     },
+    "Enter only what was prescribed. The app never works out or suggests a dose.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tragen Sie nur ein, was verordnet wurde. Die App berechnet oder empfiehlt nie eine Dosis."
+          }
+        }
+      }
+    },
     "Enter only what your doctor prescribed. Earlier doses stay in your history.": {
       "localizations": {
         "de": {
@@ -998,6 +1028,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selbst eingetragen in der App Morgentakt. Keine medizinische Bewertung."
+          }
+        }
+      }
+    },
+    "Everything can be changed later in Plan.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles lässt sich später unter „Plan“ ändern."
           }
         }
       }
@@ -3018,6 +3058,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wann haben Sie die Tablette genommen?"
+          }
+        }
+      }
+    },
+    "When do you usually take it?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wann nehmen Sie sie gewöhnlich?"
           }
         }
       }

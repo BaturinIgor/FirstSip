@@ -109,14 +109,21 @@ final class ScreensTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-demo", "onboarding", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
+        let next = app.buttons["next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 20))
+        for _ in 0..<4 where !next.isHittable { app.swipeUp() }
+        next.tap()
         let dose = app.textFields["dose"].firstMatch
-        XCTAssertTrue(dose.waitForExistence(timeout: 20))
-        XCTAssertFalse(app.buttons["start"].isEnabled)
+        XCTAssertTrue(dose.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["next"].isEnabled)
         dose.tap()
         dose.typeText("62,5")
+        XCTAssertTrue(app.buttons["next"].isEnabled, "The dose counts while it is typed")
+        for _ in 0..<4 where !app.buttons["next"].isHittable { app.swipeUp() }
+        app.buttons["next"].tap()
         let start = app.buttons["start"]
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
         for _ in 0..<4 where !start.isHittable { app.swipeUp() }
-        XCTAssertTrue(start.isEnabled, "The dose counts while it is typed")
         start.tap()
         let take = app.buttons["take"]
         XCTAssertTrue(take.waitForExistence(timeout: 10))

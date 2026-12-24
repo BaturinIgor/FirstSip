@@ -20,6 +20,7 @@ struct TodayView: View {
                 content(now: context.date)
             }
             .background(Palette.page)
+            .statusBarCover()
             .toolbar(.hidden, for: .navigationBar)
         }
         .sheet(item: $sheet) { which in

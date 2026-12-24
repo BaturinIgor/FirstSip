@@ -44,6 +44,11 @@ extension View {
         font(.footnote.weight(.semibold)).foregroundStyle(Palette.soft).textCase(.uppercase)
     }
 
+    /// Screens without a navigation bar: keeps scrolled content from showing behind the clock and battery.
+    func statusBarCover() -> some View {
+        overlay(alignment: .top) { Palette.page.ignoresSafeArea(edges: .top).frame(height: 0) }
+    }
+
     func page() -> some View {
         scrollContentBackground(.hidden).background(Palette.page)
     }

@@ -29,6 +29,7 @@ struct HistoryView: View {
                 .padding(16)
             }
             .background(Palette.page)
+            .statusBarCover()
             .toolbar(.hidden, for: .navigationBar)
             .sheet(item: $editing) { DaySheet(day: $0.id) }
             .sheet(isPresented: $addLab) { LabEditor(kind: kind) }

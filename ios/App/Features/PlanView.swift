@@ -40,6 +40,8 @@ struct PlanView: View {
                 about
             }
             .page()
+            .headerProminence(.increased)
+            .statusBarCover()
             .navigationTitle("Plan")
             .toolbar(.hidden, for: .navigationBar)
             .sheet(item: $sheet) { which in

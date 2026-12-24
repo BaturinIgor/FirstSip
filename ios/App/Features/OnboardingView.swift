@@ -1,7 +1,7 @@
 import MorningCore
 import SwiftUI
 
-/// One page: whose text, which dose, what time. No account, no paywall.
+/// Three short steps: whose text, which dose, what time. No account, no paywall.
 struct OnboardingView: View {
     @Environment(Store.self) private var store
     @State private var country = Self.guess
@@ -22,48 +22,78 @@ struct OnboardingView: View {
     /// Fixed when the screen opens, so the example lane stands still.
     @State private var opened = Date()
 
+    /// One question per screen, so nothing is below the fold at large text.
+    @State private var step = 0
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 6) {
-                        LightFill(fraction: 0.7).fill(Palette.light).frame(width: 44, height: 14).background(Palette.card).clipShape(Capsule())
-                        Text(verbatim: "Morgentakt").overline()
-                    }
-                    .accessibilityHidden(true)
-                    Text("Tablet first. Then you see when breakfast and coffee come.").headline().accessibilityAddTraits(.isHeader)
-                    Text("For people who take a thyroid tablet every morning.").font(.body).foregroundStyle(Palette.soft)
-                    // The idea in one picture, before any question: a lane filling with light.
-                    Lane(title: Text("Breakfast and coffee"), symbol: "cup.and.saucer", gate: .opens(at: opened.addingTimeInterval(18 * 60)),
-                         tablet: .taken(at: opened.addingTimeInterval(-12 * 60)), wait: 30, now: opened)
-                        .accessibilityHidden(true)
-                        .padding(.top, 8)
+                HStack(spacing: 6) {
+                    LightFill(fraction: Double(step + 1) / 3).fill(Palette.light).frame(width: 44, height: 14).background(Palette.card).clipShape(Capsule())
+                    Text(verbatim: "Morgentakt").overline()
                 }
-                section(Text("In which country do you get your tablets?")) {
-                    Picker(selection: $country) {
-                        ForEach(LeafletCountry.allCases, id: \.self) { Text(verbatim: Fmt.country($0)).tag($0) }
-                    } label: { Text("Country") }
-                        .pickerStyle(.menu).labelsHidden().frame(minHeight: 44)
-                    Text("The waiting times differ from country to country.").font(.footnote).foregroundStyle(Palette.soft)
+                .accessibilityHidden(true)
+                switch step {
+                case 0: intro
+                case 1: dose
+                default: timing
                 }
-                section(Text("Your dose, as on the prescription")) {
-                    DoseEditor(country: country, start: DayKey.of(Date())) { schedule = $0 }
-                }
-                section(Text("Usual time")) {
-                    DatePicker(selection: $time, displayedComponents: .hourAndMinute) { Text("Tablet at") }.frame(minHeight: 44)
-                    Toggle(isOn: $remind) { Text("Remind me at this time") }.frame(minHeight: 44)
-                }
-                Text("Morgentakt reminds and records. It is not medical advice, does not suggest doses and does not assess lab values.")
-                    .font(.footnote).foregroundStyle(Palette.soft)
-                Button(action: finish) { Text("Start") }
-                    .buttonStyle(PrimaryButton()).disabled(schedule == nil)
-                    .accessibilityIdentifier("start")
             }
             .padding(16)
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Palette.page)
         .foregroundStyle(Palette.text)
+    }
+
+    @ViewBuilder private var intro: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Tablet first. Then you see when breakfast and coffee come.").headline().accessibilityAddTraits(.isHeader)
+            Text("For people who take a thyroid tablet every morning.").font(.body).foregroundStyle(Palette.soft)
+            // The idea in one picture, before any question: a lane filling with light.
+            Lane(title: Text("Breakfast and coffee"), symbol: "cup.and.saucer", gate: .opens(at: opened.addingTimeInterval(18 * 60)),
+                 tablet: .taken(at: opened.addingTimeInterval(-12 * 60)), wait: 30, now: opened)
+                .accessibilityHidden(true)
+                .padding(.top, 8)
+        }
+        section(Text("In which country do you get your tablets?")) {
+            Picker(selection: $country) {
+                ForEach(LeafletCountry.allCases, id: \.self) { Text(verbatim: Fmt.country($0)).tag($0) }
+            } label: { Text("Country") }
+                .pickerStyle(.menu).labelsHidden().frame(minHeight: 44)
+            Text("The waiting times differ from country to country.").font(.footnote).foregroundStyle(Palette.soft)
+        }
+        Text("Morgentakt reminds and records. It is not medical advice, does not suggest doses and does not assess lab values.")
+            .font(.footnote).foregroundStyle(Palette.soft)
+        Button { step = 1 } label: { Text("Continue") }
+            .buttonStyle(PrimaryButton())
+            .accessibilityIdentifier("next")
+    }
+
+    @ViewBuilder private var dose: some View {
+        Text("Your dose, as on the prescription").headline().accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: 12) {
+            DoseEditor(country: country, start: DayKey.of(Date())) { schedule = $0 }
+        }
+        .panel()
+        Text("Enter only what was prescribed. The app never works out or suggests a dose.").font(.footnote).foregroundStyle(Palette.soft)
+        Button { step = 2 } label: { Text("Continue") }
+            .buttonStyle(PrimaryButton()).disabled(schedule == nil)
+            .accessibilityIdentifier("next")
+        Button("Back") { step = 0 }.buttonStyle(QuietButton())
+    }
+
+    @ViewBuilder private var timing: some View {
+        Text("When do you usually take it?").headline().accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: 12) {
+            DatePicker(selection: $time, displayedComponents: .hourAndMinute) { Text("Tablet at") }.frame(minHeight: 44)
+            Toggle(isOn: $remind) { Text("Remind me at this time") }.frame(minHeight: 44)
+        }
+        .panel()
+        Text("Everything can be changed later in Plan.").font(.footnote).foregroundStyle(Palette.soft)
+        Button(action: finish) { Text("Start") }
+            .buttonStyle(PrimaryButton()).disabled(schedule == nil)
+            .accessibilityIdentifier("start")
     }
 
     private func section<C: View>(_ title: Text, @ViewBuilder _ content: () -> C) -> some View {
