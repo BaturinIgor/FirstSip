@@ -1,0 +1,82 @@
+name: Store screenshots
+
+# The App Store screenshots in every language, with captions (tools/store/compose.py), published on the store-screens branch
+# and put into the editable version in App Store Connect (tools/asc/screenshots.py). Run by hand. Submits nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Put them into App Store Connect
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: macos-15
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Xcode 26 or later
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -E '/Xcode_(2[6-9]|[3-9][0-9])[0-9.]*\.app$' | sort -V | tail -1)
+          [ -n "$X" ] || { echo "::error::No Xcode 26 or later on this runner"; exit 1; }
+          sudo xcode-select -s "$X"
+      - name: Generate project
+        run: brew install xcodegen && xcodegen generate
+      - name: Pick the large iPhone
+        id: sim
+        run: python3 scripts/pick_simulators.py >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Morgentakt.xcodeproj -scheme Screens -destination "id=${{ steps.sim.outputs.large }}" \
+            -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcodebuild.log | grep -E "error:|\*\* " || { tail -80 xcodebuild.log; exit 1; }
+      - name: Screenshots in every language
+        run: |
+          id=${{ steps.sim.outputs.large }}
+          xcrun simctl boot "$id" || true
+          xcrun simctl bootstatus "$id" -b
+          for pair in de:de_DE en:en_US fr:fr_FR es:es_ES nl:nl_NL; do
+            lang=${pair%%:*}; locale=${pair#*:}
+            # A zone where it is seven in the morning right now.
+            zone=$(python3 -c "import datetime; h=datetime.datetime.now(datetime.timezone.utc).hour; o=(7-h)%24; o=o-24 if o>14 else o; print('Etc/GMT' + ('' if o==0 else ('-' if o>0 else '+')+str(abs(o))))")
+            minute=$(date -u +%M)
+            case $lang in en|es) clock="7:$minute";; *) clock="07:$minute";; esac
+            xcrun simctl status_bar "$id" override --time "$clock" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+            TEST_RUNNER_STORE_LANG=$lang TEST_RUNNER_STORE_LOCALE=$locale TEST_RUNNER_STORE_TZ=$zone \
+              xcodebuild test-without-building -project Morgentakt.xcodeproj -scheme Screens -destination "id=$id" -derivedDataPath DerivedData \
+              -only-testing:MorgentaktUITests/StoreShots -resultBundlePath "store-$lang.xcresult" CODE_SIGNING_ALLOWED=NO 2>&1 \
+              | grep -E "error:|Test Case .*(passed|failed)|Executed|\*\* " || true
+            xcrun xcresulttool export attachments --path "store-$lang.xcresult" --output-path "raw-$lang" || true
+            python3 scripts/collect_screens.py "raw-$lang" raw
+          done
+          ls raw
+      - name: Captions
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q pillow pyjwt cryptography requests
+          "$RUNNER_TEMP/venv/bin/python" ../tools/store/compose.py raw store
+          [ "$(ls store | wc -l)" -ge 5 ]
+      - name: Publish small copies on the store-screens branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pub"
+          for f in store/*.png; do sips -Z 1400 -s format jpeg -s formatOptions 75 "$f" --out "$RUNNER_TEMP/pub/$(basename "${f%.png}").jpg" >/dev/null; done
+          cd "$RUNNER_TEMP/pub" && git init -q && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Store screenshots of ${{ github.sha }}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/store-screens
+      - name: Put them into App Store Connect
+        if: inputs.upload
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY: ${{ secrets.ASC_KEY_P8 || secrets.ASC_PRIVATE_KEY }}
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" ../tools/asc/screenshots.py store

@@ -13,6 +13,6 @@ for test in json.load(open(manifest)):
         ext = os.path.splitext(a["exportedFileName"])[1]
         # "de-due_0_6F1C….png" -> "de-due.png"
         base = re.sub(r"_\d+_[0-9A-Fa-f-]{36}$", "", os.path.splitext(name)[0])
-        if not re.match(r"^(de|en|audit)-", base):
+        if not re.match(r"^(de|en|audit|store)-", base):
             continue
         shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(out, base + ext))
