@@ -10,10 +10,11 @@ struct DoseEditor: View {
     /// Nil while the entry is incomplete.
     let onChange: (DoseSchedule?) -> Void
     @State private var mode: Mode = .same
-    @State private var single: Double?
-    @State private var first: Double?
-    @State private var second: Double?
-    @State private var week: [Double?] = Array(repeating: nil, count: 7)
+    // Text, so the entry counts while it is typed and both "62,5" and "62.5" are read.
+    @State private var single = ""
+    @State private var first = ""
+    @State private var second = ""
+    @State private var week = Array(repeating: "", count: 7)
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -40,19 +41,21 @@ struct DoseEditor: View {
     private var result: DoseSchedule? {
         let s: DoseSchedule?
         switch mode {
-        case .same: s = single.map { .everyDay($0) }
-        case .weekdays: s = week.contains { $0 == nil } ? nil : .weekdays(week.compactMap { $0 })
+        case .same: s = Fmt.parse(single).map { .everyDay($0) }
+        case .weekdays:
+            let doses = week.compactMap { Fmt.parse($0) }
+            s = doses.count == 7 ? .weekdays(doses) : nil
         case .alternating:
-            if let first, let second { s = .alternating(first: first, second: second, start: start) } else { s = nil }
+            if let a = Fmt.parse(first), let b = Fmt.parse(second) { s = .alternating(first: a, second: b, start: start) } else { s = nil }
         }
         return s.flatMap { $0.isValid ? $0 : nil }
     }
 
-    private func field(_ label: Text, _ value: Binding<Double?>) -> some View {
+    private func field(_ label: Text, _ value: Binding<String>) -> some View {
         HStack(spacing: 12) {
             label.font(.body)
             Spacer(minLength: 0)
-            TextField(value: value, format: .number, prompt: Text(verbatim: "–")) { label }
+            TextField(text: value, prompt: Text(verbatim: "–")) { label }
                 .keyboardType(.decimalPad)
                 .multilineTextAlignment(.trailing)
                 .font(.title3.weight(.semibold)).monospacedDigit()

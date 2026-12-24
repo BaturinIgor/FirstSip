@@ -9,6 +9,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   rules:
     runs-on: ubuntu-latest
@@ -24,7 +27,7 @@ jobs:
 
   app:
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 75
     defaults:
       run:
         working-directory: ios
@@ -63,10 +66,24 @@ jobs:
               -resultBundlePath "$name.xcresult" CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcodebuild.log \
               | grep -E "error:|Test Case .*(passed|failed)|Executed|\*\* " || ok=1
             mkdir -p "screens/$name"
-            xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "screens/$name" || true
+            xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "raw/$name" || true
+            python3 scripts/collect_screens.py "raw/$name" "screens/$name"
             [ $ok = 0 ] || failed=1
           done
           [ -z "${failed:-}" ]
+      - name: Publish the screenshots on the ci-screens branch
+        # Small JPEGs of made-up data, so they can be looked at without downloading the artifact.
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          [ -d screens ] || exit 0
+          mkdir -p "$RUNNER_TEMP/pub" && cp -R screens/. "$RUNNER_TEMP/pub/"
+          cd "$RUNNER_TEMP/pub"
+          find . -name '*.png' | while read -r f; do sips -Z 1100 -s format jpeg -s formatOptions 70 "$f" --out "${f%.png}.jpg" >/dev/null && rm "$f"; done
+          git init -q && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screens of ${{ github.sha }}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/ci-screens
       - uses: actions/upload-artifact@v4
         if: always()
         with:
