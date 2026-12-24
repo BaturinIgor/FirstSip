@@ -23,5 +23,25 @@
   "name": "Morgentakt: Thyroid Pill Timer",
   "subtitle": "Medication reminder & coffee",
   "keywords": "meds,schedule,dose,refill,blood,test,t4,t3,hypothyroid,alarm,widget,morning,routine,iron,calcium"
+ },
+ "fr-FR": {
+  "name": "Morgentakt: Thyroïde Minuteur",
+  "subtitle": "Rappel comprimé, puis café",
+  "keywords": "hashimoto,tsh,lévothyroxine,hypothyroïdie,médicament,pilule,petit-déjeuner,jeun,analyses,alarme"
+ },
+ "fr-CA": {
+  "name": "Morgentakt: Thyroïde Minuteur",
+  "subtitle": "Rappel comprimé, puis café",
+  "keywords": "hashimoto,tsh,lévothyroxine,hypothyroïdie,médicament,pilule,déjeuner,jeun,prise,sang,alarme,suivi"
+ },
+ "es-ES": {
+  "name": "Morgentakt: Tiroides y café",
+  "subtitle": "Recordatorio de la pastilla",
+  "keywords": "hashimoto,tsh,levotiroxina,hipotiroidismo,medicamento,comprimido,ayunas,desayuno,análisis,alarma"
+ },
+ "nl-NL": {
+  "name": "Morgentakt: Schildklier Timer",
+  "subtitle": "Tablet herinnering & koffie",
+  "keywords": "hashimoto,tsh,levothyroxine,hypothyreoïdie,medicijn,pil,wekker,ontbijt,nuchter,bloedwaarden,alarm"
  }
 }
