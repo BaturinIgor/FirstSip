@@ -502,12 +502,32 @@
         }
       }
     },
+    "Breakfast from %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frühstück ab %@."
+          }
+        }
+      }
+    },
     "Breakfast wait over, coffee from %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wartezeit fürs Frühstück vorbei, Kaffee ab %@"
+          }
+        }
+      }
+    },
+    "Breakfast: wait over since %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frühstück: Wartezeit vorbei seit %@."
           }
         }
       }
@@ -712,12 +732,32 @@
         }
       }
     },
+    "Coffee from %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaffee ab %@."
+          }
+        }
+      }
+    },
     "Coffee wait over, breakfast from %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wartezeit für Kaffee vorbei, Frühstück ab %@"
+          }
+        }
+      }
+    },
+    "Coffee: wait over since %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaffee: Wartezeit vorbei seit %@."
           }
         }
       }
@@ -1872,6 +1912,16 @@
         }
       }
     },
+    "Open Morgentakt once to set it up.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen Sie Morgentakt einmal, um die App einzurichten."
+          }
+        }
+      }
+    },
     "Open questions are printed on the summary for your appointment.": {
       "localizations": {
         "de": {
@@ -2128,6 +2178,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sicherungsdatei speichern"
+          }
+        }
+      }
+    },
+    "Says when your waits for breakfast and coffee end today.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sagt, wann Ihre Wartezeiten für Frühstück und Kaffee heute enden."
           }
         }
       }
@@ -3058,6 +3118,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wann haben Sie die Tablette genommen?"
+          }
+        }
+      }
+    },
+    "When do my waits end?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wann enden meine Wartezeiten?"
           }
         }
       }

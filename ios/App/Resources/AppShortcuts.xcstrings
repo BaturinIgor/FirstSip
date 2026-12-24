@@ -1,0 +1,16 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Log my tablet in ${applicationName}" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tablette in ${applicationName} eintragen" } }
+      }
+    },
+    "When do my waits end in ${applicationName}" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wann enden meine Wartezeiten in ${applicationName}" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
