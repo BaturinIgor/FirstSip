@@ -1,0 +1,85 @@
+name: FirstSip
+options:
+  bundleIdPrefix: com.firstsip
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+packages:
+  MorningCore:
+    path: Core
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: 46V47ZSX5V
+    TARGETED_DEVICE_FAMILY: "1"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+targets:
+  FirstSip:
+    type: application
+    platform: iOS
+    sources: [FirstSip, Shared]
+    dependencies:
+      - target: FirstSipWidgets
+      - package: MorningCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.firstsip.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: First Sip
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"
+  FirstSipWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [FirstSipWidgets, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.firstsip.app.widgets
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: FirstSipWidgets/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: First Sip
+        SKIP_INSTALL: YES
+  FirstSipTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [FirstSipTests]
+    dependencies:
+      - target: FirstSip
+      - package: MorningCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.firstsip.app.tests
+  FirstSipUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [FirstSipUITests]
+    dependencies:
+      - target: FirstSip
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.firstsip.app.uitests
+        TEST_TARGET_NAME: FirstSip
+schemes:
+  FirstSip:
+    build:
+      targets:
+        FirstSip: all
+        FirstSipTests: [test]
+    test:
+      targets: [FirstSipTests]
+  Screens:
+    build:
+      targets:
+        FirstSip: all
+        FirstSipUITests: [test]
+    test:
+      targets: [FirstSipUITests]

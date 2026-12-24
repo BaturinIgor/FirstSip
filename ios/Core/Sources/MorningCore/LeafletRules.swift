@@ -1,0 +1,99 @@
+import Foundation
+
+/// What each country's official text says about taking a levothyroxine tablet.
+///
+/// The texts disagree, so there is no shared default: a rule a source does not state stays nil,
+/// and the app says so instead of borrowing a number from another country.
+/// Checked against the sources on 2026-12-24. Change a number only together with its source.
+public enum LeafletCountry: String, CaseIterable, Codable, Sendable {
+    case de, us, gb
+}
+
+public struct LeafletRules: Equatable, Sendable {
+    /// What to do about a tablet that was forgotten.
+    public enum Missed: Equatable, Sendable {
+        /// Carry on with the next one at the usual time, never double.
+        case continueAsUsual
+        /// Take it when you remember, unless the next one is nearly due. Never two at once.
+        case takeWhenRemembered
+        /// The source we read says nothing.
+        case notStated
+    }
+
+    /// Biotin can distort thyroid blood tests.
+    public enum Biotin: Equatable, Sendable {
+        case stopBefore(days: Int)
+        case tellTheLab
+    }
+
+    public let country: LeafletCountry
+    /// Shortest wait before breakfast, in minutes.
+    public let foodMinutes: Int
+    /// The longer end when the source gives a range.
+    public let foodMinutesUpper: Int?
+    /// Shortest wait before coffee. Nil: not mentioned, so coffee follows breakfast.
+    public let coffeeMinutes: Int?
+    public let coffeeMinutesUpper: Int?
+    /// Wait after the tablet before calcium or iron. Nil: the source gives no number.
+    public let mineralsAfterMinutes: Int?
+    /// Wait after calcium or iron before the tablet. Nil: the source gives no number.
+    public let mineralsBeforeMinutes: Int?
+    public let missed: Missed
+    public let biotin: Biotin
+    public let sources: [URL]
+
+    public static func of(_ country: LeafletCountry) -> LeafletRules {
+        switch country {
+        case .de:
+            // "morgens nüchtern mindestens eine halbe Stunde vor dem Frühstück";
+            // coffee "eine halbe bis eine Stunde"; calcium, iron, aluminium: tablet "mindestens zwei Stunden vor diesen".
+            return LeafletRules(
+                country: .de, foodMinutes: 30, foodMinutesUpper: nil, coffeeMinutes: 30, coffeeMinutesUpper: 60,
+                mineralsAfterMinutes: 120, mineralsBeforeMinutes: nil, missed: .continueAsUsual, biotin: .tellTheLab,
+                sources: urls("https://www.fachinfo.de/pdf/003011",
+                              "https://www.apotheken-umschau.de/medikamente/beipackzettel/l-thyroxin-50-henning-tabletten-in-kalenderpackung-297046.html"))
+        case .us:
+            // "on an empty stomach, one-half to one hour before breakfast";
+            // "at least 4 hours before or after drugs known to interfere"; biotin: stop "at least 2 days prior".
+            return LeafletRules(
+                country: .us, foodMinutes: 30, foodMinutesUpper: 60, coffeeMinutes: nil, coffeeMinutesUpper: nil,
+                mineralsAfterMinutes: 240, mineralsBeforeMinutes: 240, missed: .notStated, biotin: .stopBefore(days: 2),
+                sources: urls("https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021342s028lbl.pdf"))
+        case .gb:
+            // NHS: 30 to 60 minutes before food, tea or coffee. SmPC: "an interval of several hours", no number.
+            return LeafletRules(
+                country: .gb, foodMinutes: 30, foodMinutesUpper: 60, coffeeMinutes: 30, coffeeMinutesUpper: 60,
+                mineralsAfterMinutes: nil, mineralsBeforeMinutes: nil, missed: .takeWhenRemembered, biotin: .tellTheLab,
+                sources: urls("https://www.nhs.uk/medicines/levothyroxine/",
+                              "https://www.medicines.org.uk/emc/product/12322/smpc"))
+        }
+    }
+
+    private static func urls(_ s: String...) -> [URL] { s.compactMap(URL.init(string:)) }
+}
+
+/// The waits the user follows: the leaflet's, or what their own doctor or pharmacist told them.
+public struct Waits: Equatable, Codable, Sendable {
+    public var food: Int
+    public var coffee: Int
+    /// Nil until the user enters a number, where the leaflet gives none.
+    public var minerals: Int?
+
+    public init(food: Int, coffee: Int, minerals: Int?) {
+        self.food = food
+        self.coffee = coffee
+        self.minerals = minerals
+    }
+
+    public init(rules: LeafletRules) {
+        self.init(food: rules.foodMinutes, coffee: rules.coffeeMinutes ?? rules.foodMinutes, minerals: rules.mineralsAfterMinutes)
+    }
+
+    /// True when any wait is shorter than the leaflet says, so the app can point it out.
+    public func isShorter(than rules: LeafletRules) -> Bool {
+        if food < rules.foodMinutes { return true }
+        if coffee < rules.coffeeMinutes ?? rules.foodMinutes { return true }
+        if let r = rules.mineralsAfterMinutes, let m = minerals, m < r { return true }
+        return false
+    }
+}
