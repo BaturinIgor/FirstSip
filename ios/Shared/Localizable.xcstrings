@@ -552,6 +552,16 @@
         }
       }
     },
+    "Change": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderung"
+          }
+        }
+      }
+    },
     "Change a wait if your doctor or pharmacist told you a different one.": {
       "localizations": {
         "de": {
@@ -1172,6 +1182,16 @@
         }
       }
     },
+    "High": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obergrenze"
+          }
+        }
+      }
+    },
     "History": {
       "localizations": {
         "de": {
@@ -1338,6 +1358,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trägt die heutige Tablette ein und startet die Wartezeit."
+          }
+        }
+      }
+    },
+    "Low": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untergrenze"
           }
         }
       }
@@ -1948,6 +1978,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sicherungsdatei speichern"
+          }
+        }
+      }
+    },
+    "Scale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skala"
           }
         }
       }

@@ -12,7 +12,7 @@ SPEC = re.compile(r"%(?:\d+\$)?(?:lld|@)")
 LIT = r'"((?:[^"\\]|\\\((?:[^()"]|"[^"]*"|\((?:[^()]|\([^()]*\))*\))*\)|\\.)*)"'
 CALLS = ["Text", "Label", "Button", "Toggle", "Section", "Picker", "DatePicker", "TextField", "Stepper", "LabeledContent", "Link", "Menu",
          "IntentDescription", "navigationTitle", "accessibilityLabel", "accessibilityHint", "accessibilityValue", "alert",
-         "confirmationDialog", "configurationDisplayName", "description"]
+         "confirmationDialog", "configurationDisplayName", "description", "value"]
 PAT = re.compile(r"(?:\b(?:" + "|".join(CALLS) + r")\(|String\(localized: |LocalizedStringResource = )" + LIT)
 
 
@@ -57,7 +57,11 @@ if __name__ == "__main__":
         used = {normal(k) for k in keys}
         bad += ["not used: " + k for k in sorted(strings) if SPEC.sub("%", k) not in used]
     for k, v in strings.items():
-        de = v["localizations"]["de"]["stringUnit"]["value"]
+        de = v.get("localizations", {}).get("de", {}).get("stringUnit", {}).get("value")
+        if de is None:
+            # Xcode adds a key it finds in the code while building. No German yet.
+            bad.append("no German (found by Xcode): " + k)
+            continue
         if sorted(SPEC.findall(k)) != sorted(SPEC.findall(de)):
             bad.append("placeholders differ: " + k)
     print("\n".join(bad) or f"{len(strings)} texts, all in German")
