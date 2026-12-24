@@ -54,6 +54,15 @@ enum Leaflet {
         case (.ca, .coffee), (.au, .coffee): return String(localized: "The parts we read do not mention coffee, so the app treats it like breakfast.")
         case (.ca, .calcium), (.ca, .iron), (.ca, .antacids), (.ca, .resin):
             return String(localized: "Take it at least 4 hours before or after medicines that can affect how it is absorbed. The text lists calcium, iron, antacids and cholestyramine among them.")
+        case (.fr, .breakfast): return String(localized: "Take it preferably in the morning on an empty stomach, half an hour before breakfast.")
+        case (.es, .breakfast): return String(localized: "Take it in the morning on an empty stomach, at least half an hour before breakfast.")
+        case (.nl, .breakfast): return String(localized: "Take it once a day, half an hour before breakfast.")
+        case (.fr, .coffee), (.es, .coffee), (.nl, .coffee): return String(localized: "The parts we read do not mention coffee, so the app treats it like breakfast.")
+        case (.fr, .calcium), (.fr, .iron), (.fr, .antacids), (.fr, .resin):
+            return String(localized: "Keep it apart from iron, calcium, antacids and resins, by more than 2 hours if possible.")
+        case (.es, .calcium), (.es, .iron), (.es, .antacids), (.nl, .calcium), (.nl, .iron), (.nl, .antacids):
+            return String(localized: "Take it at least 2 hours before calcium, iron or antacids with aluminium.")
+        case (.es, .resin), (.nl, .resin): return String(localized: "Take it 4 to 5 hours before colestyramine or colestipol.")
         case (.au, .breakfast): return String(localized: "Take it first thing in the morning on an empty stomach, at least 30 and preferably 60 minutes before food.")
         case (.au, .calcium), (.au, .iron), (.au, .antacids), (.au, .resin):
             return String(localized: "Calcium, iron, antacids and cholestyramine are listed as medicines that can interfere. The consumer text gives no number of hours. Ask your pharmacist.")
@@ -84,7 +93,11 @@ enum Leaflet {
     static func missed(_ rules: LeafletRules) -> String {
         switch rules.missed {
         case .continueAsUsual:
-            return String(localized: "Forgot it? The German patient information says not to make up for the missed tablet and to carry on at the usual time.")
+            switch rules.country {
+            case .es: return String(localized: "Forgot it? The Spanish leaflet says not to take a double dose and to take the normal dose the next day.")
+            case .nl: return String(localized: "Forgot it? The Dutch leaflet says not to take a double dose and to take the next one at the next breakfast.")
+            default: return String(localized: "Forgot it? The German patient information says not to make up for the missed tablet and to carry on at the usual time.")
+            }
         case .takeWhenRemembered:
             switch rules.country {
             case .ca: return String(localized: "Forgot it? The Canadian patient information says to take it as soon as you remember and never a double amount.")
@@ -92,6 +105,9 @@ enum Leaflet {
             default: return String(localized: "Forgot it? The NHS says to take it when you remember, unless your next one is nearly due. Never take 2 at once.")
             }
         case .notStated:
+            if rules.country == .fr {
+                return String(localized: "Forgot it? The French leaflet only says to contact your doctor when several doses were missed. Ask your pharmacist about a single one.")
+            }
             return String(localized: "Forgot it? The US text we read says nothing about this. Ask your pharmacist or doctor.")
         }
     }

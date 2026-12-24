@@ -239,7 +239,7 @@ final class Store {
         }
         let log = days[today]
         return WidgetSnapshot(onboarded: profile.onboarded, evening: profile.evening, hour: profile.doseHour, minute: profile.doseMinute,
-                              waits: profile.waits, doses: ahead, unit: profile.country == .de ? "µg" : "mcg",
+                              waits: profile.waits, doses: ahead, unit: Fmt.unit(profile.country),
                               day: today, takenAt: log?.takenAt, skipped: log?.skipped ?? false)
     }
 

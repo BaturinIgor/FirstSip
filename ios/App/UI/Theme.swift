@@ -93,10 +93,17 @@ enum Fmt {
         return v
     }
 
+    static func unit(_ country: LeafletCountry) -> String {
+        switch country {
+        case .de, .fr, .es, .nl: return "µg"
+        default: return "mcg"
+        }
+    }
+
     /// The way each country's packs print it.
     static func dose(_ v: Double, _ country: LeafletCountry) -> String {
         switch country {
-        case .de: return "\(number(v)) µg"
+        case .de, .fr, .es, .nl: return "\(number(v)) µg"
         case .us, .ca: return "\(number(v)) mcg"
         case .gb, .au: return String(localized: "\(number(v)) micrograms")
         }
@@ -170,6 +177,9 @@ enum Fmt {
         case .gb: return String(localized: "United Kingdom")
         case .ca: return String(localized: "Canada")
         case .au: return String(localized: "Australia")
+        case .fr: return String(localized: "France")
+        case .es: return String(localized: "Spain")
+        case .nl: return String(localized: "Netherlands")
         }
     }
 }

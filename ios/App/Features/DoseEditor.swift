@@ -61,7 +61,7 @@ struct DoseEditor: View {
                 .font(.title3.weight(.semibold)).monospacedDigit()
                 .frame(width: 96)
                 .accessibilityIdentifier("dose")
-            Text(verbatim: country == .de ? "µg" : "mcg").foregroundStyle(Palette.soft)
+            Text(verbatim: Fmt.unit(country)).foregroundStyle(Palette.soft)
         }
         .padding(.horizontal, 12)
         .frame(minHeight: 48)

@@ -1232,6 +1232,26 @@
         }
       }
     },
+    "Forgot it? The Dutch leaflet says not to take a double dose and to take the next one at the next breakfast.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergessen? Laut niederländischer Packungsbeilage nehmen Sie keine doppelte Dosis, sondern die nächste zum nächsten Frühstück."
+          }
+        }
+      }
+    },
+    "Forgot it? The French leaflet only says to contact your doctor when several doses were missed. Ask your pharmacist about a single one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergessen? Die französische Packungsbeilage sagt nur, bei mehreren ausgelassenen Dosen die Praxis zu kontaktieren. Fragen Sie bei einer einzelnen in der Apotheke."
+          }
+        }
+      }
+    },
     "Forgot it? The German patient information says not to make up for the missed tablet and to carry on at the usual time.": {
       "localizations": {
         "de": {
@@ -1252,6 +1272,16 @@
         }
       }
     },
+    "Forgot it? The Spanish leaflet says not to take a double dose and to take the normal dose the next day.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergessen? Laut spanischer Packungsbeilage nehmen Sie keine doppelte Dosis, sondern am nächsten Tag die normale."
+          }
+        }
+      }
+    },
     "Forgot it? The US text we read says nothing about this. Ask your pharmacist or doctor.": {
       "localizations": {
         "de": {
@@ -1268,6 +1298,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vier kurze Angaben, für Sie und Ihre Praxis. Freiwillig."
+          }
+        }
+      }
+    },
+    "France": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frankreich"
           }
         }
       }
@@ -1492,6 +1532,16 @@
         }
       }
     },
+    "Keep it apart from iron, calcium, antacids and resins, by more than 2 hours if possible.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Abstand zu Eisen, Calcium, Mitteln gegen Magensäure und Harzen nehmen, möglichst mehr als 2 Stunden."
+          }
+        }
+      }
+    },
     "Keep it at least 4 hours apart from calcium, iron and antacids, before or after.": {
       "localizations": {
         "de": {
@@ -1678,6 +1728,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meine Fragen"
+          }
+        }
+      }
+    },
+    "Netherlands": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niederlande"
           }
         }
       }
@@ -2352,6 +2412,16 @@
         }
       }
     },
+    "Spain": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanien"
+          }
+        }
+      }
+    },
     "Start": {
       "localizations": {
         "de": {
@@ -2502,6 +2572,16 @@
         }
       }
     },
+    "Take it 4 to 5 hours before colestyramine or colestipol.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 bis 5 Stunden vor Colestyramin oder Colestipol nehmen."
+          }
+        }
+      }
+    },
     "Take it at least 2 hours before calcium, iron or antacids with aluminium.": {
       "localizations": {
         "de": {
@@ -2568,6 +2648,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nüchtern nehmen, eine halbe bis eine Stunde vor dem Frühstück, mit einem vollen Glas Wasser."
+          }
+        }
+      }
+    },
+    "Take it once a day, half an hour before breakfast.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal täglich nehmen, eine halbe Stunde vor dem Frühstück."
+          }
+        }
+      }
+    },
+    "Take it preferably in the morning on an empty stomach, half an hour before breakfast.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möglichst morgens nüchtern nehmen, eine halbe Stunde vor dem Frühstück."
           }
         }
       }

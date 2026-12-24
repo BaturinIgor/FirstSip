@@ -6,7 +6,7 @@ import Foundation
 /// and the app says so instead of borrowing a number from another country.
 /// Checked against the sources on 2026-12-24. Change a number only together with its source.
 public enum LeafletCountry: String, CaseIterable, Codable, Sendable {
-    case de, us, gb, ca, au
+    case de, us, gb, ca, au, fr, es, nl
 }
 
 public struct LeafletRules: Equatable, Sendable {
@@ -92,10 +92,35 @@ public struct LeafletRules: Equatable, Sendable {
                 country: .au, foodMinutes: 30, foodMinutesUpper: 60, coffeeMinutes: nil, coffeeMinutesUpper: nil,
                 mineralsAfterMinutes: nil, mineralsBeforeMinutes: nil, resinAfterMinutes: nil, recheckWeeks: nil, missed: .takeWhenRemembered, biotin: .tellTheLab,
                 sources: urls("https://www.nps.org.au/medicine-finder/eutroxsig-tablets"))
+
+        case .fr:
+            // Notice (ANSM, mise à jour 04/03/2024): "de préférence, le matin à jeun une demi-heure avant le petit-déjeuner";
+            // iron, calcium, antacids, resins: "à distance ... (plus de 2 heures si possible)". Coffee is not mentioned.
+            // Missed: only "Si plusieurs doses ont été omises, contactez votre médecin."
+            return LeafletRules(
+                country: .fr, foodMinutes: 30, foodMinutesUpper: nil, coffeeMinutes: nil, coffeeMinutesUpper: nil,
+                mineralsAfterMinutes: 120, mineralsBeforeMinutes: 120, resinAfterMinutes: 120, recheckWeeks: nil, missed: .notStated, biotin: .tellTheLab,
+                sources: urls("https://base-donnees-publique.medicaments.gouv.fr/medicament/64067524/extrait"))
+        case .es:
+            // Prospecto (AEMPS CIMA, revisión 07/2024): "con el estómago vacío por la mañana (al menos media hora antes del desayuno)";
+            // "al menos 2 horas antes de estos medicamentos" (antacids, aluminium, iron, calcium);
+            // "4-5 horas antes" (colestiramina, colestipol); "No tome una doble dosis ... tome la dosis normal al día siguiente."
+            return LeafletRules(
+                country: .es, foodMinutes: 30, foodMinutesUpper: nil, coffeeMinutes: nil, coffeeMinutesUpper: nil,
+                mineralsAfterMinutes: 120, mineralsBeforeMinutes: nil, resinAfterMinutes: 240, recheckWeeks: nil, missed: .continueAsUsual, biotin: .tellTheLab,
+                sources: urls("https://cima.aemps.es/cima/dochtml/p/64011/Prospecto.html"))
+        case .nl:
+            // Bijsluiter (CBG, goedgekeurd oktober 2025): "één keer per dag innemen, een half uur voor het ontbijt";
+            // "minstens 2 uur voor deze medicijnen" (antacids, aluminium, iron, calcium); "4 – 5 uur voor" (cholestyramine, cholestipol);
+            // "Neem geen dubbele dosis ... Neem de volgende dosis bij het volgende ontbijt."
+            return LeafletRules(
+                country: .nl, foodMinutes: 30, foodMinutesUpper: nil, coffeeMinutes: nil, coffeeMinutesUpper: nil,
+                mineralsAfterMinutes: 120, mineralsBeforeMinutes: nil, resinAfterMinutes: 240, recheckWeeks: nil, missed: .continueAsUsual, biotin: .tellTheLab,
+                sources: urls("https://www.geneesmiddeleninformatiebank.nl/bijsluiters/h135805.pdf"))
         }
     }
 
-    // (ca and au were read on 2026-12-24.)
+    // (ca, au, fr, es and nl were read on 2026-12-24.)
     private static func urls(_ s: String...) -> [URL] { s.compactMap(URL.init(string:)) }
 }
 

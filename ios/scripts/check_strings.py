@@ -56,13 +56,27 @@ if __name__ == "__main__":
         bad = ["no German: " + k for k in sorted(keys) if normal(k) not in have]
         used = {normal(k) for k in keys}
         bad += ["not used: " + k for k in sorted(strings) if SPEC.sub("%", k) not in used]
+    import glob
+    langs = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(IOS, "Localization", "*.json")))
     for k, v in strings.items():
-        de = v.get("localizations", {}).get("de", {}).get("stringUnit", {}).get("value")
-        if de is None:
-            # Xcode adds a key it finds in the code while building. No German yet.
-            bad.append("no German (found by Xcode): " + k)
-            continue
-        if sorted(SPEC.findall(k)) != sorted(SPEC.findall(de)):
-            bad.append("placeholders differ: " + k)
+        for lang in langs:
+            text = v.get("localizations", {}).get(lang, {}).get("stringUnit", {}).get("value")
+            if text is None:
+                # Xcode adds a key it finds in the code while building, or a language file misses the key.
+                bad.append(f"no text in {lang}: " + k)
+                continue
+            # Same placeholders, in the same order unless numbered (%1$@).
+            want, have = SPEC.findall(k), SPEC.findall(text)
+            numbered = all("$" in h for h in have) and bool(have)
+            strip = lambda xs: [re.sub(r"\d+\$", "", x) for x in xs]
+            if numbered:
+                order = sorted(have, key=lambda h: int(re.search(r"(\d+)\$", h).group(1)))
+                ok = strip(order) == strip(want)
+            else:
+                ok = strip(have) == strip(want)
+            if not ok:
+                bad.append(f"placeholders differ in {lang}: " + k)
+            if "..." in text or "\u2026" in text:
+                bad.append(f"ellipsis in {lang}: " + k)
     print("\n".join(bad) or f"{len(strings)} texts, all in German")
     sys.exit(bool(bad))
