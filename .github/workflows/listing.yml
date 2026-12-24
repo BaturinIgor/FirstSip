@@ -1,0 +1,21 @@
+name: Store listing
+
+# Puts store/listing.json and store/*.md into App Store Connect (tools/asc/listing.py). Run by hand. Submits nothing for review.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY: ${{ secrets.ASC_KEY_P8 || secrets.ASC_PRIVATE_KEY }}
+        run: |
+          pip install -q pyjwt cryptography requests
+          python3 tools/asc/listing.py
