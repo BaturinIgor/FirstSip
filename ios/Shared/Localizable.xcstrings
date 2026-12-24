@@ -352,6 +352,16 @@
         }
       }
     },
+    "Australia": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Australien"
+          }
+        }
+      }
+    },
     "Back": {
       "localizations": {
         "de": {
@@ -628,6 +638,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calcium, Eisen, Mittel gegen Magensäure"
+          }
+        }
+      }
+    },
+    "Calcium, iron, antacids and cholestyramine are listed as medicines that can interfere. The consumer text gives no number of hours. Ask your pharmacist.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calcium, Eisen, Mittel gegen Magensäure und Colestyramin sind als Mittel genannt, die stören können. Der Patiententeil nennt keine Stundenzahl. Fragen Sie in der Apotheke."
+          }
+        }
+      }
+    },
+    "Canada": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanada"
           }
         }
       }
@@ -1178,6 +1208,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Für den Termin"
+          }
+        }
+      }
+    },
+    "Forgot it? The Australian leaflet says to skip it if the next tablet is almost due, otherwise to take it when you remember, and never a double amount.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergessen? Laut australischer Packungsbeilage lassen Sie sie aus, wenn die nächste Tablette fast fällig ist, sonst nehmen Sie sie, sobald Sie daran denken, und nie die doppelte Menge."
+          }
+        }
+      }
+    },
+    "Forgot it? The Canadian patient information says to take it as soon as you remember and never a double amount.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergessen? Laut kanadischer Patienteninformation nehmen Sie sie, sobald Sie daran denken, und nie die doppelte Menge."
           }
         }
       }
@@ -2462,12 +2512,42 @@
         }
       }
     },
+    "Take it at least 4 hours before or after medicines that can affect how it is absorbed. The text lists calcium, iron, antacids and cholestyramine among them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindestens 4 Stunden vor oder nach Mitteln nehmen, die die Aufnahme beeinflussen können. Der Text nennt darunter Calcium, Eisen, Mittel gegen Magensäure und Colestyramin."
+          }
+        }
+      }
+    },
+    "Take it first thing in the morning on an empty stomach, at least 30 and preferably 60 minutes before food.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgens als Erstes nüchtern nehmen, mindestens 30 und möglichst 60 Minuten vor dem Essen."
+          }
+        }
+      }
+    },
     "Take it in the morning on an empty stomach, at least half an hour before breakfast.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Morgens nüchtern nehmen, mindestens eine halbe Stunde vor dem Frühstück."
+          }
+        }
+      }
+    },
+    "Take it on an empty stomach, 30 minutes to one hour before breakfast.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nüchtern nehmen, 30 Minuten bis eine Stunde vor dem Frühstück."
           }
         }
       }

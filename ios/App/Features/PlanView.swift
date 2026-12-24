@@ -426,6 +426,8 @@ struct SourcesScreen: View {
         case let h where h.hasSuffix("fachinfo.de"): return "Fachinformation (Text für Fachkreise)"
         case let h where h.hasSuffix("patienteninfo-service.de"): return "Gebrauchsinformation (Packungsbeilage)"
         case let h where h.hasSuffix("fda.gov"): return "FDA prescribing information"
+        case let h where h.hasSuffix("hres.ca"): return "Health Canada product monograph, patient information"
+        case let h where h.hasSuffix("nps.org.au"): return "Consumer Medicine Information (NPS MedicineWise)"
         case let h where h.hasSuffix("nhs.uk"): return "NHS medicines information"
         case let h where h.hasSuffix("medicines.org.uk"): return "Summary of product characteristics (emc)"
         default: return url.absoluteString

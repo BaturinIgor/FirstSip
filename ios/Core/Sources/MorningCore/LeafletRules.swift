@@ -6,7 +6,7 @@ import Foundation
 /// and the app says so instead of borrowing a number from another country.
 /// Checked against the sources on 2026-12-24. Change a number only together with its source.
 public enum LeafletCountry: String, CaseIterable, Codable, Sendable {
-    case de, us, gb
+    case de, us, gb, ca, au
 }
 
 public struct LeafletRules: Equatable, Sendable {
@@ -74,9 +74,28 @@ public struct LeafletRules: Equatable, Sendable {
                 mineralsAfterMinutes: nil, mineralsBeforeMinutes: nil, resinAfterMinutes: nil, recheckWeeks: nil, missed: .takeWhenRemembered, biotin: .tellTheLab,
                 sources: urls("https://www.nhs.uk/medicines/levothyroxine/",
                               "https://www.medicines.org.uk/emc/product/12322/smpc"))
+        case .ca:
+            // Health Canada product monograph, Patient Medication Information (revised 12 Nov 2024):
+            // "on an empty stomach; 30 minutes to one hour before breakfast";
+            // "at least 4 hours before or after you take medications that can impact the absorption";
+            // "Take the missed dose as soon as you remember it." "Do not take a double dose";
+            // biotin: "stop taking biotin at least 2 days before you have a thyroid function test". Coffee is not mentioned.
+            return LeafletRules(
+                country: .ca, foodMinutes: 30, foodMinutesUpper: 60, coffeeMinutes: nil, coffeeMinutesUpper: nil,
+                mineralsAfterMinutes: 240, mineralsBeforeMinutes: 240, resinAfterMinutes: 240, recheckWeeks: nil, missed: .takeWhenRemembered, biotin: .stopBefore(days: 2),
+                sources: urls("https://pdf.hres.ca/dpd_pm/00077698.PDF"))
+        case .au:
+            // Consumer Medicine Information (revised January 2025): "first thing in the morning on an empty stomach,
+            // at least 30 minutes and preferably 60 minutes" before food. Calcium, iron, antacids and cholestyramine are
+            // listed as interfering, with no interval in the consumer text. Coffee is not mentioned.
+            return LeafletRules(
+                country: .au, foodMinutes: 30, foodMinutesUpper: 60, coffeeMinutes: nil, coffeeMinutesUpper: nil,
+                mineralsAfterMinutes: nil, mineralsBeforeMinutes: nil, resinAfterMinutes: nil, recheckWeeks: nil, missed: .takeWhenRemembered, biotin: .tellTheLab,
+                sources: urls("https://www.nps.org.au/medicine-finder/eutroxsig-tablets"))
         }
     }
 
+    // (ca and au were read on 2026-12-24.)
     private static func urls(_ s: String...) -> [URL] { s.compactMap(URL.init(string:)) }
 }
 

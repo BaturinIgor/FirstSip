@@ -97,8 +97,8 @@ enum Fmt {
     static func dose(_ v: Double, _ country: LeafletCountry) -> String {
         switch country {
         case .de: return "\(number(v)) µg"
-        case .us: return "\(number(v)) mcg"
-        case .gb: return String(localized: "\(number(v)) micrograms")
+        case .us, .ca: return "\(number(v)) mcg"
+        case .gb, .au: return String(localized: "\(number(v)) micrograms")
         }
     }
 
@@ -168,6 +168,8 @@ enum Fmt {
         case .de: return String(localized: "Germany")
         case .us: return String(localized: "United States")
         case .gb: return String(localized: "United Kingdom")
+        case .ca: return String(localized: "Canada")
+        case .au: return String(localized: "Australia")
         }
     }
 }

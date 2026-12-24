@@ -17,6 +17,8 @@ public enum LabKind: String, CaseIterable, Codable, Sendable {
     }
 
     public func defaultUnit(_ country: LeafletCountry) -> String {
+        // Canada and Australia report in the same SI units as the UK.
+        let country: LeafletCountry = (country == .ca || country == .au) ? .gb : country
         switch (self, country) {
         case (.tsh, .de): return "mU/l"
         case (.tsh, _): return "mIU/L"

@@ -14,6 +14,8 @@ struct OnboardingView: View {
         switch Locale.current.region?.identifier {
         case "GB", "IE": return .gb
         case "US": return .us
+        case "CA": return .ca
+        case "AU", "NZ": return .au
         case "DE", "AT", "CH": return .de
         default: return Locale.current.language.languageCode?.identifier == "de" ? .de : .us
         }

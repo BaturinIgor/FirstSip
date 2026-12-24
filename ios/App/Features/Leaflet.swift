@@ -50,6 +50,13 @@ enum Leaflet {
         case (.gb, .calcium), (.gb, .iron), (.gb, .antacids):
             return String(localized: "Keep calcium, iron and antacids several hours apart. No exact number is given.")
         case (.gb, .resin): return String(localized: "The texts we read give no number for colestyramine. Ask your pharmacist.")
+        case (.ca, .breakfast): return String(localized: "Take it on an empty stomach, 30 minutes to one hour before breakfast.")
+        case (.ca, .coffee), (.au, .coffee): return String(localized: "The parts we read do not mention coffee, so the app treats it like breakfast.")
+        case (.ca, .calcium), (.ca, .iron), (.ca, .antacids), (.ca, .resin):
+            return String(localized: "Take it at least 4 hours before or after medicines that can affect how it is absorbed. The text lists calcium, iron, antacids and cholestyramine among them.")
+        case (.au, .breakfast): return String(localized: "Take it first thing in the morning on an empty stomach, at least 30 and preferably 60 minutes before food.")
+        case (.au, .calcium), (.au, .iron), (.au, .antacids), (.au, .resin):
+            return String(localized: "Calcium, iron, antacids and cholestyramine are listed as medicines that can interfere. The consumer text gives no number of hours. Ask your pharmacist.")
         }
     }
 
@@ -79,7 +86,11 @@ enum Leaflet {
         case .continueAsUsual:
             return String(localized: "Forgot it? The German patient information says not to make up for the missed tablet and to carry on at the usual time.")
         case .takeWhenRemembered:
-            return String(localized: "Forgot it? The NHS says to take it when you remember, unless your next one is nearly due. Never take 2 at once.")
+            switch rules.country {
+            case .ca: return String(localized: "Forgot it? The Canadian patient information says to take it as soon as you remember and never a double amount.")
+            case .au: return String(localized: "Forgot it? The Australian leaflet says to skip it if the next tablet is almost due, otherwise to take it when you remember, and never a double amount.")
+            default: return String(localized: "Forgot it? The NHS says to take it when you remember, unless your next one is nearly due. Never take 2 at once.")
+            }
         case .notStated:
             return String(localized: "Forgot it? The US text we read says nothing about this. Ask your pharmacist or doctor.")
         }
