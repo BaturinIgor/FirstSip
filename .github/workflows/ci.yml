@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+    # Store texts, the site and the helper workflows do not change the app: no build, and a running build is not cancelled.
+    paths-ignore: ['store/**', 'tools/**', 'docs/**', '.github/workflows/**']
 
 concurrency:
   group: ci-${{ github.ref }}
