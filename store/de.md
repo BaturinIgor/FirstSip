@@ -14,7 +14,7 @@ Ein Tipp auf „Genommen“, und zwei Streifen füllen sich mit Licht: einer fü
 
 DAS IST KOSTENLOS
 • Erinnerungen bleiben kostenlos, für immer. Zur gewohnten Zeit, mit der Taste „Genommen“ direkt in der Mitteilung
-• Wartezeiten nach den offiziellen Produktinformationen (Fach- und Gebrauchsinformation) für Deutschland, die USA, Großbritannien, Kanada oder Australien. Jede Zeit lässt sich ändern, wenn Praxis oder Apotheke etwas anderes gesagt haben
+• Wartezeiten nach den offiziellen Produktinformationen (Fach- und Gebrauchsinformation) für Deutschland, die USA, Großbritannien, Kanada, Australien, Frankreich, Spanien oder die Niederlande. Jede Zeit lässt sich ändern, wenn Praxis oder Apotheke etwas anderes gesagt haben
 • Widget und Sperrbildschirm-Timer
 • Dosis nach Wochentag oder im Wechsel, mit Verlauf aller Verordnungen
 • Blutwerte mit Einheit und Bereich Ihres Labors: TSH, fT4, fT3, TPO, Ferritin, Vitamin D, B12

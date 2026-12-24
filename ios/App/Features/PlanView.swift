@@ -257,7 +257,7 @@ struct PlanView: View {
         } header: {
             Text("Backup")
         } footer: {
-            Text("Your entries are stored only on this iPhone, not in iCloud and not on a server. Save a backup file now and then, for example to Files, so nothing is lost with the phone.")
+            Text("The app sends nothing and uses no iCloud. Your entries are on this iPhone and, if iCloud Backup is on for the device, in that backup. Save a backup file now and then, for example to Files. The file is not encrypted.")
         }
     }
 

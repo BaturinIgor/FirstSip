@@ -22,7 +22,7 @@ iPhone app for people who take a levothyroxine tablet every morning. The Today s
 
 ## Text and layout
 
-- UI text is English literals. German lives in `ios/Localization/de.json`; `python3 ios/scripts/make_strings.py` writes `ios/Shared/Localizable.xcstrings`, `python3 ios/scripts/check_strings.py` checks it. Use only the call forms the check script knows (`Text("…")`, `Label("…"`, `Button("…"`, `String(localized: "…")` and the others in its list); anything else gets `Text(verbatim:)`.
+- UI text is English literals. German lives in `ios/Localization/de.json` and is the reference; French, Spanish and Dutch sit beside it with the same keys (`fr.json`, `es.json`, `nl.json`); `python3 ios/scripts/make_strings.py` writes `ios/Shared/Localizable.xcstrings`, `python3 ios/scripts/check_strings.py` checks it. Use only the call forms the check script knows (`Text("…")`, `Label("…"`, `Button("…"`, `String(localized: "…")` and the others in its list); anything else gets `Text(verbatim:)`.
 - German is neutral or formal (Sie). Lock Screen, widgets and notifications never name the medicine. CI fails when a German text is missing. No ternary of string literals inside `Text(…)`.
 - No red, no "overdue", no streaks, no guilt.
 - System text styles only (Dynamic Type), nothing under 12 pt, no "…", 16 pt margins, 44 pt touch targets, monospaced digits for timers.

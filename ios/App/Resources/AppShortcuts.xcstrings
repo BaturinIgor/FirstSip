@@ -1,16 +1,62 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "Log my tablet in ${applicationName}" : {
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tablette in ${applicationName} eintragen" } }
+  "sourceLanguage": "en",
+  "strings": {
+    "Log my tablet in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablette in ${applicationName} eintragen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noter mon comprimé dans ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anotar mi comprimido en ${applicationName}"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noteer mijn tablet in ${applicationName}"
+          }
+        }
       }
     },
-    "When do my waits end in ${applicationName}" : {
-      "localizations" : {
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wann enden meine Wartezeiten in ${applicationName}" } }
+    "When do my waits end in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wann enden meine Wartezeiten in ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand mes délais se terminent-ils dans ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuándo terminan mis esperas en ${applicationName}"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wanneer eindigen mijn wachttijden in ${applicationName}"
+          }
+        }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

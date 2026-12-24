@@ -14,7 +14,7 @@ Tap "Taken" and two lanes fill with light: one for breakfast, one for coffee. Ea
 
 FREE
 • A reminder at your usual time, with a Taken button right in the notification
-• Waits from the official product information for the US, the UK, Canada, Australia or Germany. Change any of them if your doctor or pharmacist told you otherwise
+• Waits from the official product information for the US, the UK, Canada, Australia, Germany, France, Spain or the Netherlands. Change any of them if your doctor or pharmacist told you otherwise
 • Widget and Lock Screen timer
 • Dose by weekday or alternating, with the history of every prescription
 • Lab values with your lab's own unit and range: TSH, fT4, fT3, TPO, ferritin, vitamin D, B12
