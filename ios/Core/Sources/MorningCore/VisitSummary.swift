@@ -26,7 +26,7 @@ public enum LabKind: String, CaseIterable, Codable, Sendable {
         case (.ft4, .us): return "ng/dL"
         case (.ft3, .us): return "pg/mL"
         case (.ft4, .de), (.ft3, .de): return "ng/l"
-        case (.ft4, .gb), (.ft3, .gb): return "pmol/l"
+        case (.ft4, _), (.ft3, _): return "pmol/l"
         case (.tpo, .de): return "U/ml"
         case (.tpo, _): return "IU/mL"
         case (.ferritin, .de): return "µg/l"
