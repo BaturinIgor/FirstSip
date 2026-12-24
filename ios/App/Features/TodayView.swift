@@ -64,7 +64,7 @@ struct TodayView: View {
                             Lane(title: Text("Breakfast"), symbol: "fork.knife", gate: m.food, tablet: m.tablet, wait: p.waits.food, now: now)
                             Lane(title: Text("Coffee"), symbol: "cup.and.saucer", gate: m.coffee, tablet: m.tablet, wait: p.waits.coffee, now: now)
                         }
-                        Lane(title: Text("Calcium and iron"), symbol: "circle.hexagongrid", gate: m.minerals, tablet: m.tablet, wait: p.waits.minerals ?? 0, now: now, compact: true)
+                        Lane(title: Text("Calcium and iron"), symbol: "circle.hexagongrid", gate: m.minerals, tablet: m.tablet, wait: p.waits.minerals ?? 0, now: now, compact: true, clock: false)
                     }
                     minerals(today: today)
                 } else {
@@ -282,6 +282,8 @@ struct Lane: View {
     let wait: Int
     let now: Date
     var compact = false
+    /// False for other medicines: the lane shows the wait, never a clock time or a countdown of the app's.
+    var clock = true
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var fraction: Double {
@@ -306,7 +308,7 @@ struct Lane: View {
                 detail.font(.subheadline).monospacedDigit()
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
-            if case .opens(let at) = gate, at > now {
+            if clock, case .opens(let at) = gate, at > now {
                 // In words: "17:56" beside "From 19:10" reads as a second clock time.
                 Text(verbatim: Fmt.minutes(max(1, Int((at.timeIntervalSince(now) / 60).rounded(.up)))))
                     .font(compact ? .body.weight(.semibold) : .title2.weight(.bold)).monospacedDigit()
@@ -323,7 +325,6 @@ struct Lane: View {
             ZStack {
                 Palette.card
                 LightFill(fraction: fraction).fill(Palette.light)
-                LightFill(fraction: fraction).stroke(Palette.lightEdge, lineWidth: 2)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 18))
@@ -335,8 +336,10 @@ struct Lane: View {
         switch gate {
         case .free: Text("No wait today")
         case .afterTablet: Text("\(Fmt.minutes(wait)) after the tablet")
-        case .opens(let at): Text("From \(Fmt.time(at))")
-        case .open(let since): Text("Wait over since \(Fmt.time(since))")
+        case .opens(let at):
+            if clock { Text("From \(Fmt.time(at))") } else { Text("\(Fmt.minutes(wait)) after the tablet") }
+        case .open(let since):
+            if clock { Text("Wait over since \(Fmt.time(since))") } else { Text("\(Fmt.minutes(wait)) after the tablet") }
         case .askPharmacist: Text("The leaflet gives no number. Enter your own in Plan.")
         }
     }

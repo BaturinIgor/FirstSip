@@ -10,7 +10,7 @@ Erst die Tablette, dann der Kaffee. Morgentakt zeigt, ab wann Frühstück und Ka
 **Beschreibung:**
 Morgentakt ist für alle, die jeden Morgen eine Schilddrüsentablette nehmen und danach warten.
 
-Ein Tipp auf „Genommen“, und zwei Streifen füllen sich mit Licht: einer für das Frühstück, einer für den Kaffee. Auf jedem steht die Uhrzeit, ab der es so weit ist. Der Timer läuft auch auf dem Sperrbildschirm.
+Ein Tipp auf „Genommen“, und ein Streifen füllt sich mit Licht. Darauf steht die Uhrzeit, ab der die Wartezeit für Frühstück und Kaffee vorbei ist. Der Timer läuft auch auf dem Sperrbildschirm.
 
 DAS IST KOSTENLOS
 • Erinnerungen bleiben kostenlos, für immer. Zur gewohnten Zeit, mit der Taste „Genommen“ direkt in der Mitteilung

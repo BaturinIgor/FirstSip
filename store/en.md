@@ -10,7 +10,7 @@ Tablet first, coffee next. Morgentakt shows when breakfast and coffee come after
 **Description:**
 Morgentakt is for people who take a thyroid tablet every morning and then wait.
 
-Tap "Taken" and two lanes fill with light: one for breakfast, one for coffee. Each shows the time it is ready. The timer also runs on the Lock Screen.
+Tap "Taken" and a lane fills with light. It shows the time from which the wait for breakfast and coffee is over. The timer also runs on the Lock Screen.
 
 FREE
 • A reminder at your usual time, with a Taken button right in the notification

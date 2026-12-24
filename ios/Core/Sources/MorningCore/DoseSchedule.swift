@@ -30,14 +30,6 @@ public enum DoseSchedule: Equatable, Codable, Sendable {
         }
     }
 
-    public var dailyAverage: Double {
-        switch self {
-        case .everyDay(let d): return d
-        case .weekdays(let w): return w.isEmpty ? 0 : w.reduce(0, +) / Double(w.count)
-        case .alternating(let a, let b, _): return (a + b) / 2
-        }
-    }
-
     public var isValid: Bool {
         let ok: (Double) -> Bool = { $0.isFinite && $0 >= 0 && $0 <= 1000 }
         switch self {

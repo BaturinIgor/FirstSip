@@ -10,7 +10,7 @@ Eerst de tablet, dan de koffie. Morgentakt laat zien vanaf wanneer ontbijt en ko
 **Description:**
 Morgentakt is voor iedereen die elke ochtend een schildkliertablet inneemt en daarna wacht.
 
-Tik op ‘Ingenomen’ en twee banen vullen zich met licht: één voor het ontbijt, één voor de koffie. Op elke baan staat het tijdstip vanaf wanneer het zover is. De timer loopt ook op het toegangsscherm.
+Tik op ‘Ingenomen’ en een baan vult zich met licht. Daarop staat het tijdstip vanaf wanneer de wachttijd voor ontbijt en koffie voorbij is. De timer loopt ook op het toegangsscherm.
 
 GRATIS
 • Herinneringen blijven gratis, voor altijd. Op uw vaste tijd, met de knop ‘Ingenomen’ direct in de melding

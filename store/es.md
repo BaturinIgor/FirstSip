@@ -10,7 +10,7 @@ Primero la pastilla, después el café. Morgentakt muestra a partir de qué hora
 **Description:**
 Morgentakt es para quienes toman cada mañana una pastilla para la tiroides y después esperan.
 
-Toque «Tomada» y dos franjas se llenan de luz: una para el desayuno y otra para el café. Cada una muestra la hora a partir de la cual llega su momento. El temporizador también se ve en la pantalla de bloqueo.
+Toque «Tomada» y una franja se llena de luz. Muestra la hora a partir de la cual termina la espera para el desayuno y el café. El temporizador también se ve en la pantalla de bloqueo.
 
 GRATIS
 • Los recordatorios son gratis, para siempre. A su hora habitual, con el botón «Tomada» en la propia notificación

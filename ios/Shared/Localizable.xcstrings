@@ -478,6 +478,62 @@
         }
       }
     },
+    "1 year": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Jahr"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 año"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 an"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 jaar"
+          }
+        }
+      }
+    },
+    "3 months": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 Monate"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 meses"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 mois"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 maanden"
+          }
+        }
+      }
+    },
     "A clear PDF for the appointment: dose changes, lab values with the lab's own range, your notes.": {
       "localizations": {
         "de": {
@@ -3082,6 +3138,34 @@
         }
       }
     },
+    "Everything": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles"
+          }
+        }
+      }
+    },
     "Everything can be changed later in Plan.": {
       "localizations": {
         "de": {
@@ -3386,6 +3470,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voor de afspraak"
+          }
+        }
+      }
+    },
+    "Forgot it? Ask your pharmacist or doctor.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergessen? Fragen Sie in Ihrer Apotheke oder Praxis nach."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Se le olvidó? Pregunte a su farmacéutico o a su médico."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oublié ? Demandez à votre pharmacien ou à votre médecin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergeten? Vraag het uw apotheker of arts."
           }
         }
       }
@@ -5798,6 +5910,34 @@
         }
       }
     },
+    "Period": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitraum"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periodo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Période"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periode"
+          }
+        }
+      }
+    },
     "Plain averages of what you entered. The app draws no conclusions from them.": {
       "localizations": {
         "de": {
@@ -7838,6 +7978,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Op %@ wordt de klok verzet."
+          }
+        }
+      }
+    },
+    "The countdown also shows on the Lock Screen. Everything stays on this iPhone, with no account.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Countdown läuft auch auf dem Sperrbildschirm. Alles bleibt auf diesem iPhone, ohne Konto."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cuenta atrás también se ve en la pantalla de bloqueo. Todo se queda en este iPhone, sin cuenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le compte à rebours s’affiche aussi sur l’écran verrouillé. Tout reste sur cet iPhone, sans compte."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het aftellen staat ook op het toegangsscherm. Alles blijft op deze iPhone, zonder account."
           }
         }
       }

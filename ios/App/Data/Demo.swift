@@ -24,9 +24,9 @@ enum Demo {
             $0.takesBiotin = state == "cards"
         }
         func ago(_ n: Int) -> String { DayKey.adding(-n, to: today) ?? today }
-        store.addDose(from: ago(300), .everyDay(50), maker: "Henning")
-        store.addDose(from: ago(170), .everyDay(75), maker: "Henning")
-        store.addDose(from: ago(60), .weekdays([75, 75, 75, 75, 75, 88, 88]), maker: "Henning")
+        store.addDose(from: ago(300), .everyDay(50))
+        store.addDose(from: ago(170), .everyDay(75))
+        store.addDose(from: ago(60), .weekdays([75, 75, 75, 75, 75, 88, 88]))
         let unit = LabKind.tsh.defaultUnit(store.profile.country)
         for (n, v) in [(300, 6.8), (240, 4.9), (170, 4.4), (110, 2.9), (60, 2.7), (8, 1.9)] {
             store.addLab(LabValue(day: ago(n), kind: .tsh, value: v, unit: unit, low: 0.4, high: 4.0))

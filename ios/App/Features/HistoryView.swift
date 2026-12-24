@@ -487,10 +487,22 @@ struct QuestionsScreen: View {
 struct TimelineScreen: View {
     @Environment(Store.self) private var store
     @State private var kind: LabKind = .tsh
+    /// Months shown. 0: from the first entry.
+    @State private var months = 3
+
+    private var from: Date? {
+        months == 0 ? nil : Calendar.current.date(byAdding: .month, value: -months, to: Date())
+    }
 
     var body: some View {
         ScrollView {
-            TimelineCharts(store: store, kind: kind, from: nil).padding(16)
+            Picker(selection: $months) {
+                Text("3 months").tag(3)
+                Text("1 year").tag(12)
+                Text("Everything").tag(0)
+            } label: { Text("Period") }
+                .pickerStyle(.segmented).padding(.horizontal, 16).padding(.top, 8)
+            TimelineCharts(store: store, kind: kind, from: from).padding(16)
             Text("The charts show what you entered. They do not say that one thing caused another.")
                 .font(.footnote).foregroundStyle(Palette.soft).padding(.horizontal, 16)
         }
@@ -587,12 +599,21 @@ struct TimelineCharts: View {
     }
 
     private func dosePoints(_ changes: [DosePeriod], start: Date, today: Date) -> [DosePoint] {
+        // The dose of each day exactly as prescribed, never an average: a point wherever it changes.
         var out: [DosePoint] = []
-        for (i, p) in changes.enumerated() {
-            guard let d = DayKey.date(p.from) else { continue }
-            out.append(DosePoint(id: i, date: max(d, start), dose: p.schedule.dailyAverage))
+        let cal = Calendar.current
+        var day = cal.startOfDay(for: start)
+        var last: Double?
+        while day <= today {
+            let key = DayKey.of(day)
+            if let period = changes.last(where: { $0.from <= key }) {
+                let dose = period.schedule.dose(on: key)
+                if dose != last { out.append(DosePoint(id: out.count, date: day, dose: dose)); last = dose }
+            }
+            guard let next = cal.date(byAdding: .day, value: 1, to: day) else { break }
+            day = next
         }
-        if let last = out.last { out.append(DosePoint(id: out.count, date: today, dose: last.dose)) }
+        if let last { out.append(DosePoint(id: out.count, date: today, dose: last)) }
         return out
     }
 

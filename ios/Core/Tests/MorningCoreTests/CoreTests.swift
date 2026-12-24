@@ -44,7 +44,6 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(s.dose(on: "2026-12-21", calendar: cal), 1) // Monday
         XCTAssertEqual(s.dose(on: "2026-12-26", calendar: cal), 6) // Saturday
         XCTAssertEqual(s.dose(on: "2026-12-27", calendar: cal), 0) // Sunday
-        XCTAssertEqual(s.dailyAverage, 3)
     }
 
     func testAlternatingAcrossClockChangeAndBeforeStart() {

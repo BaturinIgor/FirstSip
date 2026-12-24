@@ -10,7 +10,7 @@ D’abord le comprimé, ensuite le café. Morgentakt indique à partir de quand 
 **Description:**
 Morgentakt s’adresse aux personnes qui prennent chaque matin un comprimé pour la thyroïde, puis attendent.
 
-Touchez « Pris » et deux bandes se remplissent de lumière : une pour le petit-déjeuner, une pour le café. Chacune affiche l’heure à partir de laquelle le moment est venu. Le minuteur s’affiche aussi sur l’écran verrouillé.
+Touchez « Pris » et une bande se remplit de lumière. Elle affiche l’heure à partir de laquelle l’attente pour le petit-déjeuner et le café est terminée. Le minuteur s’affiche aussi sur l’écran verrouillé.
 
 GRATUIT
 • Les rappels restent gratuits, pour toujours. À votre heure habituelle, avec le bouton « Pris » directement dans la notification

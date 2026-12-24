@@ -96,21 +96,27 @@ enum Leaflet {
             switch rules.country {
             case .es: return String(localized: "Forgot it? The Spanish leaflet says not to take a double dose and to take the normal dose the next day.")
             case .nl: return String(localized: "Forgot it? The Dutch leaflet says not to take a double dose and to take the next one at the next breakfast.")
-            default: return String(localized: "Forgot it? The German patient information says not to make up for the missed tablet and to carry on at the usual time.")
+            case .de: return String(localized: "Forgot it? The German patient information says not to make up for the missed tablet and to carry on at the usual time.")
+            default: return nobody
             }
         case .takeWhenRemembered:
             switch rules.country {
             case .ca: return String(localized: "Forgot it? The Canadian patient information says to take it as soon as you remember and never a double amount.")
             case .au: return String(localized: "Forgot it? The Australian leaflet says to skip it if the next tablet is almost due, otherwise to take it when you remember, and never a double amount.")
-            default: return String(localized: "Forgot it? The NHS says to take it when you remember, unless your next one is nearly due. Never take 2 at once.")
+            case .gb: return String(localized: "Forgot it? The NHS says to take it when you remember, unless your next one is nearly due. Never take 2 at once.")
+            default: return nobody
             }
         case .notStated:
-            if rules.country == .fr {
-                return String(localized: "Forgot it? The French leaflet only says to contact your doctor when several doses were missed. Ask your pharmacist about a single one.")
+            switch rules.country {
+            case .fr: return String(localized: "Forgot it? The French leaflet only says to contact your doctor when several doses were missed. Ask your pharmacist about a single one.")
+            case .us: return String(localized: "Forgot it? The US text we read says nothing about this. Ask your pharmacist or doctor.")
+            default: return nobody
             }
-            return String(localized: "Forgot it? The US text we read says nothing about this. Ask your pharmacist or doctor.")
         }
     }
+
+    /// A country whose text was not read for this: no rule is borrowed from another one.
+    private static var nobody: String { String(localized: "Forgot it? Ask your pharmacist or doctor.") }
 
     static func biotin(_ rules: LeafletRules) -> String {
         // The same words for every country: what to do about it is for the practice to say.

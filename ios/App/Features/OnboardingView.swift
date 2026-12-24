@@ -47,6 +47,11 @@ struct OnboardingView: View {
             .padding(16)
         }
         .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 4) { buttons }
+                .padding(.horizontal, 16).padding(.vertical, 8)
+                .background(Palette.page)
+        }
         .background(Palette.page)
         .foregroundStyle(Palette.text)
     }
@@ -70,9 +75,25 @@ struct OnboardingView: View {
         }
         Text("Morgentakt reminds and records. It is not medical advice, does not suggest doses and does not assess lab values.")
             .font(.footnote).foregroundStyle(Palette.soft)
-        Button { step = 1 } label: { Text("Continue") }
-            .buttonStyle(PrimaryButton())
-            .accessibilityIdentifier("next")
+    }
+
+    @ViewBuilder private var buttons: some View {
+        switch step {
+        case 0:
+            Button { step = 1 } label: { Text("Continue") }
+                .buttonStyle(PrimaryButton())
+                .accessibilityIdentifier("next")
+        case 1:
+            Button { step = 2 } label: { Text("Continue") }
+                .buttonStyle(PrimaryButton()).disabled(schedule == nil)
+                .accessibilityIdentifier("next")
+            Button("Back") { step = 0 }.buttonStyle(QuietButton())
+        default:
+            Button(action: finish) { Text("Start") }
+                .buttonStyle(PrimaryButton()).disabled(schedule == nil)
+                .accessibilityIdentifier("start")
+            Button("Back") { step = 1 }.buttonStyle(QuietButton())
+        }
     }
 
     @ViewBuilder private var dose: some View {
@@ -82,10 +103,6 @@ struct OnboardingView: View {
         }
         .panel()
         Text("Enter only what was prescribed. The app never works out or suggests a dose.").font(.footnote).foregroundStyle(Palette.soft)
-        Button { step = 2 } label: { Text("Continue") }
-            .buttonStyle(PrimaryButton()).disabled(schedule == nil)
-            .accessibilityIdentifier("next")
-        Button("Back") { step = 0 }.buttonStyle(QuietButton())
     }
 
     @ViewBuilder private var timing: some View {
@@ -95,10 +112,8 @@ struct OnboardingView: View {
             Toggle(isOn: $remind) { Text("Remind me at this time") }.frame(minHeight: 44)
         }
         .panel()
+        Text("The countdown also shows on the Lock Screen. Everything stays on this iPhone, with no account.").font(.footnote).foregroundStyle(Palette.soft)
         Text("Everything can be changed later in Plan.").font(.footnote).foregroundStyle(Palette.soft)
-        Button(action: finish) { Text("Start") }
-            .buttonStyle(PrimaryButton()).disabled(schedule == nil)
-            .accessibilityIdentifier("start")
     }
 
     private func section<C: View>(_ title: Text, @ViewBuilder _ content: () -> C) -> some View {
