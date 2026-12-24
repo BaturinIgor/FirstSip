@@ -26,8 +26,10 @@ def attach(kind, relation, target_type, target, name, data):
     version = "v2" if target_type == "inAppPurchases" else "v1"
     r = requests.get(f"{API}/{version}/{target_type}/{target}/appStoreReviewScreenshot", headers=headers(), timeout=60)
     if r.status_code == 200 and r.json().get("data"):
-        print(target, "already has a screenshot:", r.json()["data"]["attributes"].get("assetDeliveryState", {}).get("state"))
-        return
+        state = r.json()["data"]["attributes"].get("assetDeliveryState") or {}
+        print(target, "already has a screenshot:", state.get("state"), state.get("errors"))
+        if state.get("state") != "FAILED": return
+        call("DELETE", f"/v1/{kind}/{r.json()['data']['id']}")
     made = call("POST", f"/v1/{kind}", {"data": {"type": kind, "attributes": {"fileName": name, "fileSize": len(data)},
                 "relationships": {relation: {"data": {"type": target_type, "id": target}}}}})
     if not made: return
@@ -55,7 +57,7 @@ def main():
     time.sleep(20)
     # What each product still lacks, as far as the API shows it.
     def count(path):
-        r = requests.get(API + path, headers=headers(), params={"limit": 200}, timeout=60)
+        r = requests.get(API + path, headers=headers(), params={"limit": 200} if path.endswith(("ations", "prices", "Offers")) else None, timeout=60)
         return len(r.json().get("data") or []) if r.status_code == 200 and isinstance(r.json().get("data"), list) else f"{r.status_code} {'set' if r.status_code == 200 else r.text[:120]}"
     for g in groups["data"]:
         print("group", g["attributes"]["referenceName"], "localizations", count(f"/v1/subscriptionGroups/{g['id']}/subscriptionGroupLocalizations"))

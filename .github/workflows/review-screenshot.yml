@@ -20,5 +20,5 @@ jobs:
           pip install -q pyjwt cryptography requests pillow
           git fetch -q --depth=1 origin ci-screens
           git show FETCH_HEAD:large/de-paywall.jpg > paywall.jpg
-          python3 -c "from PIL import Image; Image.open('paywall.jpg').convert('RGB').save('paywall.png')"
+          python3 -c "from PIL import Image; Image.open('paywall.jpg').convert('RGB').resize((1290, 2796), Image.LANCZOS).save('paywall.png')"
           python3 tools/asc/review_screenshot.py paywall.png
