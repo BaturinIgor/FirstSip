@@ -170,3 +170,120 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(DayKey.date("2026-02-30", calendar: cal))
     }
 }
+
+final class MoreTests: XCTestCase {
+    var cal: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        return c
+    }()
+
+    func at(_ day: String, _ h: Int, _ m: Int = 0) -> Date { DayKey.time(day, hour: h, minute: m, calendar: cal)! }
+    let alternating = [DosePeriod(from: "2026-12-01", schedule: .alternating(first: 75, second: 88, start: "2026-12-01"))]
+
+    // MARK: Stock
+
+    func testStockPerStrength() {
+        let packs = [StockPack(strength: 75, count: 3, countedAt: at("2026-12-01", 6)), StockPack(strength: 88, count: 10, countedAt: at("2026-12-01", 6))]
+        let taken = ["2026-12-01": at("2026-12-01", 7), "2026-12-02": at("2026-12-02", 7), "2026-11-30": at("2026-11-30", 7)]
+        XCTAssertEqual(Stock.left(packs[0], taken: taken, periods: alternating, calendar: cal), 2)
+        XCTAssertEqual(Stock.left(packs[1], taken: taken, periods: alternating, calendar: cal), 9)
+        // 75 is due on the 3rd and 5th; none is left for the 7th.
+        let out = Stock.runsOut(packs: packs, taken: taken, periods: alternating, today: "2026-12-03", calendar: cal)
+        XCTAssertEqual(out, Stock.RunOut(day: "2026-12-07", strength: 75, daysLeft: 4))
+    }
+
+    func testStockIgnoresUncountedStrengthAndTodayAlreadyTaken() {
+        let packs = [StockPack(strength: 88, count: 1, countedAt: at("2026-12-02", 8))]
+        let taken = ["2026-12-02": at("2026-12-02", 7)]
+        XCTAssertEqual(Stock.runsOut(packs: packs, taken: taken, periods: alternating, today: "2026-12-02", calendar: cal)?.day, "2026-12-06")
+        XCTAssertNil(Stock.runsOut(packs: [], taken: taken, periods: alternating, today: "2026-12-02", calendar: cal))
+    }
+
+    // MARK: Cards
+
+    func input(_ today: String, _ change: (inout Card.Input) -> Void = { _ in }) -> Card.Input {
+        var i = Card.Input(today: today, loggedDays: [], doseToday: 75, periods: [DosePeriod(from: "2026-01-01", schedule: .everyDay(50))],
+                           rules: .of(.de), bloodTest: nil, takesBiotin: false, latestLabDay: nil, runOut: nil)
+        change(&i)
+        return i
+    }
+
+    func testQuietDayHasNoCards() {
+        XCTAssertEqual(Card.make(input("2026-12-10") { $0.loggedDays = ["2026-12-09"] }, calendar: cal), [])
+    }
+
+    func testBloodTestThenResults() {
+        XCTAssertEqual(Card.make(input("2026-12-10") { $0.bloodTest = "2026-12-12"; $0.takesBiotin = true }, calendar: cal), [.bloodTest(inDays: 2, takesBiotin: true)])
+        XCTAssertEqual(Card.make(input("2026-12-10") { $0.bloodTest = "2026-12-08" }, calendar: cal), [.enterResults(testDay: "2026-12-08")])
+        XCTAssertEqual(Card.make(input("2026-12-10") { $0.bloodTest = "2026-12-08"; $0.latestLabDay = "2026-12-08" }, calendar: cal), [])
+    }
+
+    func testRecheckOnlyWhereTheTextNamesIt() {
+        let change: (inout Card.Input) -> Void = { $0.periods.append(DosePeriod(from: "2026-10-25", schedule: .everyDay(75))) }
+        XCTAssertEqual(Card.make(input("2026-12-10", change), calendar: cal), [], "The German text gives no interval")
+        let us = Card.make(input("2026-12-10") { change(&$0); $0.rules = .of(.us) }, calendar: cal)
+        XCTAssertEqual(us, [.recheckWindow(changedOn: "2026-10-25", weeks: 6...8)])
+        XCTAssertEqual(Card.make(input("2026-12-10") { $0.rules = .of(.us) }, calendar: cal), [], "A first prescription is not a change")
+    }
+
+    func testClockChangeAndWelcomeBack() {
+        XCTAssertEqual(Card.make(input("2027-03-27") { $0.loggedDays = ["2027-03-26"] }, calendar: cal), [.clockChange(day: "2027-03-28", forward: true)])
+        XCTAssertEqual(Card.make(input("2026-10-25") { $0.loggedDays = ["2026-10-24"] }, calendar: cal), [.clockChange(day: "2026-10-25", forward: false)])
+        XCTAssertEqual(Card.make(input("2026-12-10") { $0.loggedDays = ["2026-12-05"] }, calendar: cal), [.welcomeBack])
+        XCTAssertEqual(Card.make(input("2026-12-10") { $0.loggedDays = ["2026-12-05", "2026-12-10"] }, calendar: cal), [])
+    }
+
+    func testStockCard() {
+        let out = Stock.RunOut(day: "2026-12-15", strength: 75, daysLeft: 5)
+        XCTAssertEqual(Card.make(input("2026-12-10") { $0.loggedDays = ["2026-12-09"]; $0.runOut = out }, calendar: cal), [.stockLow(daysLeft: 5, strength: 75)])
+    }
+
+    // MARK: Week and backup
+
+    func testWeekReview() {
+        let days: [String: VisitSummary.Day] = [
+            "2026-12-09": .init(takenAt: at("2026-12-09", 7, 10), skipped: false, mineralsAt: nil),
+            "2026-12-08": .init(takenAt: at("2026-12-08", 6, 50), skipped: false, mineralsAt: nil),
+            "2026-12-07": .init(takenAt: nil, skipped: true, mineralsAt: nil),
+            "2026-12-10": .init(takenAt: at("2026-12-10", 9), skipped: false, mineralsAt: nil),
+        ]
+        let checks = [CheckIn(day: "2026-12-09", values: [.energy: 4]), CheckIn(day: "2026-12-08", values: [.energy: 2, .mood: 9])]
+        let w = WeekReview.make(days: days, periods: alternating, checkIns: checks, today: "2026-12-10", calendar: cal)
+        XCTAssertEqual([w?.taken, w?.skipped, w?.notLogged], [2, 1, 4])
+        XCTAssertEqual(w?.usualMinute, 7 * 60 + 10)
+        XCTAssertEqual(w?.spreadMinutes, 20)
+        XCTAssertEqual(w?.averages, [.energy: 3])
+        XCTAssertNil(WeekReview.make(days: [:], periods: alternating, checkIns: [], today: "2026-12-10", calendar: cal))
+    }
+
+    func testBackupRoundTripAndRefusals() throws {
+        let file = BackupFile(exportedAt: at("2026-12-10", 8),
+                              settings: .init(country: "de", doseHour: 7, doseMinute: 0, evening: false, foodWait: nil, coffeeWait: 45, mineralsWait: nil, bloodTestDay: "2027-01-10", takesBiotin: true),
+                              days: [.init(day: "2026-12-09", takenAt: at("2026-12-09", 7), skipped: false, mineralsAt: nil)],
+                              doses: [.init(period: alternating[0], maker: "Henning")],
+                              labs: [LabValue(day: "2026-12-01", kind: .tpo, value: 120, unit: "U/ml", low: nil, high: 34)],
+                              checkIns: [CheckIn(day: "2026-12-09", values: [.sleep: 3], note: "müde")],
+                              questions: [.init(text: "Ferritin?", createdAt: at("2026-12-09", 9), done: false)],
+                              stock: [StockPack(strength: 75, count: 40, countedAt: at("2026-12-01", 6))])
+        XCTAssertEqual(try BackupFile.read(file.data()), file)
+        XCTAssertThrowsError(try BackupFile.read(Data("{}".utf8))) { XCTAssertEqual($0 as? BackupFile.Problem, .notABackup) }
+        var newer = file
+        newer.version = 2
+        XCTAssertThrowsError(try BackupFile.read(newer.data())) { XCTAssertEqual($0 as? BackupFile.Problem, .newerVersion) }
+    }
+
+    // MARK: More reminders
+
+    func testSecondNoteAndStockNote() {
+        let rules = LeafletRules.of(.de)
+        let i = ReminderPlan.Input(today: "2026-12-10", hour: 7, minute: 0, periods: alternating, loggedDays: ["2026-12-10"], takenAtToday: nil,
+                                   waits: Waits(rules: rules), rules: rules, bloodTest: nil, takesBiotin: false, remindTablet: true, remindWaits: false,
+                                   secondAfter: 45, stockRunsOut: "2026-12-30")
+        let plan = ReminderPlan.make(i, now: at("2026-12-10", 6), calendar: cal)
+        XCTAssertFalse(plan.items.contains { $0.id == "second-2026-12-10" }, "A logged day gets no second note")
+        XCTAssertEqual(plan.items.first { $0.id == "second-2026-12-11" }?.at, at("2026-12-11", 7, 45))
+        XCTAssertEqual(plan.items.first { $0.id == "stock" }?.at, at("2026-12-23", 10))
+        XCTAssertLessThan(plan.items.count, 60)
+    }
+}

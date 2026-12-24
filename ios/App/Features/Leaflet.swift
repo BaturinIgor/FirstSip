@@ -1,0 +1,132 @@
+import MorningCore
+import SwiftUI
+
+/// The official text in plain words, per country. Each line belongs to a source in `LeafletRules`.
+@MainActor
+enum Leaflet {
+    enum Topic: CaseIterable, Identifiable {
+        case breakfast, coffee, calcium, iron, antacids, resin
+        var id: Self { self }
+    }
+
+    static let checked = "2026-12-24"
+
+    static func title(_ t: Topic) -> String {
+        switch t {
+        case .breakfast: return String(localized: "Breakfast")
+        case .coffee: return String(localized: "Coffee")
+        case .calcium: return String(localized: "Calcium")
+        case .iron: return String(localized: "Iron")
+        case .antacids: return String(localized: "Antacids")
+        case .resin: return String(localized: "Colestyramine, colestipol")
+        }
+    }
+
+    static func symbol(_ t: Topic) -> String {
+        switch t {
+        case .breakfast: return "fork.knife"
+        case .coffee: return "cup.and.saucer"
+        case .calcium, .iron: return "circle.hexagongrid"
+        case .antacids, .resin: return "cross.case"
+        }
+    }
+
+    static func text(_ t: Topic, _ country: LeafletCountry) -> String {
+        switch (country, t) {
+        case (.de, .breakfast): return String(localized: "Take it in the morning on an empty stomach, at least half an hour before breakfast.")
+        case (.de, .coffee): return String(localized: "Leave half an hour to an hour between the tablet and coffee.")
+        case (.de, .calcium), (.de, .iron), (.de, .antacids):
+            return String(localized: "Take it at least 2 hours before calcium, iron or antacids with aluminium.")
+        case (.de, .resin): return String(localized: "Colestyramine and colestipol: 4 to 5 hours after the tablet.")
+        case (.us, .breakfast): return String(localized: "Take it on an empty stomach, half an hour to an hour before breakfast, with a full glass of water.")
+        case (.us, .coffee): return String(localized: "The parts we read do not mention coffee, so the app treats it like breakfast.")
+        case (.us, .calcium), (.us, .iron), (.us, .antacids):
+            return String(localized: "Keep it at least 4 hours apart from calcium, iron and antacids, before or after.")
+        case (.us, .resin): return String(localized: "Bile acid sequestrants such as colestyramine: at least 4 hours apart.")
+        case (.gb, .breakfast), (.gb, .coffee): return String(localized: "Take it on an empty stomach, 30 to 60 minutes before food, tea or coffee.")
+        case (.gb, .calcium), (.gb, .iron), (.gb, .antacids):
+            return String(localized: "Keep calcium, iron and antacids several hours apart. No exact number is given.")
+        case (.gb, .resin): return String(localized: "The texts we read give no number for colestyramine. Ask your pharmacist.")
+        }
+    }
+
+    /// The lines shown under "What the sources say": one per distinct text.
+    static func summary(_ country: LeafletCountry) -> [String] {
+        var seen: [String] = []
+        for t in Topic.allCases {
+            let s = text(t, country)
+            if !seen.contains(s) { seen.append(s) }
+        }
+        return seen
+    }
+
+    /// The user's wait for a topic in minutes. Nil: no number.
+    static func wait(_ t: Topic, waits: Waits, rules: LeafletRules) -> Int? {
+        switch t {
+        case .breakfast: return waits.food
+        case .coffee: return waits.coffee
+        case .calcium, .iron, .antacids: return waits.minerals
+        case .resin: return rules.resinAfterMinutes
+        }
+    }
+
+    static func missed(_ rules: LeafletRules) -> String {
+        switch rules.missed {
+        case .continueAsUsual:
+            return String(localized: "Forgot it? The German patient information says to carry on with the next tablet at the usual time and never take a double amount.")
+        case .takeWhenRemembered:
+            return String(localized: "Forgot it? The NHS says to take it when you remember, unless your next one is nearly due. Never take 2 at once.")
+        case .notStated:
+            return String(localized: "Forgot it? Ask your pharmacist what to do today. Never take 2 at once.")
+        }
+    }
+
+    static func biotin(_ rules: LeafletRules) -> String {
+        switch rules.biotin {
+        case .stopBefore: return String(localized: "Biotin can distort the result. The US label says to stop it at least 2 days before.")
+        case .tellTheLab: return String(localized: "Biotin can distort the result. Tell the lab or practice that you take it.")
+        }
+    }
+}
+
+/// "Abstände": what the text says about a food or medicine, with the user's own time. Never a yes or no.
+struct SpacingSheet: View {
+    @Environment(Store.self) private var store
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(Leaflet.Topic.allCases) { topic in row(topic) }
+                } footer: {
+                    Text("This is what the official text says, with your own times. It is not advice for your case. Other medicines and foods can matter too: ask your pharmacist.")
+                }
+            }
+            .navigationTitle("Gaps")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+
+    private func row(_ topic: Leaflet.Topic) -> some View {
+        let p = store.profile
+        let taken = store.days[DayKey.of(Date())]?.takenAt
+        let wait = Leaflet.wait(topic, waits: p.waits, rules: p.rules)
+        return VStack(alignment: .leading, spacing: 6) {
+            Label { Text(verbatim: Leaflet.title(topic)).font(.headline) } icon: { Image(systemName: Leaflet.symbol(topic)) }
+            Text(verbatim: Leaflet.text(topic, p.country)).font(.subheadline)
+            if p.evening {
+                Text("You take the tablet in the evening as your doctor said. The texts give no times for that.").font(.footnote).foregroundStyle(Palette.soft)
+            } else if let wait, let taken {
+                let until = Fmt.time(taken.addingTimeInterval(Double(wait) * 60))
+                Text("With today's tablet at \(Fmt.time(taken)): from \(until).")
+                    .font(.subheadline.weight(.semibold)).monospacedDigit()
+            } else if let wait {
+                Text("Your wait: \(Fmt.minutes(wait)) after the tablet.").font(.subheadline.weight(.semibold))
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+    }
+}

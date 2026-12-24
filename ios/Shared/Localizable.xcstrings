@@ -2,6 +2,26 @@
   "sourceLanguage": "en",
   "version": "1.0",
   "strings": {
+    "%@ a month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pro Monat"
+          }
+        }
+      }
+    },
+    "%@ a year": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pro Jahr"
+          }
+        }
+      }
+    },
     "%@ after the tablet": {
       "localizations": {
         "de": {
@@ -62,6 +82,16 @@
         }
       }
     },
+    "%@ once, no subscription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ einmalig, kein Abo"
+          }
+        }
+      }
+    },
     "%@, usually at %@": {
       "localizations": {
         "de": {
@@ -72,32 +102,162 @@
         }
       }
     },
-    "Add a result from your lab report to see it next to your dose.": {
+    "%@: %lld of 5": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tragen Sie einen Wert aus dem Laborbericht ein, dann sehen Sie ihn neben Ihrer Dosis."
+            "value": "%@: %lld von 5"
           }
         }
       }
     },
-    "Add blood test": {
+    "%@: days left by your count: %lld": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Blutwert eintragen"
+            "value": "%@: nach Ihrer Zählung noch Tage: %lld"
           }
         }
       }
     },
-    "Add calcium or iron": {
+    "%lld left": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calcium oder Eisen eintragen"
+            "value": "noch %lld"
+          }
+        }
+      }
+    },
+    "1 is low, 5 is high. Leave out what you like.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ist wenig, 5 ist viel. Lassen Sie weg, was Sie möchten."
+          }
+        }
+      }
+    },
+    "A clear PDF for the appointment: dose changes, lab values with the lab's own range, your notes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein übersichtliches PDF für den Termin: Dosisänderungen, Laborwerte mit dem Bereich des Labors, Ihre Notizen."
+          }
+        }
+      }
+    },
+    "A copy of the current data is kept on this iPhone first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorher wird eine Kopie der aktuellen Daten auf diesem iPhone abgelegt."
+          }
+        }
+      }
+    },
+    "A few words, if you like": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein paar Worte, wenn Sie möchten"
+          }
+        }
+      }
+    },
+    "A question for your doctor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Frage für die Praxis"
+          }
+        }
+      }
+    },
+    "A week before the tablets run out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Woche bevor die Tabletten ausgehen"
+          }
+        }
+      }
+    },
+    "About this app": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über diese App"
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiv"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a note on how you felt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notiz zum Befinden hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a value": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wert eintragen"
+          }
+        }
+      }
+    },
+    "Antacids": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittel gegen Magensäure"
+          }
+        }
+      }
+    },
+    "As your doctor told you.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie ärztlich besprochen."
           }
         }
       }
@@ -112,12 +272,52 @@
         }
       }
     },
-    "Back to the leaflet": {
+    "Asked": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zurück zur Packungsbeilage"
+            "value": "Gefragt"
+          }
+        }
+      }
+    },
+    "At the usual time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zur gewohnten Zeit"
+          }
+        }
+      }
+    },
+    "Back to the official text": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zu den Angaben der Quelle"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung"
+          }
+        }
+      }
+    },
+    "Bile acid sequestrants such as colestyramine: at least 4 hours apart.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gallensäurebinder wie Colestyramin: mindestens 4 Stunden Abstand."
           }
         }
       }
@@ -142,12 +342,12 @@
         }
       }
     },
-    "Blood test": {
+    "Blood test on %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Blutuntersuchung"
+            "value": "Blutabnahme am %@"
           }
         }
       }
@@ -157,7 +357,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Blutuntersuchung geplant"
+            "value": "Blutabnahme geplant"
           }
         }
       }
@@ -167,7 +367,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bald Blutuntersuchung"
+            "value": "Bald Blutabnahme"
           }
         }
       }
@@ -177,7 +377,17 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morgen Blutuntersuchung"
+            "value": "Morgen Blutabnahme"
+          }
+        }
+      }
+    },
+    "Blood tests": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blutwerte"
           }
         }
       }
@@ -188,16 +398,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Blutwerte, wie aus dem Laborbericht eingetragen"
-          }
-        }
-      }
-    },
-    "Blood value": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blutwert"
           }
         }
       }
@@ -252,6 +452,16 @@
         }
       }
     },
+    "Buy once": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal kaufen"
+          }
+        }
+      }
+    },
     "By weekday": {
       "localizations": {
         "de": {
@@ -262,22 +472,42 @@
         }
       }
     },
+    "By your count the tablets last until %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Ihrer Zählung reichen die Tabletten bis %@."
+          }
+        }
+      }
+    },
+    "By your own count. Time to think of a new prescription.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Ihrer eigenen Zählung. Zeit, an ein neues Rezept zu denken."
+          }
+        }
+      }
+    },
+    "Calcium": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calcium"
+          }
+        }
+      }
+    },
     "Calcium and iron": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Calcium und Eisen"
-          }
-        }
-      }
-    },
-    "Calcium and iron are fine now": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calcium und Eisen sind jetzt möglich"
           }
         }
       }
@@ -307,7 +537,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calcium oder Eisen um %@: %@ Abstand zur Tablette, Ihre Wartezeit ist %@. Das steht im Bericht für die Praxis."
+            "value": "Calcium oder Eisen um %@: %@ Abstand zur Tablette, Ihre Wartezeit ist %@. Das steht in der Übersicht für die Praxis."
           }
         }
       }
@@ -322,6 +552,26 @@
         }
       }
     },
+    "Change a wait if your doctor or pharmacist told you a different one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändern Sie eine Wartezeit, wenn Ihre Praxis oder Apotheke Ihnen eine andere genannt hat."
+          }
+        }
+      }
+    },
+    "Change the entry": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eintrag ändern"
+          }
+        }
+      }
+    },
     "Change time": {
       "localizations": {
         "de": {
@@ -332,12 +582,32 @@
         }
       }
     },
-    "Checked on %@. Your own leaflet can differ.": {
+    "Chart of your lab values": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geprüft am %@. Ihre eigene Packungsbeilage kann abweichen."
+            "value": "Diagramm Ihrer Laborwerte"
+          }
+        }
+      }
+    },
+    "Checked on %@. Your own leaflet can differ: products and their texts change. What is printed in your pack and what your doctor or pharmacist says comes first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geprüft am %@. Ihre eigene Packungsbeilage kann abweichen: Präparate und ihre Texte ändern sich. Was in Ihrer Packung steht und was Praxis oder Apotheke sagen, geht vor."
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
           }
         }
       }
@@ -372,12 +642,52 @@
         }
       }
     },
-    "Copy the unit and range from your lab report. The app does not convert or judge them.": {
+    "Colestyramine and colestipol: 4 to 5 hours after the tablet.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Übernehmen Sie Einheit und Bereich aus dem Laborbericht. Die App rechnet nichts um und bewertet nichts."
+            "value": "Colestyramin und Colestipol: erst 4 bis 5 Stunden nach der Tablette."
+          }
+        }
+      }
+    },
+    "Colestyramine, colestipol": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colestyramin, Colestipol"
+          }
+        }
+      }
+    },
+    "Copy the unit from your report. The app never converts units.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernehmen Sie die Einheit aus Ihrem Bericht. Die App rechnet Einheiten nie um."
+          }
+        }
+      }
+    },
+    "Count the tablets once. Each logged day takes one off.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zählen Sie die Tabletten einmal. Jeder eingetragene Tag zieht eine ab."
+          }
+        }
+      }
+    },
+    "Count them": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zählen"
           }
         }
       }
@@ -392,22 +702,22 @@
         }
       }
     },
-    "Course": {
+    "Day": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verlauf"
+            "value": "Tag"
           }
         }
       }
     },
-    "Date": {
+    "Day of the blood draw": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Datum"
+            "value": "Tag der Blutabnahme"
           }
         }
       }
@@ -422,12 +732,32 @@
         }
       }
     },
+    "Days skipped": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tage ausgelassen"
+          }
+        }
+      }
+    },
     "Days skipped: %lld": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Tage ausgelassen: %lld"
+          }
+        }
+      }
+    },
+    "Days taken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tage genommen"
           }
         }
       }
@@ -452,12 +782,32 @@
         }
       }
     },
-    "Delete result": {
+    "Days without an entry": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wert löschen"
+            "value": "Tage ohne Eintrag"
+          }
+        }
+      }
+    },
+    "Do not change how you take your medicine because of this app. Talk to your doctor or pharmacist. In an emergency call the emergency number.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändern Sie die Einnahme Ihres Medikaments nicht wegen dieser App. Sprechen Sie mit Ihrer Praxis oder Apotheke. Im Notfall wählen Sie 112."
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
           }
         }
       }
@@ -472,12 +822,42 @@
         }
       }
     },
-    "Dose, daily average": {
+    "Dose per day": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosis im Tagesschnitt"
+            "value": "Dosis pro Tag"
+          }
+        }
+      }
+    },
+    "Earlier prescriptions": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frühere Verordnungen"
+          }
+        }
+      }
+    },
+    "Earliest to latest": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Früheste bis späteste"
+          }
+        }
+      }
+    },
+    "Energy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energie"
           }
         }
       }
@@ -492,16 +872,6 @@
         }
       }
     },
-    "Enter a new prescription": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neue Verordnung eintragen"
-          }
-        }
-      }
-    },
     "Enter only what your doctor prescribed. Earlier doses stay in your history.": {
       "localizations": {
         "de": {
@@ -512,22 +882,112 @@
         }
       }
     },
-    "Entered by the user in First Sip. Not a medical assessment.": {
+    "Enter only what your doctor prescribed. The app never works out or suggests a dose.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In First Sip selbst eingetragen. Keine medizinische Bewertung."
+            "value": "Tragen Sie nur ein, was ärztlich verordnet wurde. Die App berechnet oder empfiehlt nie eine Dosis."
           }
         }
       }
     },
-    "Fine since %@": {
+    "Enter the values when you have the lab report.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Möglich seit %@"
+            "value": "Tragen Sie die Werte ein, sobald Sie den Laborbericht haben."
+          }
+        }
+      }
+    },
+    "Enter values": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werte eintragen"
+          }
+        }
+      }
+    },
+    "Enter values from your lab report, with the lab's own unit and range. The app shows them as printed and does not judge them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tragen Sie Werte aus Ihrem Laborbericht ein, mit Einheit und Bereich des Labors. Die App zeigt sie wie gedruckt und bewertet sie nicht."
+          }
+        }
+      }
+    },
+    "Entered by the user in the Morgentakt app. Not a medical assessment.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selbst eingetragen in der App Morgentakt. Keine medizinische Bewertung."
+          }
+        }
+      }
+    },
+    "Everything on one timeline": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles auf einer Zeitachse"
+          }
+        }
+      }
+    },
+    "Everything you enter stays on this iPhone. There is no account, no analytics and no advertising. Nothing is sent to us.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was Sie eintragen, bleibt auf diesem iPhone. Es gibt kein Konto, keine Analyse und keine Werbung. Nichts wird an uns gesendet."
+          }
+        }
+      }
+    },
+    "Facts you entered, for you to hand over. No assessment.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre eigenen Einträge, zum Weitergeben. Keine Bewertung."
+          }
+        }
+      }
+    },
+    "Feeling warm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wärmegefühl"
+          }
+        }
+      }
+    },
+    "Ferritin": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferritin"
+          }
+        }
+      }
+    },
+    "First 14 days free": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ersten 14 Tage kostenlos"
           }
         }
       }
@@ -542,12 +1002,32 @@
         }
       }
     },
-    "First your tablet, with water": {
+    "First the tablet, with water": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Zuerst die Tablette, mit Wasser"
+          }
+        }
+      }
+    },
+    "For people who take a thyroid tablet every morning.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für alle, die jeden Morgen eine Schilddrüsentablette nehmen."
+          }
+        }
+      }
+    },
+    "For the appointment": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für den Termin"
           }
         }
       }
@@ -578,6 +1058,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vergessen? Laut NHS nehmen Sie sie, sobald Sie daran denken, außer die nächste ist fast fällig. Nie 2 auf einmal."
+          }
+        }
+      }
+    },
+    "Four taps, for you and your doctor. Optional.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vier Tipper, für Sie und Ihre Praxis. Freiwillig."
           }
         }
       }
@@ -622,12 +1112,122 @@
         }
       }
     },
+    "From day 15: %@ a year, unless you cancel before.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ab Tag 15: %@ pro Jahr, wenn Sie nicht vorher kündigen."
+          }
+        }
+      }
+    },
+    "Gaps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abstände"
+          }
+        }
+      }
+    },
+    "Gaps to food and medicines": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abstände zu Essen und Medikamenten"
+          }
+        }
+      }
+    },
     "Germany": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Deutschland"
+          }
+        }
+      }
+    },
+    "Good to see you.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schön, dass Sie da sind."
+          }
+        }
+      }
+    },
+    "Help and contact": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe und Kontakt"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf"
+          }
+        }
+      }
+    },
+    "How is today?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie ist der Tag?"
+          }
+        }
+      }
+    },
+    "How many tablets do you have?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie viele Tabletten haben Sie?"
+          }
+        }
+      }
+    },
+    "How the last seven days went, as plain counts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die letzten sieben Tage in schlichten Zahlen."
+          }
+        }
+      }
+    },
+    "How you felt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Befinden"
+          }
+        }
+      }
+    },
+    "How you felt (1 to 5)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Befinden (1 bis 5)"
           }
         }
       }
@@ -642,22 +1242,22 @@
         }
       }
     },
-    "I took it earlier": {
+    "Iron": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schon früher"
+            "value": "Eisen"
           }
         }
       }
     },
-    "I took it now": {
+    "It is not a medical device. It gives no diagnosis and no advice on treatment, never suggests or works out a dose, and does not say whether a lab value is good or bad.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jetzt genommen"
+            "value": "Sie ist kein Medizinprodukt. Sie stellt keine Diagnose und gibt keinen Rat zur Behandlung, empfiehlt oder berechnet nie eine Dosis und sagt nicht, ob ein Laborwert gut oder schlecht ist."
           }
         }
       }
@@ -667,7 +1267,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mehrere Stunden Abstand zu Calcium, Eisen und Magensäuremitteln. Eine genaue Zahl wird nicht genannt."
+            "value": "Mehrere Stunden Abstand zu Calcium, Eisen und Mitteln gegen Magensäure. Eine genaue Zahl wird nicht genannt."
           }
         }
       }
@@ -677,7 +1277,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mindestens 4 Stunden Abstand zu Calcium, Eisen und Magensäuremitteln, davor und danach."
+            "value": "Mindestens 4 Stunden Abstand zu Calcium, Eisen und Mitteln gegen Magensäure, davor und danach."
           }
         }
       }
@@ -687,27 +1287,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Referenzbereich %@ bis %@"
-          }
-        }
-      }
-    },
-    "Lab range, if printed": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Referenzbereich, falls angegeben"
-          }
-        }
-      }
-    },
-    "Leaflet": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Packungsbeilage"
+            "value": "Bereich des Labors %@ bis %@"
           }
         }
       }
@@ -722,32 +1302,152 @@
         }
       }
     },
-    "Levothyroxine: summary for the visit": {
+    "Log calcium or iron": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "L-Thyroxin: Übersicht für den Termin"
+            "value": "Calcium oder Eisen eintragen"
           }
         }
       }
     },
-    "Morning": {
+    "Log my tablet": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Morgen"
+            "value": "Tablette eintragen"
           }
         }
       }
     },
-    "My tablet": {
+    "Logged at %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meine Tablette"
+            "value": "Eingetragen um %@"
+          }
+        }
+      }
+    },
+    "Logs today's tablet and starts the wait.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trägt die heutige Tablette ein und startet die Wartezeit."
+          }
+        }
+      }
+    },
+    "Middle tablet time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittlere Einnahmezeit"
+          }
+        }
+      }
+    },
+    "Month after": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächster Monat"
+          }
+        }
+      }
+    },
+    "Month before": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorheriger Monat"
+          }
+        }
+      }
+    },
+    "Mood": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stimmung"
+          }
+        }
+      }
+    },
+    "Morgentakt Plus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgentakt Plus"
+          }
+        }
+      }
+    },
+    "Morgentakt is a reminder and a diary for people who take a thyroid tablet every day. It shows what the official patient texts say about the time between the tablet and food, and what you entered yourself.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgentakt ist Erinnerung und Tagebuch für alle, die täglich eine Schilddrüsentablette nehmen. Die App zeigt, was die offiziellen Patiententexte zum Abstand zwischen Tablette und Essen sagen, und was Sie selbst eingetragen haben."
+          }
+        }
+      }
+    },
+    "Morgentakt reminds and records. It is not medical advice, does not suggest doses and does not assess lab values.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgentakt erinnert und hält fest. Die App ist keine medizinische Beratung, empfiehlt keine Dosis und bewertet keine Laborwerte."
+          }
+        }
+      }
+    },
+    "My doctor told me to take it in the evening": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich nehme sie nach ärztlicher Anweisung abends"
+          }
+        }
+      }
+    },
+    "My practice gave me a date for the next blood test": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Praxis hat mir einen Termin für die nächste Blutabnahme genannt"
+          }
+        }
+      }
+    },
+    "My questions": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meine Fragen"
+          }
+        }
+      }
+    },
+    "New lab value": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Laborwert"
           }
         }
       }
@@ -767,7 +1467,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nächste Blutuntersuchung"
+            "value": "Nächste Blutabnahme"
           }
         }
       }
@@ -778,6 +1478,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nächster Tag"
+          }
+        }
+      }
+    },
+    "Next time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächste Zeit"
+          }
+        }
+      }
+    },
+    "No entry": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Eintrag"
+          }
+        }
+      }
+    },
+    "No longer planned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht mehr geplant"
           }
         }
       }
@@ -802,12 +1532,12 @@
         }
       }
     },
-    "None today in your schedule": {
+    "Not logged yet": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Heute laut Plan keine"
+            "value": "Noch nicht eingetragen"
           }
         }
       }
@@ -822,6 +1552,26 @@
         }
       }
     },
+    "Note": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notiz"
+          }
+        }
+      }
+    },
+    "Notes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notizen"
+          }
+        }
+      }
+    },
     "Nothing was deleted. Restart the iPhone and open the app again. If this stays, check that the iPhone has free space.": {
       "localizations": {
         "de": {
@@ -832,32 +1582,242 @@
         }
       }
     },
+    "Nothing was entered in the last seven days.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den letzten sieben Tagen wurde nichts eingetragen."
+          }
+        }
+      }
+    },
     "Notifications are off for this app. You can turn them on in the iPhone's Settings.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mitteilungen sind für diese App aus. Sie können sie in den iPhone-Einstellungen einschalten."
+            "value": "Mitteilungen sind für diese App aus. Sie können sie in den Einstellungen des iPhone einschalten."
           }
         }
       }
     },
-    "One of your waits is shorter than the leaflet says. Keep it only if your doctor or pharmacist told you so.": {
+    "Number": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine Ihrer Wartezeiten ist kürzer als in der Packungsbeilage. Lassen Sie das nur so, wenn es ärztlich oder in der Apotheke so gesagt wurde."
+            "value": "Anzahl"
           }
         }
       }
     },
-    "Remind me of the tablet": {
+    "OK": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "An die Tablette erinnern"
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        }
+      }
+    },
+    "Official text of": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offizieller Text aus"
+          }
+        }
+      }
+    },
+    "One month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Monat"
+          }
+        }
+      }
+    },
+    "One of your waits is shorter than the official text says. Keep it only if your doctor or pharmacist told you so.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Ihrer Wartezeiten ist kürzer als in der Quelle. Behalten Sie sie nur, wenn Praxis oder Apotheke es so gesagt haben."
+          }
+        }
+      }
+    },
+    "One payment. Nothing renews.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Zahlung. Nichts verlängert sich."
+          }
+        }
+      }
+    },
+    "One year": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Jahr"
+          }
+        }
+      }
+    },
+    "One-time purchase": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmalkauf"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offen"
+          }
+        }
+      }
+    },
+    "Open questions are printed on the summary for your appointment.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offene Fragen stehen auf der Übersicht für Ihren Termin."
+          }
+        }
+      }
+    },
+    "Open the app to set it up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Einrichten die App öffnen"
+          }
+        }
+      }
+    },
+    "Optional. Ranges differ between labs, so the app has none of its own.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freiwillig. Die Bereiche unterscheiden sich je nach Labor, deshalb hat die App keine eigenen."
+          }
+        }
+      }
+    },
+    "Optional. Useful for your doctor if the pharmacy gives you a different product.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freiwillig. Hilfreich für die Praxis, wenn die Apotheke ein anderes Präparat abgibt."
+          }
+        }
+      }
+    },
+    "Plain averages of what you entered. The app draws no conclusions from them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlichte Mittelwerte Ihrer Einträge. Die App zieht daraus keine Schlüsse."
+          }
+        }
+      }
+    },
+    "Plan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        }
+      }
+    },
+    "Plus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus"
+          }
+        }
+      }
+    },
+    "Prescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verordnung"
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzerklärung"
+          }
+        }
+      }
+    },
+    "Product or maker, as on the pack": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Präparat oder Hersteller, wie auf der Packung"
+          }
+        }
+      }
+    },
+    "Range printed by your lab": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vom Labor gedruckter Bereich"
+          }
+        }
+      }
+    },
+    "Remind me at this time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu dieser Zeit erinnern"
           }
         }
       }
@@ -872,22 +1832,92 @@
         }
       }
     },
+    "Reminders never show the name of the medicine. The reminder has a Taken button, so you can log without opening the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen nennen nie den Namen des Medikaments. Die Erinnerung hat die Taste „Genommen“, so tragen Sie ein, ohne die App zu öffnen."
+          }
+        }
+      }
+    },
+    "Reminders, timers, widgets, doses, blood tests and your backup stay free. Plus adds the long view:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen, Timer, Widgets, Dosen, Blutwerte und Ihre Sicherung bleiben kostenlos. Plus ergänzt den Blick über lange Zeit:"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
+          }
+        }
+      }
+    },
+    "Replace": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersetzen"
+          }
+        }
+      }
+    },
+    "Replace what is in the app with this backup?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Daten in der App durch diese Sicherung ersetzen?"
+          }
+        }
+      }
+    },
+    "Report with charts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht mit Diagrammen"
+          }
+        }
+      }
+    },
+    "Restore from a file": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus einer Datei wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restore purchases": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käufe wiederherstellen"
+          }
+        }
+      }
+    },
     "Result": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wert"
-          }
-        }
-      }
-    },
-    "Results as printed by the lab": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Werte laut Laborbericht"
+            "value": "Ergebnis"
           }
         }
       }
@@ -912,6 +1942,16 @@
         }
       }
     },
+    "Save a backup file": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherungsdatei speichern"
+          }
+        }
+      }
+    },
     "Schedule": {
       "localizations": {
         "de": {
@@ -922,32 +1962,42 @@
         }
       }
     },
-    "See when breakfast, coffee, calcium and iron are fine after your levothyroxine tablet.": {
+    "Second note if nothing is logged": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sehen Sie, ab wann nach der L-Thyroxin-Tablette Frühstück, Kaffee, Calcium und Eisen möglich sind."
+            "value": "Zweiter Hinweis, wenn nichts eingetragen ist"
           }
         }
       }
     },
-    "Several hours apart. Ask your pharmacist how many, then enter it in My tablet.": {
+    "Shows on the Lock Screen when your wait ends.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mehrere Stunden Abstand. Fragen Sie in der Apotheke, wie viele, und tragen Sie es unter „Meine Tablette“ ein."
+            "value": "Zeigt auf dem Sperrbildschirm, wann Ihre Wartezeit endet."
           }
         }
       }
     },
-    "Share report for the doctor": {
+    "Shows when breakfast and coffee come, and logs the tablet with one tap.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bericht für die Praxis teilen"
+            "value": "Zeigt, wann Frühstück und Kaffee dran sind, und trägt die Tablette mit einem Tipp ein."
+          }
+        }
+      }
+    },
+    "Since %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit %@"
           }
         }
       }
@@ -972,12 +2022,92 @@
         }
       }
     },
+    "Sleep": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlaf"
+          }
+        }
+      }
+    },
+    "Sources": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellen"
+          }
+        }
+      }
+    },
     "Start": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los geht’s"
+            "value": "Los geht's"
+          }
+        }
+      }
+    },
+    "Start 14 days free": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 Tage kostenlos starten"
+          }
+        }
+      }
+    },
+    "Stop counting": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht mehr zählen"
+          }
+        }
+      }
+    },
+    "Subscribe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnieren"
+          }
+        }
+      }
+    },
+    "Summary as PDF": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersicht als PDF"
+          }
+        }
+      }
+    },
+    "Swipe to remove an entry made by mistake.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wischen Sie, um einen versehentlichen Eintrag zu entfernen."
+          }
+        }
+      }
+    },
+    "TPO antibodies": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TPO-Antikörper"
           }
         }
       }
@@ -1002,12 +2132,22 @@
         }
       }
     },
-    "Tablet first, coffee next": {
+    "Tablet at %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erst die Tablette, dann der Kaffee"
+            "value": "Tablette um %@"
+          }
+        }
+      }
+    },
+    "Tablet first. Then you see when breakfast and coffee come.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erst die Tablette. Dann sehen Sie, wann Frühstück und Kaffee dran sind."
           }
         }
       }
@@ -1022,12 +2162,42 @@
         }
       }
     },
+    "Tablet planned for %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablette geplant für %@"
+          }
+        }
+      }
+    },
+    "Tablets at home": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorrat zu Hause"
+          }
+        }
+      }
+    },
+    "Tablets for about %lld more days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabletten für noch etwa %lld Tage"
+          }
+        }
+      }
+    },
     "Take it at least 2 hours before calcium, iron or antacids with aluminium.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mindestens 2 Stunden vor Calcium, Eisen oder aluminiumhaltigen Magenmitteln nehmen."
+            "value": "Mindestens 2 Stunden vor Calcium, Eisen oder aluminiumhaltigen Mitteln gegen Magensäure nehmen."
           }
         }
       }
@@ -1062,12 +2232,42 @@
         }
       }
     },
-    "Tell me when a wait is over": {
+    "Taken": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ende der Wartezeit melden"
+            "value": "Genommen"
+          }
+        }
+      }
+    },
+    "Taken at %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genommen um %@"
+          }
+        }
+      }
+    },
+    "Taken earlier": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon früher genommen"
+          }
+        }
+      }
+    },
+    "Taken now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt genommen"
           }
         }
       }
@@ -1082,12 +2282,112 @@
         }
       }
     },
+    "Terms of Use": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzungsbedingungen"
+          }
+        }
+      }
+    },
+    "That did not work. Nothing was changed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das hat nicht geklappt. Es wurde nichts geändert."
+          }
+        }
+      }
+    },
+    "The US label says TSH is checked %lld to %lld weeks after a change. Ask your practice about a date.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laut US-Fachinformation wird TSH %lld bis %lld Wochen nach einer Änderung kontrolliert. Fragen Sie in der Praxis nach einem Termin."
+          }
+        }
+      }
+    },
     "The US label says to stop biotin at least %lld days before the test.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Laut US-Fachinformation Biotin mindestens %lld Tage vorher absetzen."
+          }
+        }
+      }
+    },
+    "The app only keeps this for you. It draws no conclusions from it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App bewahrt das nur für Sie auf. Sie zieht daraus keine Schlüsse."
+          }
+        }
+      }
+    },
+    "The backup is restored.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sicherung wurde wiederhergestellt."
+          }
+        }
+      }
+    },
+    "The band is the range your lab printed. Dashed lines mark a new prescription.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Band ist der Bereich, den Ihr Labor gedruckt hat. Gestrichelte Linien markieren eine neue Verordnung."
+          }
+        }
+      }
+    },
+    "The charts show what was entered. They do not say that one thing caused another.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Diagramme zeigen, was eingetragen wurde. Sie sagen nicht, dass eines das andere verursacht hat."
+          }
+        }
+      }
+    },
+    "The charts show what you entered. They do not say that one thing caused another.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Diagramme zeigen, was Sie eingetragen haben. Sie sagen nicht, dass eines das andere verursacht hat."
+          }
+        }
+      }
+    },
+    "The clocks change on %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am %@ wird die Uhr umgestellt."
+          }
+        }
+      }
+    },
+    "The file could not be written": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei konnte nicht geschrieben werden"
           }
         }
       }
@@ -1102,12 +2402,82 @@
         }
       }
     },
+    "The last twelve months, as entered": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die letzten zwölf Monate, wie eingetragen"
+          }
+        }
+      }
+    },
+    "The leaflet gives no number. Enter your own in Plan.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Quelle nennt keine Zahl. Tragen Sie Ihre eigene unter „Plan“ ein."
+          }
+        }
+      }
+    },
+    "The official texts describe taking it in the morning and give no times for the evening. The app shows the tablet only, without waits.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die offiziellen Texte beschreiben die Einnahme am Morgen und nennen für den Abend keine Zeiten. Die App zeigt nur die Tablette, ohne Wartezeiten."
+          }
+        }
+      }
+    },
     "The parts we read do not mention coffee, so the app treats it like breakfast.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Kaffee wird in den gelesenen Abschnitten nicht erwähnt, die App behandelt ihn wie das Frühstück."
+          }
+        }
+      }
+    },
+    "The plans could not be loaded. Check your connection and try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Angebote konnten nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es noch einmal."
+          }
+        }
+      }
+    },
+    "The subscription renews automatically until you cancel it. Cancel at least 24 hours before the period ends, in the App Store settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Abo verlängert sich automatisch, bis Sie es kündigen. Kündigen Sie spätestens 24 Stunden vor Ablauf in den App-Store-Einstellungen."
+          }
+        }
+      }
+    },
+    "The texts we read give no number for colestyramine. Ask your pharmacist.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gelesenen Texte nennen für Colestyramin keine Zahl. Fragen Sie in der Apotheke."
+          }
+        }
+      }
+    },
+    "The wait for calcium and iron is over": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Wartezeit für Calcium und Eisen ist vorbei"
           }
         }
       }
@@ -1127,17 +2497,47 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Wartezeiten sind je nach Land verschieden."
+            "value": "Die Wartezeiten unterscheiden sich von Land zu Land."
           }
         }
       }
     },
-    "This app reminds and records. It is not medical advice and never changes your dose.": {
+    "This backup comes from a newer version of the app. Update the app first.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese App erinnert und zeichnet auf. Sie ersetzt keinen ärztlichen Rat und ändert nie Ihre Dosis."
+            "value": "Diese Sicherung stammt aus einer neueren Version der App. Aktualisieren Sie zuerst die App."
+          }
+        }
+      }
+    },
+    "This file is not a Morgentakt backup.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei ist keine Morgentakt-Sicherung."
+          }
+        }
+      }
+    },
+    "This is what the official text says, with your own times. It is not advice for your case. Other medicines and foods can matter too: ask your pharmacist.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das steht im offiziellen Text, mit Ihren eigenen Zeiten. Es ist kein Rat für Ihren Fall. Auch andere Medikamente und Lebensmittel können eine Rolle spielen: Fragen Sie in der Apotheke."
+          }
+        }
+      }
+    },
+    "Thyroid tablet: summary for the appointment": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schilddrüsentablette: Übersicht für den Termin"
           }
         }
       }
@@ -1182,12 +2582,62 @@
         }
       }
     },
+    "Time to think of a new prescription.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit, an ein neues Rezept zu denken."
+          }
+        }
+      }
+    },
+    "Timeline": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitachse"
+          }
+        }
+      }
+    },
     "To": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Bis"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute"
+          }
+        }
+      }
+    },
+    "Today is a fresh page. Nothing needs to be filled in for the days before.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute ist eine neue Seite. Für die Tage davor muss nichts nachgetragen werden."
+          }
+        }
+      }
+    },
+    "Today's tablet has no entry yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für die heutige Tablette gibt es noch keinen Eintrag."
           }
         }
       }
@@ -1202,12 +2652,32 @@
         }
       }
     },
-    "Today: %@. With water, before breakfast.": {
+    "Today: %@.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Heute: %@. Mit Wasser, vor dem Frühstück."
+            "value": "Heute: %@."
+          }
+        }
+      }
+    },
+    "Today: 14 days free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute: 14 Tage kostenlos."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch einmal versuchen"
           }
         }
       }
@@ -1267,7 +2737,67 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Übliche Uhrzeit"
+            "value": "Gewohnte Zeit"
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wert"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "Vitamin B12": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitamin B12"
+          }
+        }
+      }
+    },
+    "Vitamin D": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitamin D"
+          }
+        }
+      }
+    },
+    "Wait over": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartezeit vorbei"
+          }
+        }
+      }
+    },
+    "Wait over since %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartezeit vorbei seit %@"
           }
         }
       }
@@ -1282,12 +2812,22 @@
         }
       }
     },
-    "What the leaflet says": {
+    "Week at a glance": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das sagen die Quellen"
+            "value": "Wochenblick"
+          }
+        }
+      }
+    },
+    "What this app is for": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wofür diese App da ist"
           }
         }
       }
@@ -1297,7 +2837,17 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Was Ihre Ärztin, Ihr Arzt oder Ihre Apotheke gesagt hat, geht vor."
+            "value": "Was Ihre Praxis oder Apotheke gesagt hat, geht vor."
+          }
+        }
+      }
+    },
+    "When a wait is over": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn eine Wartezeit vorbei ist"
           }
         }
       }
@@ -1322,12 +2872,32 @@
         }
       }
     },
-    "Whose leaflet do you follow?": {
+    "Which country's patient text applies to you?": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welche Packungsbeilage gilt für Sie?"
+            "value": "Der Patiententext welches Landes gilt für Sie?"
+          }
+        }
+      }
+    },
+    "With the reminder at the usual time on, you get a note the day before.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ist die Erinnerung zur gewohnten Zeit an, bekommen Sie am Tag davor einen Hinweis."
+          }
+        }
+      }
+    },
+    "With today's tablet at %@: from %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit der heutigen Tablette um %@: ab %@."
           }
         }
       }
@@ -1342,6 +2912,66 @@
         }
       }
     },
+    "Written by a newer version of the app": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von einer neueren Version der App geschrieben"
+          }
+        }
+      }
+    },
+    "You can cancel any time in the App Store settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie können jederzeit in den App-Store-Einstellungen kündigen."
+          }
+        }
+      }
+    },
+    "You take the tablet in the evening as your doctor said. The texts give no times for that, so no waits are shown.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie nehmen die Tablette nach ärztlicher Anweisung abends. Die Texte nennen dafür keine Zeiten, deshalb werden keine Wartezeiten gezeigt."
+          }
+        }
+      }
+    },
+    "You take the tablet in the evening as your doctor said. The texts give no times for that.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie nehmen die Tablette nach ärztlicher Anweisung abends. Die Texte nennen dafür keine Zeiten."
+          }
+        }
+      }
+    },
+    "Your blood test was planned for %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Blutabnahme war für %@ geplant."
+          }
+        }
+      }
+    },
+    "Your data": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Daten"
+          }
+        }
+      }
+    },
     "Your data can't be opened right now": {
       "localizations": {
         "de": {
@@ -1352,12 +2982,32 @@
         }
       }
     },
+    "Your dose changed on %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Dosis hat sich am %@ geändert."
+          }
+        }
+      }
+    },
     "Your dose, as on the prescription": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ihre Dosis, wie verordnet"
+            "value": "Ihre Dosis, wie auf dem Rezept"
+          }
+        }
+      }
+    },
+    "Your entries are stored only on this iPhone, not in iCloud and not on a server. Save a backup file now and then, for example to Files, so nothing is lost with the phone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Einträge liegen nur auf diesem iPhone, nicht in iCloud und nicht auf einem Server. Speichern Sie ab und zu eine Sicherungsdatei, zum Beispiel in „Dateien“, damit mit dem Telefon nichts verloren geht."
           }
         }
       }
@@ -1372,12 +3022,92 @@
         }
       }
     },
+    "Your note for today": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Notiz für heute"
+          }
+        }
+      }
+    },
+    "Your notes from the last 14 days appear here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier erscheinen Ihre Notizen der letzten 14 Tage."
+          }
+        }
+      }
+    },
+    "Your notes on how you felt, your dose and your blood tests since the first day, one above the other.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Notizen zum Befinden, Ihre Dosis und Ihre Blutwerte seit dem ersten Tag, übereinander."
+          }
+        }
+      }
+    },
+    "Your notes, average of %lld days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Notizen, Mittel aus %lld Tagen"
+          }
+        }
+      }
+    },
+    "Your questions and the report are in History.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Fragen und die Übersicht finden Sie unter „Verlauf“."
+          }
+        }
+      }
+    },
+    "Your reminder stays at the same time by the new clock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Erinnerung bleibt zur selben Uhrzeit nach neuer Zeit."
+          }
+        }
+      }
+    },
+    "Your tablet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Tablette"
+          }
+        }
+      }
+    },
     "Your wait after the tablet is over.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Die Wartezeit nach der Tablette ist vorbei."
+          }
+        }
+      }
+    },
+    "Your wait: %@ after the tablet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Wartezeit: %@ nach der Tablette."
           }
         }
       }

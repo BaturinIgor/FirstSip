@@ -18,7 +18,7 @@ jobs:
       - name: Texts have a German translation
         run: python3 ios/scripts/check_strings.py
       - name: Privacy manifest has no tracking domains key
-        run: "! grep -q '<key>NSPrivacyTrackingDomains</key>' ios/FirstSip/Resources/PrivacyInfo.xcprivacy"
+        run: "! grep -q '<key>NSPrivacyTrackingDomains</key>' ios/App/Resources/PrivacyInfo.xcprivacy"
       - name: Rules, doses and reminders
         run: cd ios/Core && swift test
 
@@ -46,12 +46,12 @@ jobs:
       - name: Build and unit tests
         run: |
           set -o pipefail
-          xcodebuild test -project FirstSip.xcodeproj -scheme FirstSip -destination "id=${{ steps.sim.outputs.large }}" \
+          xcodebuild test -project Morgentakt.xcodeproj -scheme Morgentakt -destination "id=${{ steps.sim.outputs.large }}" \
             -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcodebuild.log \
-            | grep -E "error:|warning: .*FirstSip|Test Case .*(passed|failed)|Executed|\*\* " || { tail -80 xcodebuild.log; exit 1; }
+            | grep -E "error:|warning: .*ios/App|Test Case .*(passed|failed)|Executed|\*\* " || { tail -80 xcodebuild.log; exit 1; }
       - name: Xcode finds no untranslated text
         run: |
-          xcodebuild -exportLocalizations -project FirstSip.xcodeproj -localizationPath loc -exportLanguage de CODE_SIGNING_ALLOWED=NO > export.log 2>&1 || { tail -40 export.log; exit 1; }
+          xcodebuild -exportLocalizations -project Morgentakt.xcodeproj -localizationPath loc -exportLanguage de CODE_SIGNING_ALLOWED=NO > export.log 2>&1 || { tail -40 export.log; exit 1; }
           python3 scripts/check_strings.py "$(find loc -name 'de.xliff' | head -1)"
       - name: Screens on both iPhones
         run: |
@@ -59,7 +59,7 @@ jobs:
           for size in small:${{ steps.sim.outputs.small }} large:${{ steps.sim.outputs.large }}; do
             name=${size%%:*}; id=${size#*:}
             ok=0
-            xcodebuild test -project FirstSip.xcodeproj -scheme Screens -destination "id=$id" -derivedDataPath DerivedData \
+            xcodebuild test -project Morgentakt.xcodeproj -scheme Screens -destination "id=$id" -derivedDataPath DerivedData \
               -resultBundlePath "$name.xcresult" CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcodebuild.log \
               | grep -E "error:|Test Case .*(passed|failed)|Executed|\*\* " || ok=1
             mkdir -p "screens/$name"

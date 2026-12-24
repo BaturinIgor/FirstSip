@@ -1,14 +1,18 @@
 import Foundation
 
 public enum LabKind: String, CaseIterable, Codable, Sendable {
-    case tsh, ft4, ft3
+    case tsh, ft4, ft3, tpo, ferritin, vitaminD, b12
 
     /// Units labs print. The app never converts between them.
     public var units: [String] {
         switch self {
         case .tsh: return ["mU/l", "µU/ml", "mIU/L"]
-        case .ft4: return ["ng/l", "pmol/l", "ng/dL"]
+        case .ft4: return ["ng/l", "pmol/l", "ng/dL", "pg/ml"]
         case .ft3: return ["ng/l", "pmol/l", "pg/mL"]
+        case .tpo: return ["U/ml", "IU/mL", "kU/l"]
+        case .ferritin: return ["µg/l", "ng/ml"]
+        case .vitaminD: return ["ng/ml", "nmol/l", "µg/l"]
+        case .b12: return ["pg/ml", "pmol/l", "ng/l"]
         }
     }
 
@@ -18,8 +22,16 @@ public enum LabKind: String, CaseIterable, Codable, Sendable {
         case (.tsh, _): return "mIU/L"
         case (.ft4, .us): return "ng/dL"
         case (.ft3, .us): return "pg/mL"
-        case (_, .de): return "ng/l"
-        case (_, .gb): return "pmol/l"
+        case (.ft4, .de), (.ft3, .de): return "ng/l"
+        case (.ft4, .gb), (.ft3, .gb): return "pmol/l"
+        case (.tpo, .de): return "U/ml"
+        case (.tpo, _): return "IU/mL"
+        case (.ferritin, .de): return "µg/l"
+        case (.ferritin, _): return "ng/ml"
+        case (.vitaminD, .gb): return "nmol/l"
+        case (.vitaminD, _): return "ng/ml"
+        case (.b12, .gb): return "pmol/l"
+        case (.b12, _): return "pg/ml"
         }
     }
 }

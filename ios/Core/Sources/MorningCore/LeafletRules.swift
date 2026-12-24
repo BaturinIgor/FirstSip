@@ -38,6 +38,10 @@ public struct LeafletRules: Equatable, Sendable {
     public let mineralsAfterMinutes: Int?
     /// Wait after calcium or iron before the tablet. Nil: the source gives no number.
     public let mineralsBeforeMinutes: Int?
+    /// Wait after the tablet before colestyramine or colestipol. Nil: not in the text we read.
+    public let resinAfterMinutes: Int?
+    /// Weeks after a dose change when the text says TSH is checked. Nil: the text gives no such number.
+    public let recheckWeeks: ClosedRange<Int>?
     public let missed: Missed
     public let biotin: Biotin
     public let sources: [URL]
@@ -46,24 +50,26 @@ public struct LeafletRules: Equatable, Sendable {
         switch country {
         case .de:
             // "morgens nüchtern mindestens eine halbe Stunde vor dem Frühstück";
-            // coffee "eine halbe bis eine Stunde"; calcium, iron, aluminium: tablet "mindestens zwei Stunden vor diesen".
+            // coffee "eine halbe bis eine Stunde"; calcium, iron, aluminium: tablet "mindestens zwei Stunden vor diesen";
+            // colestyramine, colestipol: "erst 4 bis 5 Stunden nach" the tablet. No interval for TSH checks after a dose change.
             return LeafletRules(
                 country: .de, foodMinutes: 30, foodMinutesUpper: nil, coffeeMinutes: 30, coffeeMinutesUpper: 60,
-                mineralsAfterMinutes: 120, mineralsBeforeMinutes: nil, missed: .continueAsUsual, biotin: .tellTheLab,
+                mineralsAfterMinutes: 120, mineralsBeforeMinutes: nil, resinAfterMinutes: 240, recheckWeeks: nil, missed: .continueAsUsual, biotin: .tellTheLab,
                 sources: urls("https://www.fachinfo.de/pdf/003011",
                               "https://www.apotheken-umschau.de/medikamente/beipackzettel/l-thyroxin-50-henning-tabletten-in-kalenderpackung-297046.html"))
         case .us:
             // "on an empty stomach, one-half to one hour before breakfast";
-            // "at least 4 hours before or after drugs known to interfere"; biotin: stop "at least 2 days prior".
+            // "at least 4 hours before or after drugs known to interfere"; biotin: stop "at least 2 days prior";
+            // "monitor serum TSH levels after an interval of 6 to 8 weeks after any change in dose".
             return LeafletRules(
                 country: .us, foodMinutes: 30, foodMinutesUpper: 60, coffeeMinutes: nil, coffeeMinutesUpper: nil,
-                mineralsAfterMinutes: 240, mineralsBeforeMinutes: 240, missed: .notStated, biotin: .stopBefore(days: 2),
+                mineralsAfterMinutes: 240, mineralsBeforeMinutes: 240, resinAfterMinutes: 240, recheckWeeks: 6...8, missed: .notStated, biotin: .stopBefore(days: 2),
                 sources: urls("https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021342s028lbl.pdf"))
         case .gb:
             // NHS: 30 to 60 minutes before food, tea or coffee. SmPC: "an interval of several hours", no number.
             return LeafletRules(
                 country: .gb, foodMinutes: 30, foodMinutesUpper: 60, coffeeMinutes: 30, coffeeMinutesUpper: 60,
-                mineralsAfterMinutes: nil, mineralsBeforeMinutes: nil, missed: .takeWhenRemembered, biotin: .tellTheLab,
+                mineralsAfterMinutes: nil, mineralsBeforeMinutes: nil, resinAfterMinutes: nil, recheckWeeks: nil, missed: .takeWhenRemembered, biotin: .tellTheLab,
                 sources: urls("https://www.nhs.uk/medicines/levothyroxine/",
                               "https://www.medicines.org.uk/emc/product/12322/smpc"))
         }

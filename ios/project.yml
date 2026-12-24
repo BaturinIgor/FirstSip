@@ -1,6 +1,6 @@
-name: FirstSip
+name: Morgentakt
 options:
-  bundleIdPrefix: com.firstsip
+  bundleIdPrefix: com.morgentakt
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
@@ -11,75 +11,85 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: 46V47ZSX5V
     TARGETED_DEVICE_FAMILY: "1"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
 targets:
-  FirstSip:
+  Morgentakt:
     type: application
     platform: iOS
-    sources: [FirstSip, Shared]
+    sources: [App, Shared]
     dependencies:
-      - target: FirstSipWidgets
+      - target: MorgentaktWidgets
       - package: MorningCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.firstsip.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.morgentakt.app
+        CODE_SIGN_ENTITLEMENTS: App/Morgentakt.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: First Sip
+        INFOPLIST_KEY_CFBundleDisplayName: Morgentakt
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.healthcare-fitness
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_NSSupportsLiveActivities: YES
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"
-  FirstSipWidgets:
+  MorgentaktWidgets:
     type: app-extension
     platform: iOS
-    sources: [FirstSipWidgets, Shared]
+    sources: [Widgets, Shared]
+    dependencies:
+      - package: MorningCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.firstsip.app.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.morgentakt.app.widgets
+        CODE_SIGN_ENTITLEMENTS: Widgets/Widgets.entitlements
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_FILE: FirstSipWidgets/Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: First Sip
+        INFOPLIST_FILE: Widgets/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Morgentakt
         SKIP_INSTALL: YES
-  FirstSipTests:
+  MorgentaktTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [FirstSipTests]
+    sources: [AppTests]
     dependencies:
-      - target: FirstSip
+      - target: Morgentakt
       - package: MorningCore
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.firstsip.app.tests
-  FirstSipUITests:
+        PRODUCT_BUNDLE_IDENTIFIER: com.morgentakt.app.tests
+  MorgentaktUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [FirstSipUITests]
+    sources: [AppUITests]
     dependencies:
-      - target: FirstSip
+      - target: Morgentakt
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.firstsip.app.uitests
-        TEST_TARGET_NAME: FirstSip
+        PRODUCT_BUNDLE_IDENTIFIER: com.morgentakt.app.uitests
+        TEST_TARGET_NAME: Morgentakt
 schemes:
-  FirstSip:
+  Morgentakt:
     build:
       targets:
-        FirstSip: all
-        FirstSipTests: [test]
+        Morgentakt: all
+        MorgentaktTests: [test]
+    run:
+      storeKitConfiguration: StoreKit/Morgentakt.storekit
     test:
-      targets: [FirstSipTests]
+      targets: [MorgentaktTests]
   Screens:
     build:
       targets:
-        FirstSip: all
-        FirstSipUITests: [test]
+        Morgentakt: all
+        MorgentaktUITests: [test]
+    run:
+      storeKitConfiguration: StoreKit/Morgentakt.storekit
     test:
-      targets: [FirstSipUITests]
+      targets: [MorgentaktUITests]

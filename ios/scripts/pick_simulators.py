@@ -14,7 +14,7 @@ types = {t["name"]: t["identifier"] for t in newest["supportedDeviceTypes"]}
 
 def make(label, names):
     name = next(n for n in names if n in types)
-    print(f"{label}={simctl('create', 'FirstSip ' + label, types[name], newest['identifier']).strip()}")
+    print(f"{label}={simctl('create', 'Morgentakt ' + label, types[name], newest['identifier']).strip()}")
 
 
 make("small", ["iPhone SE (3rd generation)", "iPhone 13 mini", "iPhone 17e", "iPhone 16e"] + sorted(n for n in types if n.startswith("iPhone")))

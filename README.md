@@ -1,4 +1,4 @@
-# First Sip
+# Morgentakt
 
 Working title. An iPhone app for people who take a levothyroxine tablet every morning: when are breakfast, coffee, calcium and iron fine? German first, then English.
 
@@ -9,7 +9,7 @@ It reminds and records. It never suggests or changes a dose.
 ```sh
 cd ios
 xcodegen generate
-open FirstSip.xcodeproj
+open Morgentakt.xcodeproj
 ```
 
 Rules, doses and reminders are a plain Swift package: `cd ios/Core && swift test`.
