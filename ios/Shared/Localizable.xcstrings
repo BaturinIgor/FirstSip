@@ -1242,12 +1242,12 @@
         }
       }
     },
-    "How you felt (1 to 5)": {
+    "How you felt, weekly average (1 to 5)": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Befinden (1 bis 5)"
+            "value": "Befinden, Wochenmittel (1 bis 5)"
           }
         }
       }

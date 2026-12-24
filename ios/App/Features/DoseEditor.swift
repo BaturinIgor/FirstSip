@@ -23,7 +23,7 @@ struct DoseEditor: View {
                 Text("By weekday").tag(Mode.weekdays)
                 Text("Two in turn").tag(Mode.alternating)
             } label: { Text("Schedule") }
-                .pickerStyle(.inline).labelsHidden()
+                .pickerStyle(.menu).labelsHidden().frame(minHeight: 44)
             switch mode {
             case .same: field(Text("Dose"), $single)
             case .alternating:

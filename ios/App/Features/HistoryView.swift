@@ -67,13 +67,16 @@ struct HistoryView: View {
                 LabChart(values: shown, periods: store.periods).frame(height: 180)
                 Text("The band is the range your lab printed. Dashed lines mark a new prescription.").font(.footnote).foregroundStyle(Palette.soft)
                 ForEach(store.labs.filter { $0.kindRaw == kind.rawValue }.prefix(6), id: \.persistentModelID) { row in
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(verbatim: Fmt.day(row.day)).foregroundStyle(Palette.soft)
-                        Spacer()
-                        VStack(alignment: .trailing, spacing: 2) {
-                            Text(verbatim: "\(Fmt.number(row.value)) \(row.unit)").fontWeight(.semibold).monospacedDigit()
+                    HStack(alignment: .center) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(alignment: .firstTextBaseline) {
+                                Text(verbatim: Fmt.day(row.day)).foregroundStyle(Palette.soft)
+                                Spacer()
+                                Text(verbatim: "\(Fmt.number(row.value)) \(row.unit)").fontWeight(.semibold).monospacedDigit()
+                            }
                             if let low = row.low, let high = row.high {
                                 Text("Lab range \(Fmt.number(low)) to \(Fmt.number(high))").font(.footnote).foregroundStyle(Palette.soft)
+                                    .frame(maxWidth: .infinity, alignment: .trailing)
                             }
                         }
                         Menu {
@@ -373,7 +376,7 @@ struct LabChart: View {
                 PointMark(x: .value("Day", p.date), y: .value("Value", p.value.value)).foregroundStyle(Palette.action)
             }
         }
-        .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
+        .chartXAxis { AxisMarks(values: .automatic(desiredCount: 3)) }
         .accessibilityLabel("Chart of your lab values")
     }
 }
@@ -523,14 +526,10 @@ struct TimelineCharts: View {
         let start = max(from ?? earliest, earliest)
         let marks = changes.dropFirst().compactMap { DayKey.date($0.from) }.filter { $0 >= start }
         VStack(alignment: .leading, spacing: 20) {
-            block(Text("How you felt (1 to 5)")) {
+            block(Text("How you felt, weekly average (1 to 5)")) {
                 Chart {
-                    ForEach(checkIns, id: \.day) { c in
-                        ForEach(CheckIn.Scale.allCases, id: \.self) { s in
-                            if let v = c.values[s], let d = DayKey.date(c.day), d >= start {
-                                LineMark(x: .value("Day", d), y: .value("Value", v)).foregroundStyle(by: .value("Scale", Fmt.scale(s)))
-                            }
-                        }
+                    ForEach(weekly(checkIns, start: start)) { p in
+                        LineMark(x: .value("Day", p.date), y: .value("Value", p.value)).foregroundStyle(by: .value("Scale", p.scale))
                     }
                     ForEach(Array(marks.enumerated()), id: \.offset) { _, d in rule(d) }
                 }
@@ -564,6 +563,23 @@ struct TimelineCharts: View {
                 .chartXScale(domain: start...today)
             }
         }
+    }
+
+    private struct WeekPoint: Identifiable { let id: String; let date: Date; let scale: String; let value: Double }
+
+    /// One point per scale and week, so months of daily notes stay readable.
+    private func weekly(_ checkIns: [CheckIn], start: Date) -> [WeekPoint] {
+        var sums: [String: (date: Date, scale: CheckIn.Scale, total: Int, count: Int)] = [:]
+        for c in checkIns {
+            guard let d = DayKey.date(c.day), d >= start, let week = Calendar.current.dateInterval(of: .weekOfYear, for: d)?.start else { continue }
+            for (scale, v) in c.values {
+                let key = "\(scale.rawValue)-\(week.timeIntervalSince1970)"
+                let old = sums[key]
+                sums[key] = (week, scale, (old?.total ?? 0) + v, (old?.count ?? 0) + 1)
+            }
+        }
+        return sums.map { WeekPoint(id: $0.key, date: $0.value.date, scale: Fmt.scale($0.value.scale), value: Double($0.value.total) / Double($0.value.count)) }
+            .sorted { ($0.scale, $0.date) < ($1.scale, $1.date) }
     }
 
     private func rule(_ d: Date) -> some ChartContent {

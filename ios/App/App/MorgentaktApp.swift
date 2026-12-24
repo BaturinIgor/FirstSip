@@ -33,6 +33,7 @@ struct MorgentaktApp: App {
                 }
             }
             .tint(Palette.action)
+            .preferredColorScheme(Demo.dark ? .dark : nil)
             .task { await PlusStore.shared.load() }
         }
         .onChange(of: phase) { _, new in

@@ -1,9 +1,13 @@
 import Foundation
+import SwiftUI
 import MorningCore
 
 /// Made-up data for screenshots. Launch with `-demo <state>`; it lives in memory and the real store is not opened.
 enum Demo {
     static var state: String? { UserDefaults.standard.string(forKey: "demo") }
+
+    /// Screenshots ask for dark with `-appearance dark`.
+    static var dark: Bool { state != nil && UserDefaults.standard.string(forKey: "appearance") == "dark" }
 
     @MainActor
     static func fill(_ store: Store, state: String, now: Date = Date()) {

@@ -5,7 +5,7 @@ enum Palette {
     static let page = pair(0xF4F6F8, 0x0D151C)
     static let card = pair(0xFFFFFF, 0x18232D)
     static let text = pair(0x14222E, 0xEEF3F7)
-    static let soft = pair(0x4A5B69, 0xA9B8C4)
+    static let soft = pair(0x3D4D5A, 0xB4C2CD)
     static let outline = pair(0x7C8D9B, 0x6B7E8D)
     static let action = pair(0x0B5C7A, 0x74C3E0)
     static let onAction = pair(0xFFFFFF, 0x0D151C)

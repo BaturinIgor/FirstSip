@@ -280,6 +280,7 @@ struct Lane: View {
     let wait: Int
     let now: Date
     var compact = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var fraction: Double {
         switch gate {
@@ -292,18 +293,22 @@ struct Lane: View {
     }
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            Image(systemName: symbol).font(compact ? .body : .title3).frame(width: 28).accessibilityHidden(true)
+        // Very large text: everything in one column, so no word is broken.
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .center, spacing: 12))
+        layout {
+            if !typeSize.isAccessibilitySize {
+                Image(systemName: symbol).font(compact ? .body : .title3).frame(width: 28).accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 title.font(compact ? .body.weight(.semibold) : .title3.weight(.semibold))
                 detail.font(.subheadline).monospacedDigit()
             }
-            Spacer(minLength: 8)
+            if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
             if case .opens(let at) = gate, at > now {
                 Text(timerInterval: now...at, countsDown: true)
                     .font(compact ? .body.weight(.semibold) : .title2.weight(.semibold)).monospacedDigit()
-                    .multilineTextAlignment(.trailing)
-                    .frame(minWidth: 64, alignment: .trailing)
+                    .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+                    .frame(minWidth: 64, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
             } else if case .open = gate {
                 Image(systemName: "checkmark").font(.headline).accessibilityHidden(true)
             }

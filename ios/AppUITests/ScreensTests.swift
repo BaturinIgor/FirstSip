@@ -47,11 +47,10 @@ final class ScreensTests: XCTestCase {
     }
 
     func testDark() throws {
-        XCUIDevice.shared.appearance = .dark
-        defer { XCUIDevice.shared.appearance = .light }
-        try shoot("de-waiting-dark", demo: "waiting", lang: "de", audit: false)
-        try shoot("de-history-dark", demo: "open", tab: "history", lang: "de", audit: false)
-        try shoot("de-plan-dark", demo: "open", tab: "plan", lang: "de", audit: false)
+        let dark = ["-appearance", "dark"]
+        try shoot("de-waiting-dark", demo: "waiting", lang: "de", extra: dark, audit: false)
+        try shoot("de-history-dark", demo: "open", tab: "history", lang: "de", extra: dark, audit: false)
+        try shoot("de-plan-dark", demo: "open", tab: "plan", lang: "de", extra: dark, audit: false)
     }
 
     /// Sheets and the Plus screens, reached the way a user reaches them.
@@ -115,8 +114,10 @@ final class ScreensTests: XCTestCase {
         XCTAssertFalse(app.buttons["start"].isEnabled)
         dose.tap()
         dose.typeText("62,5")
-        app.swipeUp()
-        app.buttons["start"].tap()
+        let start = app.buttons["start"]
+        for _ in 0..<4 where !start.isHittable { app.swipeUp() }
+        XCTAssertTrue(start.isEnabled, "The dose counts while it is typed")
+        start.tap()
         let take = app.buttons["take"]
         XCTAssertTrue(take.waitForExistence(timeout: 10))
         take.tap()
