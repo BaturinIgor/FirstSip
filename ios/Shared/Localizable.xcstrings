@@ -1092,12 +1092,12 @@
         }
       }
     },
-    "Forgot it? The German patient information says to carry on with the next tablet at the usual time and never take a double amount.": {
+    "Forgot it? The German patient information says not to make up for the missed tablet and to carry on at the usual time.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vergessen? Laut Gebrauchsinformation nehmen Sie die nächste Tablette zur gewohnten Zeit und nie die doppelte Menge."
+            "value": "Vergessen? Laut Gebrauchsinformation holen Sie die versäumte Tablette nicht nach und bleiben beim gewohnten Rhythmus."
           }
         }
       }

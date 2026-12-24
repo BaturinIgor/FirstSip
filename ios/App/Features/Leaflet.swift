@@ -77,7 +77,7 @@ enum Leaflet {
     static func missed(_ rules: LeafletRules) -> String {
         switch rules.missed {
         case .continueAsUsual:
-            return String(localized: "Forgot it? The German patient information says to carry on with the next tablet at the usual time and never take a double amount.")
+            return String(localized: "Forgot it? The German patient information says not to make up for the missed tablet and to carry on at the usual time.")
         case .takeWhenRemembered:
             return String(localized: "Forgot it? The NHS says to take it when you remember, unless your next one is nearly due. Never take 2 at once.")
         case .notStated:

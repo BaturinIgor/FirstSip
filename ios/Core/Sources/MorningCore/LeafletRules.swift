@@ -51,12 +51,14 @@ public struct LeafletRules: Equatable, Sendable {
         case .de:
             // "morgens nüchtern mindestens eine halbe Stunde vor dem Frühstück";
             // coffee "eine halbe bis eine Stunde"; calcium, iron, aluminium: tablet "mindestens zwei Stunden vor diesen";
+            // Missed: "holen Sie die versäumte Dosis nicht nach, sondern verbleiben Sie im festgelegten Rhythmus".
+            // The second source is a Gebrauchsinformation on the public leaflet service of Rote Liste (Stand 09/2026), read 2026-12-24.
             // colestyramine, colestipol: "erst 4 bis 5 Stunden nach" the tablet. No interval for TSH checks after a dose change.
             return LeafletRules(
                 country: .de, foodMinutes: 30, foodMinutesUpper: nil, coffeeMinutes: 30, coffeeMinutesUpper: 60,
                 mineralsAfterMinutes: 120, mineralsBeforeMinutes: nil, resinAfterMinutes: 240, recheckWeeks: nil, missed: .continueAsUsual, biotin: .tellTheLab,
                 sources: urls("https://www.fachinfo.de/pdf/003011",
-                              "https://www.apotheken-umschau.de/medikamente/beipackzettel/l-thyroxin-50-henning-tabletten-in-kalenderpackung-297046.html"))
+                              "https://www.patienteninfo-service.de/gi/15902/pdf3"))
         case .us:
             // "on an empty stomach, one-half to one hour before breakfast";
             // "at least 4 hours before or after drugs known to interfere"; biotin: stop "at least 2 days prior";

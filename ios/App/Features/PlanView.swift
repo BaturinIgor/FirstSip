@@ -422,7 +422,7 @@ struct SourcesScreen: View {
     static func kind(_ url: URL) -> String {
         switch url.host() ?? "" {
         case let h where h.hasSuffix("fachinfo.de"): return "Fachinformation (Text für Fachkreise)"
-        case let h where h.hasSuffix("apotheken-umschau.de"): return "Gebrauchsinformation (Packungsbeilage)"
+        case let h where h.hasSuffix("patienteninfo-service.de"): return "Gebrauchsinformation (Packungsbeilage)"
         case let h where h.hasSuffix("fda.gov"): return "FDA prescribing information"
         case let h where h.hasSuffix("nhs.uk"): return "NHS medicines information"
         case let h where h.hasSuffix("medicines.org.uk"): return "Summary of product characteristics (emc)"
