@@ -18,9 +18,9 @@ jobs:
         env:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
-          KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          KEY: ${{ secrets.ASC_KEY_P8 || secrets.ASC_PRIVATE_KEY }}
         run: |
-          for v in KEY_ID ISSUER KEY; do [ -n "${!v}" ] || { echo "::error::Missing secret for $v (ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY)"; exit 1; }; done
+          for v in KEY_ID ISSUER KEY; do [ -n "${!v}" ] || { echo "::error::Missing secret for $v (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8)"; exit 1; }; done
           pip install -q pyjwt cryptography requests
           python3 - <<'PY'
           import os, sys, time, jwt, requests
