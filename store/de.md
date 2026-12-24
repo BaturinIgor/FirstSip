@@ -1,8 +1,8 @@
 # App Store, Deutsch (Entwurf)
 
-**Name (30):** Morgentakt: Tablette & Kaffee
-**Untertitel (30):** Timer bis Frühstück und Kaffee
-**Schlüsselwörter (100):** schilddrüse,hashimoto,tsh,levothyroxin,erinnerung,nüchtern,blutwerte,unterfunktion,kaffee,tablette
+**Name (30):** Morgentakt: Schilddrüse Timer
+**Untertitel (30):** Tabletten Erinnerung & Kaffee
+**Schlüsselwörter (100):** hashimoto,tsh,levothyroxin,thyroxin,unterfunktion,medikamente,pillen,wecker,frühstück,nüchtern,labor
 
 **Werbetext (170):**
 Erst die Tablette, dann der Kaffee. Morgentakt zeigt, ab wann Frühstück und Kaffee dran sind, und erinnert ohne Vorwurf.
@@ -13,14 +13,14 @@ Morgentakt ist für alle, die jeden Morgen eine Schilddrüsentablette nehmen und
 Ein Tipp auf „Genommen“, und zwei Streifen füllen sich mit Licht: einer für das Frühstück, einer für den Kaffee. Auf jedem steht die Uhrzeit, ab der es so weit ist. Der Timer läuft auch auf dem Sperrbildschirm.
 
 DAS IST KOSTENLOS
-• Erinnerung zur gewohnten Zeit, mit der Taste „Genommen“ direkt in der Mitteilung
+• Erinnerungen bleiben kostenlos, für immer. Zur gewohnten Zeit, mit der Taste „Genommen“ direkt in der Mitteilung
 • Wartezeiten nach den offiziellen Produktinformationen (Fach- und Gebrauchsinformation) für Deutschland, die USA oder Großbritannien. Jede Zeit lässt sich ändern, wenn Praxis oder Apotheke etwas anderes gesagt haben
 • Widget und Sperrbildschirm-Timer
 • Dosis nach Wochentag oder im Wechsel, mit Verlauf aller Verordnungen
 • Blutwerte mit Einheit und Bereich Ihres Labors: TSH, fT4, fT3, TPO, Ferritin, Vitamin D, B12
 • Abstände zu Calcium, Eisen und Mitteln gegen Magensäure zum Nachschlagen
 • Vorrat: Die App zählt mit und erinnert, bevor die Tabletten ausgehen
-• Kurze Notiz zum Befinden, vier Tipper am Tag
+• Kurze Notiz zum Befinden, vier kurze Angaben am Tag
 • Fragen für den nächsten Termin und eine Übersicht als PDF
 • Sicherungsdatei, die Sie selbst aufbewahren
 

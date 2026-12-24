@@ -1,8 +1,8 @@
 # App Store, English (draft)
 
-**Name (30):** Morgentakt: Tablet & Coffee
-**Subtitle (30):** Timer to breakfast and coffee
-**Keywords (100):** thyroid,levothyroxine,hashimoto,tsh,hypothyroid,reminder,empty stomach,lab,medication,pill,coffee
+**Name (30):** Morgentakt: Thyroid Pill Timer
+**Subtitle (30):** Medication reminder & coffee
+**Keywords (100):** levothyroxine,hypothyroidism,hashimoto,tsh,tracker,medicine,tablet,breakfast,empty,stomach,labs,log
 
 **Promotional text (170):**
 Tablet first, coffee next. Morgentakt shows when breakfast and coffee come after your morning thyroid tablet, and reminds without guilt.

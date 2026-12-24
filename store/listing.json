@@ -1,0 +1,27 @@
+{
+ "de-DE": {
+  "name": "Morgentakt: Schilddrüse Timer",
+  "subtitle": "Tabletten Erinnerung & Kaffee",
+  "keywords": "hashimoto,tsh,levothyroxin,thyroxin,unterfunktion,medikamente,pillen,wecker,frühstück,nüchtern,labor"
+ },
+ "en-US": {
+  "name": "Morgentakt: Thyroid Pill Timer",
+  "subtitle": "Medication reminder & coffee",
+  "keywords": "levothyroxine,hypothyroidism,hashimoto,tsh,tracker,medicine,tablet,breakfast,empty,stomach,labs,log"
+ },
+ "en-GB": {
+  "name": "Morgentakt: Thyroid Pill Timer",
+  "subtitle": "Tablet reminder, then coffee",
+  "keywords": "levothyroxine,underactive,hypothyroidism,hashimoto,tsh,medication,tracker,breakfast,bloods,alarm"
+ },
+ "en-AU": {
+  "name": "Morgentakt: Thyroid Pill Timer",
+  "subtitle": "Tablet reminder, then coffee",
+  "keywords": "meds,schedule,dose,prescription,blood,test,t4,t3,hypothyroid,widget,morning,routine,iron,calcium"
+ },
+ "es-MX": {
+  "name": "Morgentakt: Thyroid Pill Timer",
+  "subtitle": "Medication reminder & coffee",
+  "keywords": "meds,schedule,dose,refill,blood,test,t4,t3,hypothyroid,alarm,widget,morning,routine,iron,calcium"
+ }
+}
