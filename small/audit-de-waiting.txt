@@ -1,0 +1,36 @@
+Text clipped
+Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+Attributes: StaticText, 0x106a1af90, {{65.0, 503.5}, {222.0, 34.0}}, label: 'Vier kurze Angaben, für Sie und Ihre Praxis. Freiwillig.'
+Element subtree:
+ →StaticText, 0x106a1af90, {{65.0, 503.5}, {222.0, 34.0}}, label: 'Vier kurze Angaben, für Sie und Ihre Praxis. Freiwillig.'
+Path to element:
+ →Application, 0x1014c3400, pid: 37981, label: 'Morgentakt'
+  ↳Window (Main), 0x1014dccd0, {{0.0, 0.0}, {375.0, 667.0}}
+   ↳Other, 0x1014ddd50, {{0.0, 0.0}, {375.0, 667.0}}
+    ↳Other, 0x1014c3820, {{0.0, 0.0}, {375.0, 667.0}}
+     ↳Other, 0x1014e2fd0, {{0.0, 0.0}, {375.0, 667.0}}
+      ↳Other, 0x1014dd0f0, {{0.0, 0.0}, {375.0, 667.0}}
+       ↳Other, 0x1014fc5d0, {{0.0, 0.0}, {375.0, 667.0}}
+        ↳Other, 0x1014fce10, {{0.0, 0.0}, {375.0, 667.0}}
+         ↳Other, 0x1014fc9f0, {{0.0, 0.0}, {375.0, 667.0}}
+          ↳Other, 0x1014f4730, {{0.0, 0.0}, {375.0, 667.0}}
+           ↳Other, 0x1014f4f70, {{0.0, 0.0}, {375.0, 667.0}}
+            ↳Other, 0x1014f4b50, {{0.0, 0.0}, {375.0, 667.0}}
+             ↳Other, 0x1014fd650, {{0.0, 0.0}, {375.0, 667.0}}
+              ↳Other, 0x1014f76c0, {{0.0, 0.0}, {375.0, 667.0}}
+               ↳Other, 0x1014f6e80, {{0.0, 0.0}, {375.0, 667.0}}
+                ↳Other, 0x1014f2c10, {{0.0, 0.0}, {375.0, 667.0}}
+                 ↳Other, 0x1014f72a0, {{0.0, 0.0}, {375.0, 667.0}}
+                  ↳ScrollView, 0x1014f7ae0, {{0.0, 0.0}, {375.0, 667.0}}
+                   ↳Other, 0x106a19910, {{0.0, 20.0}, {375.0, 697.5}}
+                    ↳Button, 0x106a1ac30, {{16.0, 465.0}, {343.0, 88.5}}, identifier: 'checkin', label: 'Wie geht es Ihnen heute?, Vier kurze Angaben, für Sie und Ihre Praxis. Freiwillig.'
+                     ↳StaticText, 0x106a1af90, {{65.0, 503.5}, {222.0, 34.0}}, label: 'Vier kurze Angaben, für Sie und Ihre Praxis. Freiwillig.'
+Query chain:
+ →Find: Target Application 'com.morgentakt.app'
+  Output: {
+    Application, 0x10138b4b0, pid: 37981, label: 'Morgentakt'
+  }
+  ↪︎Find: Descendant with identity binding to AX element pid: 37981, elementOrHash.elementID: 4550347696.81
+    Output: {
+      StaticText, 0x1011e5a20, {{65.0, 503.5}, {222.0, 34.0}}, label: 'Vier kurze Angaben, für Sie und Ihre Praxis. Freiwillig.'
+    }

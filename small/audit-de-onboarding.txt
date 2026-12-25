@@ -1,0 +1,24 @@
+Text clipped
+Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+Attributes: StaticText, 0x10134e940, {{16.0, 215.5}, {291.5, 42.5}}, label: 'Für alle, die jeden Morgen eine Schilddrüsentablette nehmen.'
+Element subtree:
+ →StaticText, 0x10134e940, {{16.0, 215.5}, {291.5, 42.5}}, label: 'Für alle, die jeden Morgen eine Schilddrüsentablette nehmen.'
+Path to element:
+ →Application, 0x10135a310, pid: 36676, label: 'Morgentakt'
+  ↳Window (Main), 0x10134cdd0, {{0.0, 0.0}, {375.0, 667.0}}
+   ↳Other, 0x10134b5f0, {{0.0, 0.0}, {375.0, 667.0}}
+    ↳Other, 0x10134dec0, {{0.0, 0.0}, {375.0, 667.0}}
+     ↳Other, 0x10134ca60, {{0.0, 0.0}, {375.0, 667.0}}
+      ↳Other, 0x10134fe50, {{0.0, 0.0}, {375.0, 667.0}}
+       ↳ScrollView, 0x10134d800, {{0.0, 0.0}, {375.0, 667.0}}
+        ↳Other, 0x10134e260, {{0.0, 20.0}, {375.0, 631.5}}
+         ↳StaticText, 0x10134e940, {{16.0, 215.5}, {291.5, 42.5}}, label: 'Für alle, die jeden Morgen eine Schilddrüsentablette nehmen.'
+Query chain:
+ →Find: Target Application 'com.morgentakt.app'
+  Output: {
+    Application, 0x10154df50, pid: 36676, label: 'Morgentakt'
+  }
+  ↪︎Find: Descendant with identity binding to AX element pid: 36676, elementOrHash.elementID: 4364751360.13
+    Output: {
+      StaticText, 0x101164810, {{16.0, 215.5}, {291.5, 42.5}}, label: 'Für alle, die jeden Morgen eine Schilddrüsentablette nehmen.'
+    }

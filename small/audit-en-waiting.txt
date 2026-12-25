@@ -1,0 +1,35 @@
+Contrast failed
+Contrast failed for SwiftUI.AccessibilityNode
+Attributes: StaticText, 0x1011625b0, {{16.0, 661.5}, {320.0, 16.0}}, label: 'What your doctor or pharmacist told you comes first.'
+Element subtree:
+ →StaticText, 0x1011625b0, {{16.0, 661.5}, {320.0, 16.0}}, label: 'What your doctor or pharmacist told you comes first.'
+Path to element:
+ →Application, 0x10115c160, pid: 32732, label: 'Morgentakt'
+  ↳Window (Main), 0x10115e5c0, {{0.0, 0.0}, {375.0, 667.0}}
+   ↳Other, 0x10115cbe0, {{0.0, 0.0}, {375.0, 667.0}}
+    ↳Other, 0x10115cd00, {{0.0, 0.0}, {375.0, 667.0}}
+     ↳Other, 0x10115c630, {{0.0, 0.0}, {375.0, 667.0}}
+      ↳Other, 0x101152d40, {{0.0, 0.0}, {375.0, 667.0}}
+       ↳Other, 0x10115ce20, {{0.0, 0.0}, {375.0, 667.0}}
+        ↳Other, 0x10115cf40, {{0.0, 0.0}, {375.0, 667.0}}
+         ↳Other, 0x10115d060, {{0.0, 0.0}, {375.0, 667.0}}
+          ↳Other, 0x10115d180, {{0.0, 0.0}, {375.0, 667.0}}
+           ↳Other, 0x10115d2a0, {{0.0, 0.0}, {375.0, 667.0}}
+            ↳Other, 0x10115d3c0, {{0.0, 0.0}, {375.0, 667.0}}
+             ↳Other, 0x10115d4e0, {{0.0, 0.0}, {375.0, 667.0}}
+              ↳Other, 0x10115d600, {{0.0, 0.0}, {375.0, 667.0}}
+               ↳Other, 0x10115d720, {{0.0, 0.0}, {375.0, 667.0}}
+                ↳Other, 0x10115d840, {{0.0, 0.0}, {375.0, 667.0}}
+                 ↳Other, 0x10115d960, {{0.0, 0.0}, {375.0, 667.0}}
+                  ↳ScrollView, 0x10115fc10, {{0.0, 0.0}, {375.0, 667.0}}
+                   ↳Other, 0x101160870, {{0.0, 20.0}, {375.0, 697.5}}
+                    ↳StaticText, 0x1011625b0, {{16.0, 661.5}, {320.0, 16.0}}, label: 'What your doctor or pharmacist told you comes first.'
+Query chain:
+ →Find: Target Application 'com.morgentakt.app'
+  Output: {
+    Application, 0x101172eb0, pid: 32732, label: 'Morgentakt'
+  }
+  ↪︎Find: Descendant with identity binding to AX element pid: 32732, elementOrHash.elementID: 4478819968.66
+    Output: {
+      StaticText, 0x10156ec90, {{16.0, 661.5}, {320.0, 16.0}}, label: 'What your doctor or pharmacist told you comes first.'
+    }

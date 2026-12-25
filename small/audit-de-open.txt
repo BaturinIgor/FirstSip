@@ -1,0 +1,36 @@
+Contrast failed
+Contrast failed for SwiftUI.AccessibilityNode
+Attributes: StaticText, 0x106d495e0, {{72.0, 392.0}, {164.5, 18.0}}, label: '2 Std. nach der Tablette'
+Element subtree:
+ →StaticText, 0x106d495e0, {{72.0, 392.0}, {164.5, 18.0}}, label: '2 Std. nach der Tablette'
+Path to element:
+ →Application, 0x106d43cc0, pid: 39534, label: 'Morgentakt'
+  ↳Window (Main), 0x106d448c0, {{0.0, 0.0}, {375.0, 667.0}}
+   ↳Other, 0x106d259d0, {{0.0, 0.0}, {375.0, 667.0}}
+    ↳Other, 0x106d30a90, {{0.0, 0.0}, {375.0, 667.0}}
+     ↳Other, 0x106d44280, {{0.0, 0.0}, {375.0, 667.0}}
+      ↳Other, 0x106d12750, {{0.0, 0.0}, {375.0, 667.0}}
+       ↳Other, 0x106d0a1b0, {{0.0, 0.0}, {375.0, 667.0}}
+        ↳Other, 0x106d503b0, {{0.0, 0.0}, {375.0, 667.0}}
+         ↳Other, 0x106d46e80, {{0.0, 0.0}, {375.0, 667.0}}
+          ↳Other, 0x106d46fa0, {{0.0, 0.0}, {375.0, 667.0}}
+           ↳Other, 0x106d470c0, {{0.0, 0.0}, {375.0, 667.0}}
+            ↳Other, 0x106d471e0, {{0.0, 0.0}, {375.0, 667.0}}
+             ↳Other, 0x106d47300, {{0.0, 0.0}, {375.0, 667.0}}
+              ↳Other, 0x106d47420, {{0.0, 0.0}, {375.0, 667.0}}
+               ↳Other, 0x106d47540, {{0.0, 0.0}, {375.0, 667.0}}
+                ↳Other, 0x106d47660, {{0.0, 0.0}, {375.0, 667.0}}
+                 ↳Other, 0x106d47780, {{0.0, 0.0}, {375.0, 667.0}}
+                  ↳ScrollView, 0x106d478a0, {{0.0, 0.0}, {375.0, 667.0}}
+                   ↳Other, 0x106d48500, {{0.0, 20.0}, {375.0, 730.5}}
+                    ↳StaticText, 0x106d49280, {{16.0, 357.5}, {343.0, 64.5}}, label: 'Calcium und Eisen, 2 Std. nach der Tablette'
+                     ↳StaticText, 0x106d495e0, {{72.0, 392.0}, {164.5, 18.0}}, label: '2 Std. nach der Tablette'
+Query chain:
+ →Find: Target Application 'com.morgentakt.app'
+  Output: {
+    Application, 0x106d67660, pid: 39534, label: 'Morgentakt'
+  }
+  ↪︎Find: Descendant with identity binding to AX element pid: 39534, elementOrHash.elementID: 4363345024.78
+    Output: {
+      StaticText, 0x106c83d60, {{72.0, 392.0}, {164.5, 18.0}}, label: '2 Std. nach der Tablette'
+    }
