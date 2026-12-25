@@ -76,21 +76,24 @@ def main():
         call("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build", {"data": {"type": "builds", "id": newest["id"]}})
         print("attached build", newest["attributes"]["version"])
     if age and unanswered:
-        answers = {}
-        for k in unanswered:
-            if k in ("medicalOrTreatmentInformation",): answers[k] = "INFREQUENT_OR_MILD"
-            elif k in ("healthOrWellnessTopics",): answers[k] = True
-            elif k in ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl", "gracRatingClassificationNumber"): continue
-            else: answers[k] = None
-        # Try the usual shapes: a level question takes NONE, a yes/no question takes false.
-        for k in list(answers):
-            if answers[k] is None:
-                for value in ("NONE", False):
-                    if call("PATCH", f"/v1/ageRatingDeclarations/{age['id']}", {"data": {"type": "ageRatingDeclarations", "id": age["id"], "attributes": {k: value}}}, quiet=True) is not None:
-                        break
-                else: print("age rating: could not answer", k)
-                del answers[k]
-        if answers: call("PATCH", f"/v1/ageRatingDeclarations/{age['id']}", {"data": {"type": "ageRatingDeclarations", "id": age["id"], "attributes": answers}})
+        skip = ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl", "gracRatingClassificationNumber")
+        yes_no = ("gambling", "lootBox", "unrestrictedWebAccess", "advertising", "parentalControls", "ageAssurance", "userGeneratedContent",
+                  "messagingAndChat", "healthOrWellnessTopics", "socialMedia", "sharedLocation", "socialMediaAgeRestricted", "datingAndRelationships")
+        answers = {k: (False if k in yes_no else "NONE") for k in age["attributes"] if k not in skip}
+        answers["medicalOrTreatmentInformation"] = "INFREQUENT_OR_MILD"
+        answers["healthOrWellnessTopics"] = True
+        # The API does not say which questions are yes/no: an answer of the wrong kind is turned around and sent again.
+        for _ in range(8):
+            r = requests.patch(f"{API}/v1/ageRatingDeclarations/{age['id']}", headers=headers(), timeout=60,
+                               json={"data": {"type": "ageRatingDeclarations", "id": age["id"], "attributes": answers}})
+            if r.status_code < 300: print("age rating answered"); break
+            wrong = [e.get("source", {}).get("pointer", "").rsplit("/", 1)[-1] for e in r.json().get("errors", [])]
+            wrong = [k for k in wrong if k in answers and k not in ("medicalOrTreatmentInformation", "healthOrWellnessTopics")]
+            if not wrong:
+                print("PROBLEM: age rating", r.status_code, r.text[:1500]); problems.append("age rating"); break
+            for k in wrong: answers[k] = "NONE" if answers[k] is False else False
+        else:
+            print("PROBLEM: age rating not accepted", r.text[:1500]); problems.append("age rating")
     if not (price and price.get("data")):
         points = call("GET", f"/v1/apps/{aid}/appPricePoints", params={"filter[territory]": "USA", "limit": 5})
         free = next((p for p in (points or {}).get("data", []) if p["attributes"]["customerPrice"] in ("0", "0.0", "0.00")), None)
@@ -137,7 +140,14 @@ def main():
         sid = made["data"]["id"]
     item = call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
         "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}}, "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
-    if item is None: print("version NOT added to the submission"); print(len(problems), "problems"); sys.exit(1)
+    if item is None:
+        r = requests.post(API + "/v1/reviewSubmissionItems", headers=headers(), timeout=60, json={"data": {"type": "reviewSubmissionItems", "relationships": {
+            "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}}, "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
+        for e in r.json().get("errors", []):
+            print("WHY:", e.get("detail"))
+            for more in (e.get("meta") or {}).get("associatedErrors", {}).values():
+                for m in more: print("WHY:", m.get("code"), m.get("detail"))
+        print("version NOT added to the submission"); print(len(problems), "problems"); sys.exit(1)
     # The first purchases go with the version.
     for s in [i for i in call("GET", f"/v1/apps/{aid}/subscriptionGroups", params={"include": "subscriptions", "limit": 10}).get("included", []) if i["type"] == "subscriptions"]:
         ok = call("POST", "/v1/subscriptionSubmissions", {"data": {"type": "subscriptionSubmissions", "relationships": {"subscription": {"data": {"type": "subscriptions", "id": s["id"]}}}}})
