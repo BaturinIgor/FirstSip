@@ -78,7 +78,7 @@ def main():
 
     # --- fill ---
     call("PATCH", f"/v1/appStoreVersions/{vid}", {"data": {"type": "appStoreVersions", "id": vid,
-         "attributes": {"copyright": "2026 Igor Baturin", "releaseType": "MANUAL"}}})
+         "attributes": {"copyright": "2026 Igor Baturin", "releaseType": "AFTER_APPROVAL"}}})
     if app["attributes"].get("contentRightsDeclaration") is None:
         call("PATCH", f"/v1/apps/{aid}", {"data": {"type": "apps", "id": aid, "attributes": {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"}}})
     if newest and not ((attached or {}).get("data") and attached["data"]["id"] == newest["id"]):
@@ -159,13 +159,7 @@ def main():
             for more in (e.get("meta") or {}).get("associatedErrors", {}).values():
                 for m in more: print("WHY:", m.get("code"), m.get("detail"))
         print("version NOT added to the submission"); print(len(problems), "problems"); sys.exit(1)
-    # The first purchases go with the version.
-    for s in [i for i in call("GET", f"/v1/apps/{aid}/subscriptionGroups", params={"include": "subscriptions", "limit": 10}).get("included", []) if i["type"] == "subscriptions"]:
-        ok = call("POST", "/v1/subscriptionSubmissions", {"data": {"type": "subscriptionSubmissions", "relationships": {"subscription": {"data": {"type": "subscriptions", "id": s["id"]}}}}})
-        print("subscription", s["attributes"]["productId"], "added" if ok is not None else "NOT added")
-    for p in iaps:
-        ok = call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions", "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": p["id"]}}}}})
-        print("purchase", p["attributes"]["productId"], "added" if ok is not None else "NOT added")
+    # The first purchases go with the version: they are selected on the version page of the website, an API cannot add them.
     sent = call("PATCH", f"/v1/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
     print("SUBMITTED" if sent is not None else "NOT submitted")
     v = call("GET", f"/v1/appStoreVersions/{vid}")
