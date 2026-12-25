@@ -1,0 +1,27 @@
+name: App Review
+
+# Shows what the version still lacks in App Store Connect. With "submit" it fills the rest and sends the version to App Review.
+# Run by hand, and with submit only when Igor said so.
+
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: Send to App Review
+        type: boolean
+        default: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check or submit
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY: ${{ secrets.ASC_KEY_P8 || secrets.ASC_PRIVATE_KEY }}
+        run: |
+          pip install -q pyjwt cryptography requests
+          python3 tools/asc/submit.py ${{ inputs.submit && '--submit' || '' }}
