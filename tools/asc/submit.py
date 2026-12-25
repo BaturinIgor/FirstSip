@@ -94,9 +94,11 @@ def main():
             for k in wrong: answers[k] = "NONE" if answers[k] is False else False
         else:
             print("PROBLEM: age rating not accepted", r.text[:1500]); problems.append("age rating")
-    if not (price and price.get("data")):
+    manual = call("GET", f"/v1/appPriceSchedules/{aid}/manualPrices", params={"limit": 5}, quiet=True)
+    if not (manual and manual.get("data")):
         points = call("GET", f"/v1/apps/{aid}/appPricePoints", params={"filter[territory]": "USA", "limit": 5})
         free = next((p for p in (points or {}).get("data", []) if p["attributes"]["customerPrice"] in ("0", "0.0", "0.00")), None)
+        print("free price point", "found" if free else "NOT FOUND")
         if free:
             call("POST", "/v1/appPriceSchedules", {"data": {"type": "appPriceSchedules", "relationships": {
                 "app": {"data": {"type": "apps", "id": aid}}, "baseTerritory": {"data": {"type": "territories", "id": "USA"}},
