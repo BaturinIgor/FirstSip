@@ -132,7 +132,7 @@ struct PlanView: View {
             })) {
                 ForEach(LeafletCountry.allCases, id: \.self) { Text(verbatim: Fmt.country($0)).tag($0) }
             } label: { Text("Official text of") }
-            ForEach(Leaflet.summary(p.country), id: \.self) { Text(verbatim: $0).font(.subheadline) }
+            ForEach(Leaflet.summary(p.country)) { Leaflet.lines($0) }
             if !p.evening {
                 wait(Text("Breakfast"), p.waits.food, 0...240) { v in store.update { $0.foodWait = v } }
                 wait(Text("Coffee"), p.waits.coffee, 0...240) { v in store.update { $0.coffeeWait = v } }

@@ -4,6 +4,7 @@ import SwiftUI
 /// Opens only when the user taps a Plus feature or the Plus row in Plan. Never at launch or in onboarding.
 struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(Store.self) private var data
     @State private var store = PlusStore.shared
     @State private var plan: Plus.Plan = .yearly
     @State private var busy = false
@@ -40,6 +41,16 @@ struct PaywallView: View {
                                 Text("How the last seven days went, as plain counts."))
                     }
                     .panel()
+
+                    // What Plus draws, with the user's own entries: a small, still picture of the timeline.
+                    if !data.labs.isEmpty || !data.checkIns.isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Your own entries, as the timeline shows them").font(.headline).foregroundStyle(Palette.text)
+                            TimelineCharts(store: data, kind: .tsh, from: Calendar.current.date(byAdding: .month, value: -3, to: Date()), height: 56)
+                                .allowsHitTesting(false).accessibilityHidden(true)
+                        }
+                        .panel()
+                    }
 
                     if store.products.isEmpty {
                         if store.loadFailed {

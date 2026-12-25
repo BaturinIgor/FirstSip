@@ -4286,6 +4286,34 @@
         }
       }
     },
+    "In quotation marks: the wording of the source. The line above it is our short version.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Anführungszeichen: der Wortlaut der Quelle. Die Zeile darüber ist unsere Kurzfassung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre comillas: las palabras de la fuente. La línea de arriba es nuestro resumen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre guillemets : les termes de la source. La ligne au-dessus est notre résumé."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tussen aanhalingstekens: de woorden van de bron. De regel erboven is onze korte versie."
+          }
+        }
+      }
+    },
     "In which country do you get your tablets?": {
       "localizations": {
         "de": {
@@ -10050,6 +10078,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uw notities, gemiddelde van %lld dagen"
+          }
+        }
+      }
+    },
+    "Your own entries, as the timeline shows them": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre eigenen Einträge, wie die Zeitachse sie zeigt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sus propias entradas, tal como las muestra la cronología"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos propres entrées, telles que la chronologie les montre"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uw eigen invoer, zoals de tijdlijn die toont"
           }
         }
       }

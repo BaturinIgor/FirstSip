@@ -519,6 +519,8 @@ struct TimelineCharts: View {
     /// Nil: from the first entry.
     let from: Date?
     var ink = Ink.screen
+    /// Height of each chart. Smaller for the preview on the Plus screen.
+    var height: CGFloat = 150
 
     /// Colors for the screen, or fixed ones for paper.
     struct Ink {
@@ -620,7 +622,7 @@ struct TimelineCharts: View {
     private func block<C: View>(_ title: Text, @ViewBuilder _ chart: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             title.font(.headline).foregroundStyle(ink.text)
-            chart().frame(height: 150)
+            chart().frame(height: height)
         }
     }
 }

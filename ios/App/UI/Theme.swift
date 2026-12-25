@@ -50,7 +50,8 @@ extension View {
     }
 
     func page() -> some View {
-        scrollContentBackground(.hidden).background(Palette.page)
+        // The same 16 pt margins as the card screens, so Plan and the sheets line up with Today.
+        scrollContentBackground(.hidden).background(Palette.page).contentMargins(.horizontal, 16, for: .scrollContent)
     }
 }
 

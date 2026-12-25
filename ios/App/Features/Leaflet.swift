@@ -69,14 +69,55 @@ enum Leaflet {
         }
     }
 
-    /// The lines shown under "What the sources say": one per distinct text.
-    static func summary(_ country: LeafletCountry) -> [String] {
-        var seen: [String] = []
+    /// The source's own words for a topic, in the source's language and never translated. Nil where we noted none.
+    static func quote(_ t: Topic, _ country: LeafletCountry) -> String? {
+        switch (country, t) {
+        case (.de, .breakfast): return "„morgens nüchtern mindestens eine halbe Stunde vor dem Frühstück“"
+        case (.de, .coffee): return "„eine halbe bis eine Stunde“"
+        case (.de, .calcium), (.de, .iron), (.de, .antacids): return "„mindestens zwei Stunden vor diesen“"
+        case (.de, .resin): return "„erst 4 bis 5 Stunden nach“"
+        case (.us, .breakfast): return "“on an empty stomach, one-half to one hour before breakfast”"
+        case (.us, .calcium), (.us, .iron), (.us, .antacids), (.us, .resin): return "“at least 4 hours before or after drugs known to interfere”"
+        case (.ca, .breakfast): return "“on an empty stomach; 30 minutes to one hour before breakfast”"
+        case (.ca, .calcium), (.ca, .iron), (.ca, .antacids), (.ca, .resin):
+            return "“at least 4 hours before or after you take medications that can impact the absorption”"
+        case (.au, .breakfast): return "“first thing in the morning on an empty stomach, at least 30 minutes and preferably 60 minutes”"
+        case (.fr, .breakfast): return "« de préférence, le matin à jeun une demi-heure avant le petit-déjeuner »"
+        case (.fr, .calcium), (.fr, .iron), (.fr, .antacids), (.fr, .resin): return "« plus de 2 heures si possible »"
+        case (.es, .breakfast): return "«con el estómago vacío por la mañana (al menos media hora antes del desayuno)»"
+        case (.es, .calcium), (.es, .iron), (.es, .antacids): return "«al menos 2 horas antes de estos medicamentos»"
+        case (.es, .resin): return "«4-5 horas antes»"
+        case (.nl, .breakfast): return "“één keer per dag innemen, een half uur voor het ontbijt”"
+        case (.nl, .calcium), (.nl, .iron), (.nl, .antacids): return "“minstens 2 uur voor deze medicijnen”"
+        case (.nl, .resin): return "“4 – 5 uur voor”"
+        default: return nil
+        }
+    }
+
+    struct Line: Identifiable {
+        let text: String
+        let quote: String?
+        var id: String { text }
+    }
+
+    /// The lines shown in Plan: one per distinct text, each with the source's own words where we have them.
+    static func summary(_ country: LeafletCountry) -> [Line] {
+        var seen: [Line] = []
         for t in Topic.allCases {
             let s = text(t, country)
-            if !seen.contains(s) { seen.append(s) }
+            if !seen.contains(where: { $0.text == s }) { seen.append(Line(text: s, quote: quote(t, country))) }
         }
         return seen
+    }
+
+    /// Our short version, then the source's wording in its own language.
+    @ViewBuilder static func lines(_ line: Line) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(verbatim: line.text).font(.subheadline)
+            if let quote = line.quote {
+                Text(verbatim: quote).font(.footnote).italic().foregroundStyle(Palette.soft)
+            }
+        }
     }
 
     /// The user's wait for a topic in minutes. Nil: no number.
@@ -135,7 +176,10 @@ struct SpacingSheet: View {
                 Section {
                     ForEach(Leaflet.rows) { topic in row(topic) }
                 } footer: {
-                    Text("This is what the official text says, with your own times. It is not advice for your case. Other medicines and foods can matter too: ask your pharmacist.")
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("In quotation marks: the wording of the source. The line above it is our short version.")
+                        Text("This is what the official text says, with your own times. It is not advice for your case. Other medicines and foods can matter too: ask your pharmacist.")
+                    }
                 }
             }
             .navigationTitle("Gaps")
@@ -152,7 +196,7 @@ struct SpacingSheet: View {
         let clock = topic == .breakfast || topic == .coffee
         return VStack(alignment: .leading, spacing: 6) {
             Label { Text(verbatim: Leaflet.title(topic)).font(.headline) } icon: { Image(systemName: Leaflet.symbol(topic)) }
-            Text(verbatim: Leaflet.text(topic, p.country)).font(.subheadline)
+            Leaflet.lines(Leaflet.Line(text: Leaflet.text(topic, p.country), quote: Leaflet.quote(topic, p.country)))
             if p.evening {
                 Text("You take the tablet in the evening as your doctor said. The texts give no times for that.").font(.footnote).foregroundStyle(Palette.soft)
             } else if clock, let wait, let taken {
