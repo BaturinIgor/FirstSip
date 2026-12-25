@@ -521,6 +521,8 @@ struct TimelineCharts: View {
     var ink = Ink.screen
     /// Height of each chart. Smaller for the preview on the Plus screen.
     var height: CGFloat = 150
+    /// The Plus screen shows the lab chart alone, as a taste of the timeline.
+    var preview = false
 
     /// Colors for the screen, or fixed ones for paper.
     struct Ink {
@@ -540,25 +542,27 @@ struct TimelineCharts: View {
         let start = max(from ?? earliest, earliest)
         let marks = changes.dropFirst().compactMap { DayKey.date($0.from) }.filter { $0 >= start }
         VStack(alignment: .leading, spacing: 20) {
-            block(Text("How you felt, weekly average (1 to 5)")) {
-                Chart {
-                    ForEach(weekly(checkIns, start: start)) { p in
-                        LineMark(x: .value("Day", p.date), y: .value("Value", p.value)).foregroundStyle(by: .value("Scale", p.scale))
+            if !preview {
+                block(Text("How you felt, weekly average (1 to 5)")) {
+                    Chart {
+                        ForEach(weekly(checkIns, start: start)) { p in
+                            LineMark(x: .value("Day", p.date), y: .value("Value", p.value)).foregroundStyle(by: .value("Scale", p.scale))
+                        }
+                        ForEach(Array(marks.enumerated()), id: \.offset) { _, d in rule(d) }
                     }
-                    ForEach(Array(marks.enumerated()), id: \.offset) { _, d in rule(d) }
+                    .chartYScale(domain: 1...5)
+                    .chartXScale(domain: start...today)
+                    .chartForegroundStyleScale(domain: CheckIn.Scale.allCases.map { Fmt.scale($0) }, range: [ink.main, ink.second, ink.third, ink.text])
                 }
-                .chartYScale(domain: 1...5)
-                .chartXScale(domain: start...today)
-                .chartForegroundStyleScale(domain: CheckIn.Scale.allCases.map { Fmt.scale($0) }, range: [ink.main, ink.second, ink.third, ink.text])
-            }
-            block(Text("Dose per day")) {
-                Chart {
-                    ForEach(dosePoints(changes, start: start, today: today)) { p in
-                        LineMark(x: .value("Day", p.date), y: .value("Dose", p.dose)).interpolationMethod(.stepEnd).foregroundStyle(ink.main)
+                block(Text("Dose per day")) {
+                    Chart {
+                        ForEach(dosePoints(changes, start: start, today: today)) { p in
+                            LineMark(x: .value("Day", p.date), y: .value("Dose", p.dose)).interpolationMethod(.stepEnd).foregroundStyle(ink.main)
+                        }
+                        ForEach(Array(marks.enumerated()), id: \.offset) { _, d in rule(d) }
                     }
-                    ForEach(Array(marks.enumerated()), id: \.offset) { _, d in rule(d) }
+                    .chartXScale(domain: start...today)
                 }
-                .chartXScale(domain: start...today)
             }
             block(Text(verbatim: Fmt.lab(kind) + (labs.last.map { " (\($0.unit))" } ?? ""))) {
                 Chart {

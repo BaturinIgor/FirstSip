@@ -43,10 +43,10 @@ struct PaywallView: View {
                     .panel()
 
                     // What Plus draws, with the user's own entries: a small, still picture of the timeline.
-                    if !data.labs.isEmpty || !data.checkIns.isEmpty {
+                    if !data.labs.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Your own entries, as the timeline shows them").font(.headline).foregroundStyle(Palette.text)
-                            TimelineCharts(store: data, kind: .tsh, from: Calendar.current.date(byAdding: .month, value: -3, to: Date()), height: 56)
+                            TimelineCharts(store: data, kind: .tsh, from: Calendar.current.date(byAdding: .month, value: -3, to: Date()), height: 96, preview: true)
                                 .allowsHitTesting(false).accessibilityHidden(true)
                         }
                         .panel()
