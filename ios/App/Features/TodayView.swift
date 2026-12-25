@@ -109,7 +109,7 @@ struct TodayView: View {
         case .skipped: return Text("Today's tablet is marked as skipped")
         case .due(let at, _):
             if evening { return Text("Tablet planned for \(Fmt.time(at))") }
-            return Text("First the tablet, with water")
+            return Text("The tablet comes first")
         case .taken(let at):
             if evening { return Text("Logged at \(Fmt.time(at))") }
             switch (m.food, m.coffee) {

@@ -427,7 +427,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 = friere stark, 5 = sehr warm"
+            "value": "1 = sehr kalt, 5 = sehr warm"
           }
         },
         "es": {
@@ -3386,34 +3386,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eerste dag"
-          }
-        }
-      }
-    },
-    "First the tablet, with water": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zuerst die Tablette, mit Wasser"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Primero el comprimido, con agua"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "D’abord le comprimé, avec de l’eau"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eerst de tablet, met water"
           }
         }
       }
@@ -6951,7 +6923,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los geht's"
+            "value": "Starten"
           }
         },
         "es": {
@@ -8314,6 +8286,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het abonnement wordt automatisch verlengd totdat u het opzegt. Zeg uiterlijk 24 uur voor het einde van de periode op in de App Store-instellingen."
+          }
+        }
+      }
+    },
+    "The tablet comes first": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuerst die Tablette"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero el comprimido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D’abord le comprimé"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerst de tablet"
           }
         }
       }

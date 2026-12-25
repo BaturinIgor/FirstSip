@@ -42,12 +42,6 @@ Abo: Morgentakt Plus als Jahresabo (14 Tage kostenlos testen), Monatsabo oder Ei
 Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Datenschutz: https://baturinigor.github.io/FirstSip/privacy.html
 
-**Texte auf den Screenshots:**
-1. Erst die Tablette. Dann der Kaffee.
-2. Sie sehen, ab wann es so weit ist
-3. „Genommen“ direkt aus der Erinnerung
-4. Blutwerte mit dem Bereich Ihres Labors
-5. Alles für den nächsten Termin
-6. Ihre Daten bleiben auf dem iPhone
+**Texte auf den Screenshots:** siehe `store/captions.json`.
 
 **Kategorie:** Gesundheit und Fitness. **Alter:** nach Fragebogen in App Store Connect (medizinische Informationen: selten). **Reguliertes Medizinprodukt:** nein.

@@ -73,7 +73,7 @@ enum Leaflet {
     static func quote(_ t: Topic, _ country: LeafletCountry) -> String? {
         switch (country, t) {
         case (.de, .breakfast): return "„morgens nüchtern mindestens eine halbe Stunde vor dem Frühstück“"
-        case (.de, .coffee): return "„eine halbe bis eine Stunde“"
+        case (.de, .coffee): return "„mindestens eine halbe bis eine Stunde“"
         case (.de, .calcium), (.de, .iron), (.de, .antacids): return "„mindestens zwei Stunden vor diesen“"
         case (.de, .resin): return "„erst 4 bis 5 Stunden nach“"
         case (.us, .breakfast): return "“on an empty stomach, one-half to one hour before breakfast”"
@@ -113,9 +113,10 @@ enum Leaflet {
     /// Our short version, then the source's wording in its own language.
     @ViewBuilder static func lines(_ line: Line) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: line.text).font(.subheadline)
+            // Never cut: this is the text people act on.
+            Text(verbatim: line.text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
             if let quote = line.quote {
-                Text(verbatim: quote).font(.footnote).italic().foregroundStyle(Palette.soft)
+                Text(verbatim: quote).font(.footnote).italic().foregroundStyle(Palette.soft).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
