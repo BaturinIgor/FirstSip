@@ -80,7 +80,7 @@ def main():
         for k in unanswered:
             if k in ("medicalOrTreatmentInformation",): answers[k] = "INFREQUENT_OR_MILD"
             elif k in ("healthOrWellnessTopics",): answers[k] = True
-            elif k in ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"): continue
+            elif k in ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl", "gracRatingClassificationNumber"): continue
             else: answers[k] = None
         # Try the usual shapes: a level question takes NONE, a yes/no question takes false.
         for k in list(answers):
@@ -100,6 +100,14 @@ def main():
                 "manualPrices": {"data": [{"type": "appPrices", "id": "${p}"}]}}},
                 "included": [{"type": "appPrices", "id": "${p}", "attributes": {"startDate": None},
                               "relationships": {"appPricePoint": {"data": {"type": "appPricePoints", "id": free["id"]}}}}]})
+    if not (avail and avail.get("data")):
+        lands = [t["id"] for t in call("GET", "/v1/territories", params={"limit": 200})["data"]]
+        call("POST", "/v2/appAvailabilities", {"data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": True},
+             "relationships": {"app": {"data": {"type": "apps", "id": aid}},
+                               "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": "${" + t + "}"} for t in lands]}}},
+             "included": [{"type": "territoryAvailabilities", "id": "${" + t + "}", "attributes": {"available": True},
+                           "relationships": {"territory": {"data": {"type": "territories", "id": t}}}} for t in lands]})
+        print("availability", len(lands), "territories")
     notes = open(os.path.join(ROOT, "store", "review-notes.md"), encoding="utf-8").read().split("\n", 1)[1].strip()[:3900]
     if d:
         call("PATCH", f"/v1/appStoreReviewDetails/{d['id']}", {"data": {"type": "appStoreReviewDetails", "id": d["id"], "attributes": {"notes": notes, "demoAccountRequired": False}}})
