@@ -60,9 +60,8 @@ jobs:
           chmod 600 "$RUNNER_TEMP/asc/AuthKey.p8"
 
       - name: Archive
-        env:
-          KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        # Built without signing: the account's development certificates were made on other machines and their keys are
+        # not here, so a signed archive fails. Apple signs the app for distribution when it is exported below.
         run: |
           set -o pipefail
           xcodebuild archive \
@@ -71,13 +70,26 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Morgentakt.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
-            -authenticationKeyID "$KEY_ID" \
-            -authenticationKeyIssuerID "$ISSUER" \
-            CODE_SIGN_STYLE=Automatic \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             | tee "$RUNNER_TEMP/archive.log" | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || (tail -150 "$RUNNER_TEMP/archive.log"; exit 1)
+
+      - name: Sign ad hoc with the entitlements
+        # The export step reads the entitlements from the signature, so the unsigned app gets a local one that carries them.
+        run: |
+          TEAM=46V47ZSX5V
+          APP="$RUNNER_TEMP/Morgentakt.xcarchive/Products/Applications/Morgentakt.app"
+          entitle() { # <bundle id> <out file>
+            /usr/libexec/PlistBuddy -c "Add :application-identifier string $TEAM.$1" \
+              -c "Add :com.apple.developer.team-identifier string $TEAM" \
+              -c "Add :keychain-access-groups array" \
+              -c "Add :keychain-access-groups:0 string $TEAM.com.morgentakt.app.shared" "$2"
+          }
+          entitle com.morgentakt.app.widgets "$RUNNER_TEMP/widgets.entitlements"
+          entitle com.morgentakt.app "$RUNNER_TEMP/app.entitlements"
+          for ext in "$APP"/PlugIns/*.appex; do codesign --force --sign - --entitlements "$RUNNER_TEMP/widgets.entitlements" "$ext"; done
+          codesign --force --sign - --entitlements "$RUNNER_TEMP/app.entitlements" "$APP"
+          codesign -d --entitlements - "$APP" 2>/dev/null | grep -c keychain-access-groups
 
       - name: Upload to App Store Connect
         env:
