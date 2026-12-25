@@ -64,6 +64,15 @@ def main():
     iaps = call("GET", f"/v1/apps/{aid}/inAppPurchasesV2", params={"limit": 10})["data"]
     for p in iaps: print("purchase", p["attributes"]["productId"], p["attributes"]["state"])
 
+    if "--withdraw" in sys.argv:
+        # Takes the version back out of the review queue, so something can still be added to it.
+        waiting = call("GET", "/v1/reviewSubmissions", params={"filter[app]": aid, "filter[state]": "WAITING_FOR_REVIEW", "limit": 5})
+        for w in (waiting or {}).get("data", []):
+            ok = call("PATCH", f"/v1/reviewSubmissions/{w['id']}", {"data": {"type": "reviewSubmissions", "id": w["id"], "attributes": {"canceled": True}}})
+            print("withdrawn" if ok is not None else "NOT withdrawn")
+        time.sleep(15)
+        print("version state", call("GET", f"/v1/appStoreVersions/{vid}")["data"]["attributes"]["appStoreState"])
+        print(len(problems), "problems"); return
     if not SUBMIT:
         print(len(problems), "problems"); return
 

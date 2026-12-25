@@ -10,6 +10,10 @@ on:
         description: Send to App Review
         type: boolean
         default: false
+      withdraw:
+        description: Take the version back out of the review queue
+        type: boolean
+        default: false
 
 jobs:
   review:
@@ -24,4 +28,4 @@ jobs:
           ASC_KEY: ${{ secrets.ASC_KEY_P8 || secrets.ASC_PRIVATE_KEY }}
         run: |
           pip install -q pyjwt cryptography requests
-          python3 tools/asc/submit.py ${{ inputs.submit && '--submit' || '' }}
+          python3 tools/asc/submit.py ${{ inputs.submit && '--submit' || '' }} ${{ inputs.withdraw && '--withdraw' || '' }}
