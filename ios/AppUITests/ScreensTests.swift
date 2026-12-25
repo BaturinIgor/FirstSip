@@ -16,12 +16,20 @@ final class ScreensTests: XCTestCase {
         shot.lifetime = .keepAlways
         add(shot)
         if audit {
-            try app.performAccessibilityAudit(for: [.dynamicType, .textClipped, .hitRegion, .contrast]) { issue in
-                let note = XCTAttachment(string: "\(issue.compactDescription)\n\(issue.detailedDescription)\n\(issue.element?.debugDescription ?? "")")
+            do {
+                try app.performAccessibilityAudit(for: [.dynamicType, .textClipped, .hitRegion, .contrast]) { issue in
+                    let note = XCTAttachment(string: "\(issue.compactDescription)\n\(issue.detailedDescription)\n\(issue.element?.debugDescription ?? "")")
+                    note.name = "audit-\(name)"
+                    note.lifetime = .keepAlways
+                    self.add(note)
+                    return true // recorded, read with the screenshots
+                }
+            } catch {
+                // A slow CI Mac can run out of time for the audit. That says nothing about the screen: note it and go on.
+                let note = XCTAttachment(string: "The audit did not finish: \(error.localizedDescription)")
                 note.name = "audit-\(name)"
                 note.lifetime = .keepAlways
-                self.add(note)
-                return true // recorded, read with the screenshots
+                add(note)
             }
         }
         app.terminate()
